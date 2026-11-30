@@ -19,3 +19,15 @@ python day1/export_sequence.py --output-dir /tmp/day1-export
 ```
 
 The exporter uses the [Milestone 4 notebook](pulseq/notebooks/level1_beginner.ipynb). Each volume passed the workshop sequence checks. The combined export also passed checks for Pulseq timing, volume and slice order, navigator labels, and total duration.
+
+## MRzero reconstruction
+
+The workshop's 2D brain phantom is used to reconstruct the central slice at two diffusion weightings. These images use the submitted 240 × 120 mm field of view.
+
+**b = 0 s/mm²**
+
+![MRzero central-slice reconstruction at b = 0](figures/reconstruction-b0.png)
+
+**b = 800 s/mm²**
+
+![MRzero central-slice reconstruction at b = 800](figures/reconstruction-b800.png)
