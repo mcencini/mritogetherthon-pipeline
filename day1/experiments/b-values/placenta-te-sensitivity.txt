@@ -1,0 +1,36 @@
+Assumed T2 40 ms, reference SNR 20 at TE 50.5 ms
+Full         TE=58.5 RMSE=0.0001567194 +0.0%
+7 volumes    TE=50.5 RMSE=0.0001390393 -11.3%
+8 + b1000    TE=52.2 RMSE=0.0001392581 -11.1%
+8 + b1500    TE=55.7 RMSE=0.0001578052 +0.7%
+8 + b2000    TE=58.5 RMSE=0.0001698132 +8.4%
+Assumed T2 40 ms, reference SNR 30 at TE 50.5 ms
+Full         TE=58.5 RMSE=9.869849e-05 +0.0%
+7 volumes    TE=50.5 RMSE=9.28534e-05 -5.9%
+8 + b1000    TE=52.2 RMSE=9.228777e-05 -6.5%
+8 + b1500    TE=55.7 RMSE=0.0001040775 +5.4%
+8 + b2000    TE=58.5 RMSE=0.0001122662 +13.7%
+Assumed T2 70 ms, reference SNR 20 at TE 50.5 ms
+Full         TE=58.5 RMSE=0.0001417855 +0.0%
+7 volumes    TE=50.5 RMSE=0.0001390393 -1.9%
+8 + b1000    TE=52.2 RMSE=0.0001366942 -3.6%
+8 + b1500    TE=55.7 RMSE=0.0001489956 +5.1%
+8 + b2000    TE=58.5 RMSE=0.0001555343 +9.7%
+Assumed T2 70 ms, reference SNR 30 at TE 50.5 ms
+Full         TE=58.5 RMSE=8.980568e-05 +0.0%
+7 volumes    TE=50.5 RMSE=9.28534e-05 +3.4%
+8 + b1000    TE=52.2 RMSE=9.060986e-05 +0.9%
+8 + b1500    TE=55.7 RMSE=9.833177e-05 +9.5%
+8 + b2000    TE=58.5 RMSE=0.0001029112 +14.6%
+Assumed T2 100 ms, reference SNR 20 at TE 50.5 ms
+Full         TE=58.5 RMSE=0.0001362747 +0.0%
+7 volumes    TE=50.5 RMSE=0.0001390393 +2.0%
+8 + b1000    TE=52.2 RMSE=0.0001356823 -0.4%
+8 + b1500    TE=55.7 RMSE=0.0001456168 +6.9%
+8 + b2000    TE=58.5 RMSE=0.0001501807 +10.2%
+Assumed T2 100 ms, reference SNR 30 at TE 50.5 ms
+Full         TE=58.5 RMSE=8.650224e-05 +0.0%
+7 volumes    TE=50.5 RMSE=9.28534e-05 +7.3%
+8 + b1000    TE=52.2 RMSE=8.994752e-05 +4.0%
+8 + b1500    TE=55.7 RMSE=9.612589e-05 +11.1%
+8 + b2000    TE=58.5 RMSE=9.939624e-05 +14.9%

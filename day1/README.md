@@ -31,3 +31,7 @@ The workshop's 2D brain phantom is used to reconstruct the central slice at two 
 **b = 800 s/mm²**
 
 ![MRzero central-slice reconstruction at b = 800](figures/reconstruction-b800.png)
+
+## Experiments
+
+See the [Day 1 experiment record](experiments/README.md) for sequence revisions, b-value comparisons and simulation results.
