@@ -1,0 +1,421 @@
+milestone 4: b = 500, 3 navigators, 5 slice(s)
+excitation: peak B1 = 7.7 uT, slice gradient 10.4 mT/m
+refocusing sinc: peak B1 = 9.3 uT, slice gradient 3.3 mT/m
+refocusing SLR: peak B1 = 18.0 uT, slice gradient 3.3 mT/m
+blip duration: 80 us
+RO: 20.6 mT/m, rise 160 us, flat 470 us, echo spacing 0.790 ms
+ADC: 144 samples, dwell 4.70 us, 31 % on ramps
+PE lines: 48 of 64 (partial Fourier 0.75), 15 before k-space center
+crusher: area 1333 1/m, 62.6 mT/m, rise 500 us, flat 0 us
+slices: 5, positions [-18.  -9.   0.   9.  18.] mm, acquisition order [0, 2, 4, 1, 3]
+TE min (without diffusion): 32.61 ms
+per slice: 77.78 ms (+ 1522.22 ms delay), TR 8000.000 ms (target 8000.000 ms)
+Timing check passed successfully
+written: /tmp/day1-seven.AuGNNhpC/check-0.seq
+checking /tmp/day1-seven.AuGNNhpC/check-0.seq
+
+[1] definitions
+  [PASS] required definitions present
+       FOV 240 x 120 mm, matrix 128 x 64, TE 50.50 ms, TR 8000 ms, b = 0, 5 slice(s)
+
+[2] timing and hardware limits
+  [PASS] seq.check_timing()
+  [PASS] max gradient 62.6 mT/m (limit 90)
+  [PASS] max slew rate per axis 128.9 T/m/s (limit 130)
+
+[3] RF pulses and labels
+  [PASS] 5 excitation and 5 refocusing pulses
+  [PASS] label SLC (slice index) present
+  [PASS] 255 ADC events with 144 samples each
+
+[4] k-space (first slice)
+  [PASS] ky constant during each ADC (blips only between the samples)
+  [PASS] ky on the grid 1/FOVy = 8.33 1/m
+  [PASS] 48 imaging lines, ky step of exactly one line (15 -> -32)
+  [PASS] ky covers k-space center and one full half (48 of 64 lines, partial Fourier 0.750)
+  [PASS] readout polarity alternates from line to line
+  [PASS] every line covers kx = -267 ... 262 1/m (measured -267 ... 267)
+  [PASS] kx sample spacing <= 1/FOVx (max 0.990 x 1/FOVx)
+  [PASS] kz = 0 during the readout (max |kz| = 0.00 1/m)
+
+[5] echo time
+  [PASS] 180° center at TE/2 (25.250 ms, expected 25.250 ms)
+  [PASS] k-space center (kx = ky = 0) sampled at TE (50.503 ms, expected 50.500 ms)
+
+[6] diffusion weighting
+  [INFO] b = 0 file, b from the imaging gradients: 0.02 s/mm^2 along [1. 0. 0.]
+
+[7] navigators
+  [PASS] 3 navigator lines per slice
+  [PASS] navigators before the 180°
+  [PASS] navigators at ky = 0
+  [PASS] navigator polarity alternates
+  [PASS] navigators cover the same kx range as the imaging lines
+
+[8] slices
+  [PASS] 5 excitation(s) per repetition, NSlices = 5
+  [PASS] total duration 8.000 s = n_reps x TR
+  [PASS] more than one slice
+  [PASS] same slice position for 90° and 180° (f / G_slice)
+  [PASS] slice positions [-18.  -9.   0.   9.  18.] mm, distance 9.00 mm
+  [PASS] one slice at the isocenter
+  [PASS] interleaved acquisition order [0, 2, 4, 1, 3]
+  [PASS] label SLC = spatial slice index [0, 2, 4, 1, 3]
+  [PASS] 90°: phase_offset compensates the frequency offset (phase at pulse center constant)
+  [PASS] 180°: phase_offset compensates the frequency offset (phase at pulse center constant)
+
+32 passed, 0 failed
+Well done -- this sequence is ready for simulation (SIMULATE = True at the bottom of the level file).
+per slice: 77.78 ms (+ 1522.22 ms delay), TR 8000.000 ms (target 8000.000 ms)
+Timing check passed successfully
+written: /tmp/day1-seven.AuGNNhpC/check-1.seq
+checking /tmp/day1-seven.AuGNNhpC/check-1.seq
+
+[1] definitions
+  [PASS] required definitions present
+       FOV 240 x 120 mm, matrix 128 x 64, TE 50.50 ms, TR 8000 ms, b = 0, 5 slice(s)
+
+[2] timing and hardware limits
+  [PASS] seq.check_timing()
+  [PASS] max gradient 62.6 mT/m (limit 90)
+  [PASS] max slew rate per axis 128.9 T/m/s (limit 130)
+
+[3] RF pulses and labels
+  [PASS] 5 excitation and 5 refocusing pulses
+  [PASS] label SLC (slice index) present
+  [PASS] 255 ADC events with 144 samples each
+
+[4] k-space (first slice)
+  [PASS] ky constant during each ADC (blips only between the samples)
+  [PASS] ky on the grid 1/FOVy = 8.33 1/m
+  [PASS] 48 imaging lines, ky step of exactly one line (15 -> -32)
+  [PASS] ky covers k-space center and one full half (48 of 64 lines, partial Fourier 0.750)
+  [PASS] readout polarity alternates from line to line
+  [PASS] every line covers kx = -267 ... 262 1/m (measured -267 ... 267)
+  [PASS] kx sample spacing <= 1/FOVx (max 0.990 x 1/FOVx)
+  [PASS] kz = 0 during the readout (max |kz| = 0.00 1/m)
+
+[5] echo time
+  [PASS] 180° center at TE/2 (25.250 ms, expected 25.250 ms)
+  [PASS] k-space center (kx = ky = 0) sampled at TE (50.503 ms, expected 50.500 ms)
+
+[6] diffusion weighting
+  [INFO] b = 0 file, b from the imaging gradients: 0.02 s/mm^2 along [1. 0. 0.]
+
+[7] navigators
+  [PASS] 3 navigator lines per slice
+  [PASS] navigators before the 180°
+  [PASS] navigators at ky = 0
+  [PASS] navigator polarity alternates
+  [PASS] navigators cover the same kx range as the imaging lines
+
+[8] slices
+  [PASS] 5 excitation(s) per repetition, NSlices = 5
+  [PASS] total duration 8.000 s = n_reps x TR
+  [PASS] more than one slice
+  [PASS] same slice position for 90° and 180° (f / G_slice)
+  [PASS] slice positions [-18.  -9.   0.   9.  18.] mm, distance 9.00 mm
+  [PASS] one slice at the isocenter
+  [PASS] interleaved acquisition order [0, 2, 4, 1, 3]
+  [PASS] label SLC = spatial slice index [0, 2, 4, 1, 3]
+  [PASS] 90°: phase_offset compensates the frequency offset (phase at pulse center constant)
+  [PASS] 180°: phase_offset compensates the frequency offset (phase at pulse center constant)
+
+32 passed, 0 failed
+Well done -- this sequence is ready for simulation (SIMULATE = True at the bottom of the level file).
+diffusion: b = 400 s/mm^2, dir = [1. 0. 0.], G = 63.4 mT/m, delta = 8.24 ms, Delta = 23.24 ms
+per slice: 77.78 ms (+ 1522.22 ms delay), TR 8000.000 ms (target 8000.000 ms)
+Timing check passed successfully
+written: /tmp/day1-seven.AuGNNhpC/check-2.seq
+checking /tmp/day1-seven.AuGNNhpC/check-2.seq for milestone 4
+
+[1] definitions
+  [PASS] required definitions present
+       FOV 240 x 120 mm, matrix 128 x 64, TE 50.50 ms, TR 8000 ms, b = 400, 5 slice(s)
+
+[2] timing and hardware limits
+  [PASS] seq.check_timing()
+  [PASS] max gradient 63.4 mT/m (limit 90)
+  [PASS] max slew rate per axis 128.9 T/m/s (limit 130)
+
+[3] RF pulses and labels
+  [PASS] 5 excitation and 5 refocusing pulses
+  [PASS] label SLC (slice index) present
+  [PASS] 255 ADC events with 144 samples each
+
+[4] k-space (first slice)
+  [PASS] ky constant during each ADC (blips only between the samples)
+  [PASS] ky on the grid 1/FOVy = 8.33 1/m
+  [PASS] 48 imaging lines, ky step of exactly one line (15 -> -32)
+  [PASS] ky covers k-space center and one full half (48 of 64 lines, partial Fourier 0.750)
+  [PASS] readout polarity alternates from line to line
+  [PASS] every line covers kx = -267 ... 262 1/m (measured -267 ... 267)
+  [PASS] kx sample spacing <= 1/FOVx (max 0.990 x 1/FOVx)
+  [PASS] kz = 0 during the readout (max |kz| = 0.00 1/m)
+
+[5] echo time
+  [PASS] 180° center at TE/2 (25.250 ms, expected 25.250 ms)
+  [PASS] k-space center (kx = ky = 0) sampled at TE (50.503 ms, expected 50.500 ms)
+
+[6] diffusion weighting
+  [PASS] diffusion switched on (BValue = 400)
+  [PASS] b-value from the waveforms 400.0 s/mm^2 along [1. 0. 0.], definition 400
+
+[7] navigators
+  [PASS] 3 navigator lines per slice
+  [PASS] navigators before the 180°
+  [PASS] navigators at ky = 0
+  [PASS] navigator polarity alternates
+  [PASS] navigators cover the same kx range as the imaging lines
+
+[8] slices
+  [PASS] 5 excitation(s) per repetition, NSlices = 5
+  [PASS] total duration 8.000 s = n_reps x TR
+  [PASS] more than one slice
+  [PASS] same slice position for 90° and 180° (f / G_slice)
+  [PASS] slice positions [-18.  -9.   0.   9.  18.] mm, distance 9.00 mm
+  [PASS] one slice at the isocenter
+  [PASS] interleaved acquisition order [0, 2, 4, 1, 3]
+  [PASS] label SLC = spatial slice index [0, 2, 4, 1, 3]
+  [PASS] 90°: phase_offset compensates the frequency offset (phase at pulse center constant)
+  [PASS] 180°: phase_offset compensates the frequency offset (phase at pulse center constant)
+
+34 passed, 0 failed
+Well done -- this sequence is ready for simulation (SIMULATE = True at the bottom of the level file).
+diffusion: b = 500 s/mm^2, dir = [1. 0. 0.], G = 70.9 mT/m, delta = 8.24 ms, Delta = 23.24 ms
+per slice: 77.78 ms (+ 1522.22 ms delay), TR 8000.000 ms (target 8000.000 ms)
+Timing check passed successfully
+written: /tmp/day1-seven.AuGNNhpC/check-3.seq
+checking /tmp/day1-seven.AuGNNhpC/check-3.seq for milestone 4
+
+[1] definitions
+  [PASS] required definitions present
+       FOV 240 x 120 mm, matrix 128 x 64, TE 50.50 ms, TR 8000 ms, b = 500, 5 slice(s)
+
+[2] timing and hardware limits
+  [PASS] seq.check_timing()
+  [PASS] max gradient 70.9 mT/m (limit 90)
+  [PASS] max slew rate per axis 128.9 T/m/s (limit 130)
+
+[3] RF pulses and labels
+  [PASS] 5 excitation and 5 refocusing pulses
+  [PASS] label SLC (slice index) present
+  [PASS] 255 ADC events with 144 samples each
+
+[4] k-space (first slice)
+  [PASS] ky constant during each ADC (blips only between the samples)
+  [PASS] ky on the grid 1/FOVy = 8.33 1/m
+  [PASS] 48 imaging lines, ky step of exactly one line (15 -> -32)
+  [PASS] ky covers k-space center and one full half (48 of 64 lines, partial Fourier 0.750)
+  [PASS] readout polarity alternates from line to line
+  [PASS] every line covers kx = -267 ... 262 1/m (measured -267 ... 267)
+  [PASS] kx sample spacing <= 1/FOVx (max 0.990 x 1/FOVx)
+  [PASS] kz = 0 during the readout (max |kz| = 0.00 1/m)
+
+[5] echo time
+  [PASS] 180° center at TE/2 (25.250 ms, expected 25.250 ms)
+  [PASS] k-space center (kx = ky = 0) sampled at TE (50.503 ms, expected 50.500 ms)
+
+[6] diffusion weighting
+  [PASS] diffusion switched on (BValue = 500)
+  [PASS] b-value from the waveforms 500.0 s/mm^2 along [1. 0. 0.], definition 500
+
+[7] navigators
+  [PASS] 3 navigator lines per slice
+  [PASS] navigators before the 180°
+  [PASS] navigators at ky = 0
+  [PASS] navigator polarity alternates
+  [PASS] navigators cover the same kx range as the imaging lines
+
+[8] slices
+  [PASS] 5 excitation(s) per repetition, NSlices = 5
+  [PASS] total duration 8.000 s = n_reps x TR
+  [PASS] more than one slice
+  [PASS] same slice position for 90° and 180° (f / G_slice)
+  [PASS] slice positions [-18.  -9.   0.   9.  18.] mm, distance 9.00 mm
+  [PASS] one slice at the isocenter
+  [PASS] interleaved acquisition order [0, 2, 4, 1, 3]
+  [PASS] label SLC = spatial slice index [0, 2, 4, 1, 3]
+  [PASS] 90°: phase_offset compensates the frequency offset (phase at pulse center constant)
+  [PASS] 180°: phase_offset compensates the frequency offset (phase at pulse center constant)
+
+34 passed, 0 failed
+Well done -- this sequence is ready for simulation (SIMULATE = True at the bottom of the level file).
+diffusion: b = 600 s/mm^2, dir = [1. 0. 0.], G = 77.6 mT/m, delta = 8.24 ms, Delta = 23.24 ms
+per slice: 77.78 ms (+ 1522.22 ms delay), TR 8000.000 ms (target 8000.000 ms)
+Timing check passed successfully
+written: /tmp/day1-seven.AuGNNhpC/check-4.seq
+checking /tmp/day1-seven.AuGNNhpC/check-4.seq for milestone 4
+
+[1] definitions
+  [PASS] required definitions present
+       FOV 240 x 120 mm, matrix 128 x 64, TE 50.50 ms, TR 8000 ms, b = 600, 5 slice(s)
+
+[2] timing and hardware limits
+  [PASS] seq.check_timing()
+  [PASS] max gradient 77.6 mT/m (limit 90)
+  [PASS] max slew rate per axis 128.9 T/m/s (limit 130)
+
+[3] RF pulses and labels
+  [PASS] 5 excitation and 5 refocusing pulses
+  [PASS] label SLC (slice index) present
+  [PASS] 255 ADC events with 144 samples each
+
+[4] k-space (first slice)
+  [PASS] ky constant during each ADC (blips only between the samples)
+  [PASS] ky on the grid 1/FOVy = 8.33 1/m
+  [PASS] 48 imaging lines, ky step of exactly one line (15 -> -32)
+  [PASS] ky covers k-space center and one full half (48 of 64 lines, partial Fourier 0.750)
+  [PASS] readout polarity alternates from line to line
+  [PASS] every line covers kx = -267 ... 262 1/m (measured -267 ... 267)
+  [PASS] kx sample spacing <= 1/FOVx (max 0.990 x 1/FOVx)
+  [PASS] kz = 0 during the readout (max |kz| = 0.00 1/m)
+
+[5] echo time
+  [PASS] 180° center at TE/2 (25.250 ms, expected 25.250 ms)
+  [PASS] k-space center (kx = ky = 0) sampled at TE (50.503 ms, expected 50.500 ms)
+
+[6] diffusion weighting
+  [PASS] diffusion switched on (BValue = 600)
+  [PASS] b-value from the waveforms 600.0 s/mm^2 along [1. 0. 0.], definition 600
+
+[7] navigators
+  [PASS] 3 navigator lines per slice
+  [PASS] navigators before the 180°
+  [PASS] navigators at ky = 0
+  [PASS] navigator polarity alternates
+  [PASS] navigators cover the same kx range as the imaging lines
+
+[8] slices
+  [PASS] 5 excitation(s) per repetition, NSlices = 5
+  [PASS] total duration 8.000 s = n_reps x TR
+  [PASS] more than one slice
+  [PASS] same slice position for 90° and 180° (f / G_slice)
+  [PASS] slice positions [-18.  -9.   0.   9.  18.] mm, distance 9.00 mm
+  [PASS] one slice at the isocenter
+  [PASS] interleaved acquisition order [0, 2, 4, 1, 3]
+  [PASS] label SLC = spatial slice index [0, 2, 4, 1, 3]
+  [PASS] 90°: phase_offset compensates the frequency offset (phase at pulse center constant)
+  [PASS] 180°: phase_offset compensates the frequency offset (phase at pulse center constant)
+
+34 passed, 0 failed
+Well done -- this sequence is ready for simulation (SIMULATE = True at the bottom of the level file).
+diffusion: b = 700 s/mm^2, dir = [1. 0. 0.], G = 83.9 mT/m, delta = 8.24 ms, Delta = 23.24 ms
+per slice: 77.78 ms (+ 1522.22 ms delay), TR 8000.000 ms (target 8000.000 ms)
+Timing check passed successfully
+written: /tmp/day1-seven.AuGNNhpC/check-5.seq
+checking /tmp/day1-seven.AuGNNhpC/check-5.seq for milestone 4
+
+[1] definitions
+  [PASS] required definitions present
+       FOV 240 x 120 mm, matrix 128 x 64, TE 50.50 ms, TR 8000 ms, b = 700, 5 slice(s)
+
+[2] timing and hardware limits
+  [PASS] seq.check_timing()
+  [PASS] max gradient 83.9 mT/m (limit 90)
+  [PASS] max slew rate per axis 128.9 T/m/s (limit 130)
+
+[3] RF pulses and labels
+  [PASS] 5 excitation and 5 refocusing pulses
+  [PASS] label SLC (slice index) present
+  [PASS] 255 ADC events with 144 samples each
+
+[4] k-space (first slice)
+  [PASS] ky constant during each ADC (blips only between the samples)
+  [PASS] ky on the grid 1/FOVy = 8.33 1/m
+  [PASS] 48 imaging lines, ky step of exactly one line (15 -> -32)
+  [PASS] ky covers k-space center and one full half (48 of 64 lines, partial Fourier 0.750)
+  [PASS] readout polarity alternates from line to line
+  [PASS] every line covers kx = -267 ... 262 1/m (measured -267 ... 267)
+  [PASS] kx sample spacing <= 1/FOVx (max 0.990 x 1/FOVx)
+  [PASS] kz = 0 during the readout (max |kz| = 0.00 1/m)
+
+[5] echo time
+  [PASS] 180° center at TE/2 (25.250 ms, expected 25.250 ms)
+  [PASS] k-space center (kx = ky = 0) sampled at TE (50.503 ms, expected 50.500 ms)
+
+[6] diffusion weighting
+  [PASS] diffusion switched on (BValue = 700)
+  [PASS] b-value from the waveforms 700.0 s/mm^2 along [1. 0. 0.], definition 700
+
+[7] navigators
+  [PASS] 3 navigator lines per slice
+  [PASS] navigators before the 180°
+  [PASS] navigators at ky = 0
+  [PASS] navigator polarity alternates
+  [PASS] navigators cover the same kx range as the imaging lines
+
+[8] slices
+  [PASS] 5 excitation(s) per repetition, NSlices = 5
+  [PASS] total duration 8.000 s = n_reps x TR
+  [PASS] more than one slice
+  [PASS] same slice position for 90° and 180° (f / G_slice)
+  [PASS] slice positions [-18.  -9.   0.   9.  18.] mm, distance 9.00 mm
+  [PASS] one slice at the isocenter
+  [PASS] interleaved acquisition order [0, 2, 4, 1, 3]
+  [PASS] label SLC = spatial slice index [0, 2, 4, 1, 3]
+  [PASS] 90°: phase_offset compensates the frequency offset (phase at pulse center constant)
+  [PASS] 180°: phase_offset compensates the frequency offset (phase at pulse center constant)
+
+34 passed, 0 failed
+Well done -- this sequence is ready for simulation (SIMULATE = True at the bottom of the level file).
+diffusion: b = 800 s/mm^2, dir = [1. 0. 0.], G = 89.7 mT/m, delta = 8.24 ms, Delta = 23.24 ms
+per slice: 77.78 ms (+ 1522.22 ms delay), TR 8000.000 ms (target 8000.000 ms)
+Timing check passed successfully
+written: /tmp/day1-seven.AuGNNhpC/check-6.seq
+checking /tmp/day1-seven.AuGNNhpC/check-6.seq for milestone 4
+
+[1] definitions
+  [PASS] required definitions present
+       FOV 240 x 120 mm, matrix 128 x 64, TE 50.50 ms, TR 8000 ms, b = 800, 5 slice(s)
+
+[2] timing and hardware limits
+  [PASS] seq.check_timing()
+  [PASS] max gradient 89.7 mT/m (limit 90)
+  [PASS] max slew rate per axis 128.9 T/m/s (limit 130)
+
+[3] RF pulses and labels
+  [PASS] 5 excitation and 5 refocusing pulses
+  [PASS] label SLC (slice index) present
+  [PASS] 255 ADC events with 144 samples each
+
+[4] k-space (first slice)
+  [PASS] ky constant during each ADC (blips only between the samples)
+  [PASS] ky on the grid 1/FOVy = 8.33 1/m
+  [PASS] 48 imaging lines, ky step of exactly one line (15 -> -32)
+  [PASS] ky covers k-space center and one full half (48 of 64 lines, partial Fourier 0.750)
+  [PASS] readout polarity alternates from line to line
+  [PASS] every line covers kx = -267 ... 262 1/m (measured -267 ... 267)
+  [PASS] kx sample spacing <= 1/FOVx (max 0.990 x 1/FOVx)
+  [PASS] kz = 0 during the readout (max |kz| = 0.00 1/m)
+
+[5] echo time
+  [PASS] 180° center at TE/2 (25.250 ms, expected 25.250 ms)
+  [PASS] k-space center (kx = ky = 0) sampled at TE (50.503 ms, expected 50.500 ms)
+
+[6] diffusion weighting
+  [PASS] diffusion switched on (BValue = 800)
+  [PASS] b-value from the waveforms 800.0 s/mm^2 along [1. 0. 0.], definition 800
+
+[7] navigators
+  [PASS] 3 navigator lines per slice
+  [PASS] navigators before the 180°
+  [PASS] navigators at ky = 0
+  [PASS] navigator polarity alternates
+  [PASS] navigators cover the same kx range as the imaging lines
+
+[8] slices
+  [PASS] 5 excitation(s) per repetition, NSlices = 5
+  [PASS] total duration 8.000 s = n_reps x TR
+  [PASS] more than one slice
+  [PASS] same slice position for 90° and 180° (f / G_slice)
+  [PASS] slice positions [-18.  -9.   0.   9.  18.] mm, distance 9.00 mm
+  [PASS] one slice at the isocenter
+  [PASS] interleaved acquisition order [0, 2, 4, 1, 3]
+  [PASS] label SLC = spatial slice index [0, 2, 4, 1, 3]
+  [PASS] 90°: phase_offset compensates the frequency offset (phase at pulse center constant)
+  [PASS] 180°: phase_offset compensates the frequency offset (phase at pulse center constant)
+
+34 passed, 0 failed
+Well done -- this sequence is ready for simulation (SIMULATE = True at the bottom of the level file).
+Combined PASS: 7 volumes, 35 slice shots, 1785 ADC events, 56.000 s
