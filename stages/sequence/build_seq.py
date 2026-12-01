@@ -7,7 +7,7 @@ import pypulseq as pp
 from pypulseq.make_sigpy_pulse import sigpy_n_seq
 
 EXPORT = Path('./')  
-seq_filename = str(EXPORT / 'sequence_short.seq')
+seq_filename = str(EXPORT / 'sequence.seq')
 # ---- geometry ----
 fov = (240e-3, 120e-3)                              # (fov_x, fov_y) or one value for a square FOV [m]
 n_x = 128
@@ -19,7 +19,7 @@ slice_gap_factor = 3                                # center-to-center distance 
 te = 30e-3                                          # [s] ~ 3*T1
 tr = 4.0                                            # [s], for all slices together
 n_reps = 2
-b_values = [ 600., 1200., 1500., 2000., 2500.]          # [s/mm^2], 0 = no diffusion weighting
+b_values = [ 300., 600., 1000., 1500., 2000.]          # [s/mm^2], 0 = no diffusion weighting
 diff_axes = ['b']#['a', 'b', 'c']                         # 'x', 'y', 'z' or a vector, e.g. (1, 1, 0)
 directions = {'a': (1, 1, 1), 'b': (1, -1, 0), 'c': (1, 1, -2)}
 # ---- EPI readout ----
@@ -192,9 +192,9 @@ tCenterRef = pp.calc_rf_center(rfref)[0]
 seq = pp.Sequence(system)
 volumes = [(0, None)] + [(b, k) for b in b_values for k in diff_axes]
 final_bs = [a[0] for a in volumes]
-with open(EXPORT/"bvals2", "w") as f:
+with open(EXPORT/"bvals", "w") as f:
     print(*final_bs, sep=" ", file=f)
-with open(EXPORT/"bvecs2", "w") as f:
+with open(EXPORT/"bvecs", "w") as f:
     for i in range(3):
         direct = [directions[a[1]][i] if a[1] is not None else 0 for a in volumes]
         print(*direct, sep=" ", file=f)

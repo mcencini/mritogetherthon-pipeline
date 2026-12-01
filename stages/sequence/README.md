@@ -31,3 +31,10 @@ Here a sample plot of the sequence for an individual off-centre slice with b > 0
 ![Plots of the RF frequency and phase and of the ADC activity](seq_rfadc_plot.jpg)
 
 ![Plots of the gradient amplitudes](seq_grad_plot.jpg)
+
+### Edit
+
+- Removed unnecessary slices from the sequence
+- Diffusion only in-plane (direction 'b')
+- No repetition
+- Adjusted b values
