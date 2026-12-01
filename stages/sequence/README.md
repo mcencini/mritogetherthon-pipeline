@@ -15,3 +15,19 @@ b-values and diffusion directions are the team's choice.
   (zero for b = 0).
 
 No acceleration. Partial Fourier, if used, is reconstructed by zero filling.
+
+
+Key features:
+- The b values where optimised with TADRED which selected mostly large values for the IVIM model. However, 5 b values proved enough to achieve the same RMSE as using 18 values between 0 and 2500. We added b = 0 for reference.
+
+- We kept a long TR (4 s ~ 3 x T1) to allow spin relaxation and limit saturation effects.
+
+- We measure the diffusion along three axes (supposing anisotropy plays a role in placenta) not aligned with the xyz direction to allow for larger gradients and shorter TE (~4 ms / 7% shorter).
+
+- We acquire the whole sequence twice to increase SNR.
+
+Here a sample plot of the sequence for an individual off-centre slice with b > 0.
+
+![Plots of the RF frequency and phase and of the ADC activity](seq_rfadc_plot.jpg)
+
+![Plots of the gradient amplitudes](seq_grad_plot.jpg)

@@ -190,7 +190,7 @@ tCenterRef = pp.calc_rf_center(rfref)[0]
 
 
 seq = pp.Sequence(system)
-volumes = ([(0, None)] + [(b, k) for b in b_values for k in diff_axes]) * 2
+volumes = ([(0, None)] +[(b, k) for b in b_values for k in diff_axes]) * 2# 
 final_bs = [a[0] for a in volumes]
 with open(EXPORT/"bvals", "w") as f:
     print(*final_bs, sep=" ", file=f)
@@ -269,6 +269,9 @@ for iRep, (b_value, diff_axis) in enumerate(volumes):
         # --- fill up to TR / n_slices ---
         if delayTR > 0:
             seq.add_block(pp.make_delay(delayTR))
+#         seq.plot(label= '', show_blocks= False, save= True, time_range=(0, 0.09), time_disp= 's', grad_disp= 'kHz/m', plot_now= True)
+#         break
+#     break
 
 ok, error_report = seq.check_timing()
 if ok:
