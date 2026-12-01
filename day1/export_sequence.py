@@ -52,6 +52,13 @@ def export_sequence(output_dir):
             milestone = 4 if b_value else 0
             if not state["ok"] or state["run_check"](state["seq_filename"], milestone=milestone):
                 raise RuntimeError(f"Volume {index} (b = {b_value}) failed validation.")
+            # Keep each individual volume for the Day 2 simulation.
+            single_dir = output_dir / "individual_sequences"
+            single_dir.mkdir(parents=True, exist_ok=True)
+        
+            destination = single_dir / f"volume_{index:02d}_b{b_value}.seq"
+            destination.write_bytes(Path(state["seq_filename"]).read_bytes())
+            
             state.update(seq=combined, rfexc=deepcopy(setup["rfexc"]), rfref=deepcopy(setup["rfref"]))
             exec(append_volume, state)
 
@@ -82,6 +89,7 @@ def validate_export(path, setup):
     ok, errors = sequence.check_timing()
     if not ok:
         raise RuntimeError(f"Combined sequence failed its timing check: {errors}")
+        
     labels = sequence.evaluate_labels(evolution="adc")
     navigators = setup["n_nav"]
     rows = setup["nYmeas"] + navigators
