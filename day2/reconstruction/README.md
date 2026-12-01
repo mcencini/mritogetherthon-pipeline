@@ -35,3 +35,10 @@ jupyter nbconvert --to notebook --execute day2_dwi_epi_reconstruction.ipynb \
 | `requirements.txt` | Python dependencies for running the notebook and the command-line test in a separate environment. Install BART as a system executable in that environment. |
 
 The prepared signals are ready to load. For optional regeneration, `preparation/generate_sequence_dwi.py` uses PyPulseq and scikit-image to build the sequence-matched phantom series. The Julia worked example uses KomaMRI. Their dependencies are listed in the corresponding scripts.
+
+## Team 03
+
+1. In JupyterLab, open the [simulation notebook](../simulation/day2_dwi_epi_simulation.ipynb) with the Julia kernel. Run the Team 03 cell at the end to write `../simulation/outputs/raw.mrd`. It simulates the seven-volume scan with flow, breathing and three brief fetal kicks on one time axis.
+2. Open the [reconstruction notebook](day2_dwi_epi_reconstruction.ipynb) with the Python kernel. Run the Team 03 cells at the end to create `outputs/sparse_motion/dwi.nii.gz`.
+
+For a quick run with the existing team data, set `RAW_MODE = "team_example"` in the first Team 03 reconstruction cell.
