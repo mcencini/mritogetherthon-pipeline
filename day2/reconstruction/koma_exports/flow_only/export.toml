@@ -1,0 +1,13 @@
+n_volumes = 7
+bvalues_s_mm2 = [0.0, 0.0, 400.0, 500.0, 600.0, 700.0, 800.0]
+sequence_sha256 = "bc463c5dd97070ac5aa59705c7c3306a8c2798c479d1de6c9f66a9850ace129a"
+raw_file = "/home/mri/team/day2/simulation/raw_flow_only_single_file/flow_only.mrd"
+navigators = "excluded from imaging exports; original MRD retained"
+format = "export_koma_epi: adc.tsv, gx.tsv, geometry.tsv"
+raw_sha256 = "163fd9d858f33d478ea369a0231e7742bbb06f13e47ff894459bd913ae558911"
+gradient_timestamp_note = "Python reconstruction sorts timestamps and removes exact duplicates"
+sequence = "/home/mri/team/day1/sequence.seq"
+dataset = "flow_only"
+volume_order = [0, 1, 2, 3, 4, 5, 6]
+slice_order = [0, 1, 2, 3, 4]
+n_slices = 5
