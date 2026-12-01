@@ -1,0 +1,130 @@
+{
+  "dataset": "flow_only",
+  "shape_xyzt": [
+    128,
+    64,
+    5,
+    7
+  ],
+  "bvalues_s_mm2": [
+    0.0,
+    0.0,
+    400.0,
+    500.0,
+    600.0,
+    700.0,
+    800.0
+  ],
+  "slice_order": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "voxel_spacing_mm": [
+    1.875,
+    1.875,
+    9.0
+  ],
+  "excited_slice_thickness_mm": 3.0,
+  "volume_interval_s": 8.0,
+  "slice_centres_z_mm": [
+    -18.0,
+    -9.0,
+    0.0,
+    9.0,
+    18.0
+  ],
+  "coordinate_convention": "Synthetic phantom x/y/z; centred FFT grid; affine code 2",
+  "method": "epi.regrid linear complex interpolation + BART fft -iu 3",
+  "partial_fourier": "48/64 lines, zero filling",
+  "delay_us": 0,
+  "even_odd_phase_correction_rad": 0,
+  "motion_correction": false,
+  "volume_normalization": false,
+  "bart_version": "v0.9.00",
+  "sequence_sha256": "bc463c5dd97070ac5aa59705c7c3306a8c2798c479d1de6c9f66a9850ace129a",
+  "input_exports": "/home/mri/team/day2/reconstruction/koma_exports/flow_only",
+  "volume_statistics": [
+    {
+      "volume": 0,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        38.78659439086914,
+        31.41927146911621,
+        2497.29931640625,
+        34.21012878417969,
+        32.333885192871094
+      ]
+    },
+    {
+      "volume": 1,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        37.96280288696289,
+        31.07961654663086,
+        2474.94287109375,
+        34.02186965942383,
+        31.585102081298828
+      ]
+    },
+    {
+      "volume": 2,
+      "b_s_mm2": 400.0,
+      "slice_maxima": [
+        14.179865837097168,
+        11.91679573059082,
+        2487.8798828125,
+        13.281867027282715,
+        9.40368938446045
+      ]
+    },
+    {
+      "volume": 3,
+      "b_s_mm2": 500.0,
+      "slice_maxima": [
+        10.513623237609863,
+        10.062187194824219,
+        2491.68701171875,
+        10.520861625671387,
+        8.262924194335938
+      ]
+    },
+    {
+      "volume": 4,
+      "b_s_mm2": 600.0,
+      "slice_maxima": [
+        12.701922416687012,
+        9.450584411621094,
+        2505.31201171875,
+        10.532529830932617,
+        7.3471550941467285
+      ]
+    },
+    {
+      "volume": 5,
+      "b_s_mm2": 700.0,
+      "slice_maxima": [
+        11.674627304077148,
+        8.961917877197266,
+        2504.53271484375,
+        9.459064483642578,
+        6.9661030769348145
+      ]
+    },
+    {
+      "volume": 6,
+      "b_s_mm2": 800.0,
+      "slice_maxima": [
+        10.931506156921387,
+        11.763924598693848,
+        2491.87255859375,
+        10.03941535949707,
+        8.59714412689209
+      ]
+    }
+  ],
+  "limitation": "Phantom spins lie at z=0; only the central slice has meaningful anatomy.",
+  "verification": "NIfTI read-back, affine, finiteness, b-values and b-vectors passed"
+}
