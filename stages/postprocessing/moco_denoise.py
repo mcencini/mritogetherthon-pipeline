@@ -6,17 +6,11 @@ import nibabel as nib
 import matplotlib.pyplot as plt
 from scipy import ndimage, optimize
 
-DATA_DIR = os.path.expanduser("~/data/placenta-dwi")   # <-- change this if you unpacked the data elsewhere
-hits = glob.glob(os.path.join(DATA_DIR, "**", "placenta_DWI.nii*"), recursive=True)
-if len(hits) != 1:
-    raise FileNotFoundError(f"Expected one placenta_DWI.nii(.gz) under {DATA_DIR}, found {len(hits)}: {hits}")
 
-dwi = np.squeeze(nib.load(hits[0]).get_fdata())          # (x, y, b)
-BVALS = np.array([0, 1, 3, 9, 18, 32, 54, 88, 110, 147, 180, 200, 230, 270, 300, 350, 400, 450, 500], float)  # s/mm²
-mask = dwi[..., 0] > 0                                     # the placenta section: everything else is zero
-ii, jj = np.where(mask)
-box = (slice(ii.min() - 3, ii.max() + 4), slice(jj.min() - 3, jj.max() + 4))   # crop, for plots
-print(f"data {dwi.shape}, {len(BVALS)} b-values, {mask.sum()} placenta voxels")
+img = nib.load("/home/mri/team/stages/reconstruction/dwi.nii.gz") #(128, 64, 1, 6)
+data = img.get_fdata(dtype=np.float32)
+dwi = data[:, :, 0, :]
+bvals = np.array([0, 600, 1200, 1500, 2000, 2500], dtype=float)
 
 #----------------------------RIGID REGISTRATION----------------------------
 from skimage.registration import phase_cross_correlation
@@ -55,3 +49,18 @@ for k in nonrigid_frames:
 
 
 #----------------------------DENOISE----------------------------  
+
+
+#---------------------------SAVE OUTPUTS----------------------------  
+
+output_data = corrected_all[:, :, None, :].astype(np.float32)
+output_dir = "/home/mri/team/stages/postprocessing"
+os.makedirs(output_dir, exist_ok=True)
+header = img.header.copy()
+header.set_data_dtype(np.float32)
+
+output = os.path.join(output_dir, "dwi.nii.gz")
+nib.save( nib.Nifti1Image(output_data, img.affine, header),output,)
+
+print("Saved:", output)
+print("Shape:", output_data.shape)

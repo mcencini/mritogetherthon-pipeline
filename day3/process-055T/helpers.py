@@ -4,7 +4,7 @@ from scipy.special import i0e
 
 
 def plot_param_maps(param_img, slice_idx, vmax=(200,0.01),cmaps=("hot", "jet")):
-    "Plot T2 and ADC maps for each mibirth in param_img."
+    "Plot T2 and ADC maps for each scan in param_img."
     mib_keys = list(param_img.keys())
     num_mib = len(mib_keys)
 
@@ -30,7 +30,7 @@ def plot_param_maps(param_img, slice_idx, vmax=(200,0.01),cmaps=("hot", "jet")):
         fig.colorbar(im2, ax=axes[i][1])
 
         #label in column 0
-        axes[i][0].set_ylabel(f"mibirth {mib}", rotation=90, labelpad=20, va='center')
+        axes[i][0].set_ylabel(f"scan {mib}", rotation=90, labelpad=20, va='center')
 
     plt.tight_layout()
     plt.show()

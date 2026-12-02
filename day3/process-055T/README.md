@@ -1,8 +1,8 @@
 ## Placenta T2*–diffusion fitting at 0.55 T
 
 A hands-on exercise: fit a joint T2*–ADC model, then a two-compartment
-T2*–IVIM model, voxel by voxel, to the placenta ZEBRA scans of one subject,
-fm0080, at 0.55 T. The notebook leaves the key pieces of the pipeline as
+T2*–IVIM model, voxel by voxel, to an anonymised placenta ZEBRA scan at
+0.55 T. The notebook leaves the key pieces of the pipeline as
 `TODO`s for you to write.
 
 ### In the environment
@@ -10,7 +10,7 @@ fm0080, at 0.55 T. The notebook leaves the key pieces of the pipeline as
 Everything it needs is in the environment: there is nothing to install.
 
 1. **The data.** The scans, protocol file and placenta mask are downloaded
-   separately. Unpack them in `~/data/mibirth-zebra-scans`, outside `~/team`:
+   separately. Unpack them in `~/data/zebra-placenta`, outside `~/team`:
    your team's folder is committed and sent with your work, and the data must
    not be. (Elsewhere, set `ROOT` in the notebook's first cell.)
 2. **The notebook.** Open `process_data.ipynb` in your team's copy,
@@ -28,8 +28,8 @@ Each fit takes a couple of minutes.
 
 ### Changes from the original
 
-- `ROOT` points to `~/data/mibirth-zebra-scans`, the series folders are found
-  anywhere under it, and an empty folder is reported as such. `HELPERS_DIR` is
+- `ROOT` points to `~/data/zebra-placenta`; the series folders, protocol file
+  and mask are found anywhere under it, by pattern, and an empty folder is reported as such. `HELPERS_DIR` is
   unset: `helpers.py` is next to the notebook.
 - `helpers.py`: the Rician objective computes log I0(z) as log I0e(z) + z, the
   same value, as I0 overflows for z above about 710 (bright voxels at SNR 20).
