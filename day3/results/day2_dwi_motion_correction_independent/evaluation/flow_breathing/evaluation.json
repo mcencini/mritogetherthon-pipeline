@@ -1,0 +1,237 @@
+{
+  "case": "flow_breathing",
+  "corrected_output_sha256": "520eebc24b82bab91d1898485b026047d998694813d0fe536c45c823b7c06796",
+  "control_used_for": "evaluation only, after correction was frozen",
+  "pose_matched_evaluation": {
+    "before": {
+      "by_volume": [
+        {
+          "nrmse": 0.0017201603623107076,
+          "ncc": 0.9999895866893463,
+          "ssim": 0.9999728202819824,
+          "mean_signal_ratio": 1.000017762184143
+        },
+        {
+          "nrmse": 0.310355544090271,
+          "ncc": 0.6902956131930985,
+          "ssim": 0.35670286417007446,
+          "mean_signal_ratio": 0.9765822887420654
+        },
+        {
+          "nrmse": 0.19344452023506165,
+          "ncc": 0.9122647366794756,
+          "ssim": 0.7809630036354065,
+          "mean_signal_ratio": 0.9992253184318542
+        },
+        {
+          "nrmse": 0.3369252681732178,
+          "ncc": 0.7565668895377495,
+          "ssim": 0.4139361083507538,
+          "mean_signal_ratio": 0.9807184338569641
+        },
+        {
+          "nrmse": 0.15170763432979584,
+          "ncc": 0.9502308140357401,
+          "ssim": 0.8627665042877197,
+          "mean_signal_ratio": 0.9971149563789368
+        },
+        {
+          "nrmse": 0.004301816690713167,
+          "ncc": 0.9999608155402347,
+          "ssim": 0.9998936057090759,
+          "mean_signal_ratio": 1.0000485181808472
+        },
+        {
+          "nrmse": 0.37042710185050964,
+          "ncc": 0.7253237063597352,
+          "ssim": 0.34408918023109436,
+          "mean_signal_ratio": 0.973431408405304
+        }
+      ],
+      "mean": {
+        "nrmse": 0.19555457796169712,
+        "ncc": 0.8620903088621973,
+        "ssim": 0.6797605838094439,
+        "mean_signal_ratio": 0.9895912408828735
+      },
+      "apparent_adc_control_rmse_mm2_s": 0.00046665340377043135
+    },
+    "after": {
+      "by_volume": [
+        {
+          "nrmse": 0.0017201603623107076,
+          "ncc": 0.9999895866893463,
+          "ssim": 0.9999728202819824,
+          "mean_signal_ratio": 1.000017762184143
+        },
+        {
+          "nrmse": 0.010799731127917767,
+          "ncc": 0.9995895797514686,
+          "ssim": 0.9988232851028442,
+          "mean_signal_ratio": 1.000003457069397
+        },
+        {
+          "nrmse": 0.0574624165892601,
+          "ncc": 0.9922147449148006,
+          "ssim": 0.9772913455963135,
+          "mean_signal_ratio": 0.9993021488189697
+        },
+        {
+          "nrmse": 0.06363390386104584,
+          "ncc": 0.9909231431455229,
+          "ssim": 0.9733037948608398,
+          "mean_signal_ratio": 1.0001789331436157
+        },
+        {
+          "nrmse": 0.06743621826171875,
+          "ncc": 0.9900527814257847,
+          "ssim": 0.9698026180267334,
+          "mean_signal_ratio": 0.9996290802955627
+        },
+        {
+          "nrmse": 0.005270194727927446,
+          "ncc": 0.9999411819072234,
+          "ssim": 0.9998434782028198,
+          "mean_signal_ratio": 0.9999920725822449
+        },
+        {
+          "nrmse": 0.028425225988030434,
+          "ncc": 0.9983011412955373,
+          "ssim": 0.9947332739830017,
+          "mean_signal_ratio": 1.0002689361572266
+        }
+      ],
+      "mean": {
+        "nrmse": 0.03353540727403015,
+        "ncc": 0.9958588798756691,
+        "ssim": 0.9876815165792193,
+        "mean_signal_ratio": 0.9999131986073085
+      },
+      "apparent_adc_control_rmse_mm2_s": 0.0001491903230473834
+    }
+  },
+  "pose_matching_translation": {
+    "forward_offset_mm": [
+      -0.008981267376791115,
+      3.70552782066171
+    ],
+    "fallback_to_pcc": false,
+    "metric_value": -2.1251691444620184,
+    "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 13 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+  },
+  "native_coordinate_evaluation": {
+    "before": {
+      "by_volume": [
+        {
+          "nrmse": 0.3190526068210602,
+          "ncc": 0.6629917837527046,
+          "ssim": 0.34206128120422363,
+          "mean_signal_ratio": 0.9838317036628723
+        },
+        {
+          "nrmse": 0.02985226735472679,
+          "ncc": 0.996850142205735,
+          "ssim": 0.992638349533081,
+          "mean_signal_ratio": 1.0000207424163818
+        },
+        {
+          "nrmse": 0.4293335974216461,
+          "ncc": 0.5948642405895909,
+          "ssim": 0.21406526863574982,
+          "mean_signal_ratio": 0.9711551070213318
+        },
+        {
+          "nrmse": 0.13415850698947906,
+          "ncc": 0.9597564685378673,
+          "ssim": 0.8960517644882202,
+          "mean_signal_ratio": 1.0003429651260376
+        },
+        {
+          "nrmse": 0.33520469069480896,
+          "ncc": 0.7588789443528704,
+          "ssim": 0.42303869128227234,
+          "mean_signal_ratio": 0.9916282296180725
+        },
+        {
+          "nrmse": 0.381401389837265,
+          "ncc": 0.7006328348556625,
+          "ssim": 0.3332110345363617,
+          "mean_signal_ratio": 0.9842734932899475
+        },
+        {
+          "nrmse": 0.04075748845934868,
+          "ncc": 0.9964981471642284,
+          "ssim": 0.9901886582374573,
+          "mean_signal_ratio": 1.00056791305542
+        }
+      ],
+      "mean": {
+        "nrmse": 0.23853722108261927,
+        "ncc": 0.8100675087798085,
+        "ssim": 0.5987507211310523,
+        "mean_signal_ratio": 0.9902600220271519
+      },
+      "apparent_adc_control_rmse_mm2_s": 0.0004463987571111474
+    },
+    "after": {
+      "by_volume": [
+        {
+          "nrmse": 0.3190526068210602,
+          "ncc": 0.6629917837527046,
+          "ssim": 0.34206128120422363,
+          "mean_signal_ratio": 0.9838317036628723
+        },
+        {
+          "nrmse": 0.31795525550842285,
+          "ncc": 0.6641510387731598,
+          "ssim": 0.3435419499874115,
+          "mean_signal_ratio": 0.9836028218269348
+        },
+        {
+          "nrmse": 0.37159985303878784,
+          "ncc": 0.6838088935290721,
+          "ssim": 0.31034114956855774,
+          "mean_signal_ratio": 0.9839990735054016
+        },
+        {
+          "nrmse": 0.3723267912864685,
+          "ncc": 0.6968234138337475,
+          "ssim": 0.31886938214302063,
+          "mean_signal_ratio": 0.9840975403785706
+        },
+        {
+          "nrmse": 0.3769100606441498,
+          "ncc": 0.6969565091318024,
+          "ssim": 0.3107436001300812,
+          "mean_signal_ratio": 0.9839611649513245
+        },
+        {
+          "nrmse": 0.3799169659614563,
+          "ncc": 0.7027513111083656,
+          "ssim": 0.33614397048950195,
+          "mean_signal_ratio": 0.9845424294471741
+        },
+        {
+          "nrmse": 0.3791539669036865,
+          "ncc": 0.7047312137636185,
+          "ssim": 0.3294249176979065,
+          "mean_signal_ratio": 0.9845672249794006
+        }
+      ],
+      "mean": {
+        "nrmse": 0.3595593571662903,
+        "ncc": 0.6874591662703529,
+        "ssim": 0.3273037501743862,
+        "mean_signal_ratio": 0.9840859941073826
+      },
+      "apparent_adc_control_rmse_mm2_s": 0.0008268254020056937
+    }
+  },
+  "interpretation": [
+    "Pose matching moves the control once to the case first-b0 pose, only for scoring.",
+    "Native coordinate scores include the arbitrary first-b0 pose offset.",
+    "No per-DWI registration, tuning or model selection against the control.",
+    "ADC scores compare an apparent log-linear proxy, not physical ADC ground truth."
+  ],
+  "frozen_outputs_unchanged_after_evaluation": true
+}

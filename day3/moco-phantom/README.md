@@ -13,4 +13,12 @@ Open `moco_phantom.ipynb` in your team's copy, `~/team/day3/moco-phantom`, in th
 day 2's set-up downloaded to `~/material/data/phantoms`; without them, it downloads
 them (340 MB, once) to `~/data/phantoms`. Everything else is in the environment.
 
-This is a 2D frame-to-reference registration exercise, rather than slice-to-volume reconstruction. The phantom inputs are downloaded separately; they are not stored in this team repository.
+## Completed motion-correction run
+
+Open `moco_phantom_completed.ipynb` for the fully executed version, with plots and numeric results. Algorithms are in `motion_correction.py`; the original notebook remains the exercise template. This is 2D frame-to-reference registration. Results are in `../results/motion_correction`.
+
+The implementation compares rigid breathing correction, non-rigid kick correction, and an image-only robust residual gate for mixed motion. Ground-truth motion is used only afterwards for evaluation. Uniform tissue remains ambiguous for optical flow; motion estimates are not guaranteed on arbitrary patient data. Large phantom input files remain outside Git.
+
+### Section 6: selective correction of the team's Day 2 DWI
+
+The completed notebook applies rigid registration and uses held-out same-b targets to decide which volumes also need a local warp. The estimation uses each run's own images and protocol. `flow_only` is used in a separate scoring step. Run the two cells in Section 6 independently once `day1/sequence.seq` and `day2/reconstruction/outputs` are available. See [the saved DWI results](../results/day2_dwi_selective_moco).
