@@ -1,0 +1,184 @@
+{
+  "description": "Day 3 code, retained notebook outputs, small Nottingham input and completed fitting results.",
+  "large_inputs_not_included": [
+    "Hannover ZEBRA archive and raw scans",
+    "Motion phantom files; use existing environment data or helper download"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 114,
+      "sha256": "8bb2bc216b7e85c53a291423ea0283bbddecd90f9a630a61c36d86f642f1066a"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 162,
+      "sha256": "4ed28647a564380906e683388de0817f1ff51fff8fc36361abbbc1c926595a3c"
+    },
+    {
+      "path": "Nottingham/placenta_DWI.nii.gz",
+      "bytes": 30897,
+      "sha256": "9b4e941454c7e38c623da8b85192cbdfe1e00f84b85e8bf9bead92d9b9302de0"
+    },
+    {
+      "path": "Nottingham/readme.txt",
+      "bytes": 780,
+      "sha256": "0cada913c26c58a94f4e58634d9593f78514a8e682afe57fc6dc8b74a8925eaa"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4675,
+      "sha256": "8cbafb782dfdb7c38f53b91dac8889407f89290a2e1ce3ee62e2689b10522bb9"
+    },
+    {
+      "path": "ivim-denoise-fit/README.md",
+      "bytes": 710,
+      "sha256": "a9c779f7049cbde02c0306a80d7c8e31eb934373510ef1391d4fe443d783b6b8"
+    },
+    {
+      "path": "ivim-denoise-fit/ivim_denoise_fit.ipynb",
+      "bytes": 9082,
+      "sha256": "0451762e4e43ee69146ab3991967692e413c31e286bf3d713bbc7f92a40e510d"
+    },
+    {
+      "path": "moco-phantom/README.md",
+      "bytes": 1002,
+      "sha256": "e6ac757b543bce3c9d9dbc15a702f8a7375cbd1c8ef2cb870a8b62633041e87e"
+    },
+    {
+      "path": "moco-phantom/moco_helpers.py",
+      "bytes": 7290,
+      "sha256": "d6ad65d402dcbd6ca190b70c6fef1f4bb1e2668eb827c7ef96d29163c373312d"
+    },
+    {
+      "path": "moco-phantom/moco_phantom.ipynb",
+      "bytes": 1576988,
+      "sha256": "51453a0dddccb26d0395990a858b869638ddf2662c43f2ea47fdb0e6b9ddc007"
+    },
+    {
+      "path": "process-055T/README.md",
+      "bytes": 1548,
+      "sha256": "1c74056c41c5acfedd5ee4b6e130382764b2a77b24f074054b3f9d60da7554b7"
+    },
+    {
+      "path": "process-055T/helpers.py",
+      "bytes": 5350,
+      "sha256": "1ea1d6ffd5434543f6100f09d777e5c90584180649891ad8d32d20b825d3cb3f"
+    },
+    {
+      "path": "process-055T/process_data.ipynb",
+      "bytes": 38154,
+      "sha256": "6ad8c14503b17dfe1bd6848c2ec3ded5901847cb7f5e6fc20d1a5508c7836583"
+    },
+    {
+      "path": "process-055T/process_data_scan.ipynb",
+      "bytes": 1199483,
+      "sha256": "c28f6317b29984405dea9667bc2a014f76ac6440dfdeacf1a51ce6e02cbbf97b"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/comparison_summary.json",
+      "bytes": 967,
+      "sha256": "87fbe0c080b6d06fb2daff7c1cfabc89bf7aa1caf026e69e9b48bb07a3b293fc"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/mse_vs_rician_scatter.png",
+      "bytes": 246876,
+      "sha256": "e06e604885a43f6c3b46620e0604166d7ac8ac9e9c7f266670fa6fa9abd20f74"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/mse_vs_rician_slice_differences.png",
+      "bytes": 116707,
+      "sha256": "a1470c7fabf6a3e3b885c8dc60aab8c38b9edbe425a9925297dd8405bce50ea4"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/paired_fits.npz",
+      "bytes": 303210,
+      "sha256": "a3b05ec4ffe8bc7a08b4693f626b13f6c35e9e3ac68aee37b87c07c92dd8c926"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/scan_mse_adc_map.nii.gz",
+      "bytes": 99333,
+      "sha256": "7d5393c1f27eee8877ff33cbdd6e390de3f321c3b4829e05b99b16c724bb74a8"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/scan_mse_t2s_map.nii.gz",
+      "bytes": 99630,
+      "sha256": "66cf3a22ce41bb94cedb7e092f178e71a6b0f38a6762b8d3ca438aedd7cca68a"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/scan_rician_adc_map.nii.gz",
+      "bytes": 99296,
+      "sha256": "0cabbe6b774913526b3215e6dc0deb85f9e471f571624d232bc4f1fbf8dd4910"
+    },
+    {
+      "path": "results/Hannover/objective_comparison/scan_rician_t2s_map.nii.gz",
+      "bytes": 99463,
+      "sha256": "78634549965bb6db3ab88b9c5e9e3597367a7af14c70f2a5ff28f1152f8d643a"
+    },
+    {
+      "path": "results/Hannover/scan_adc_map.nii.gz",
+      "bytes": 95901,
+      "sha256": "c5b3f1a85c556f53c6f104f6c4edf317c501633f85faec4788d2510af6578dfc"
+    },
+    {
+      "path": "results/Hannover/scan_t2s_map.nii.gz",
+      "bytes": 95323,
+      "sha256": "981a7b7c9082ae154b40ed40a2a3fc5640b58dd0c23a6186b50d7fbfa5817451"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/fit_summary.json",
+      "bytes": 731,
+      "sha256": "5e1d96671cf7256b78fa83d419797a7da630c92578aba1b8576ca85c5374ce29"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/mean_model_comparison.png",
+      "bytes": 53122,
+      "sha256": "f6fbe82df6d82015ed529b2228e2efb31aca8490a362e2fd720be217c8c7fe7f"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/scan_dp_mm2_per_s_map.nii.gz",
+      "bytes": 23891,
+      "sha256": "f33a505831153c2a8932cae3aa1eb209e21bafe1a5dbd3082dbc788a85294a90"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/scan_dt_mm2_per_s_map.nii.gz",
+      "bytes": 24629,
+      "sha256": "a373c064ae68f64ee5e261b508235a856b951ad667e25708917b0aa3875e0e95"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/scan_fitted_slice_mask.nii.gz",
+      "bytes": 2074,
+      "sha256": "fc7c8eac847d333607520d3b943892918f8249425173769c36d84cfd744e12b9"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/scan_perfusion_fraction_map.nii.gz",
+      "bytes": 24591,
+      "sha256": "c8be576e1d12440f12081868e4d9d6b38ecf391c3a9201f21ec3e4b50bc8c075"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/scan_t2star_perfusion_ms_map.nii.gz",
+      "bytes": 24256,
+      "sha256": "22f1386c332b00f30e79f01a6beec0bc5603fa0e729b77a69ebd8d48e2310720"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/scan_t2star_tissue_ms_map.nii.gz",
+      "bytes": 24586,
+      "sha256": "4fb80356291f5c568bad4d02003edc000af48eee7fb577214d576170cadee198"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/slice_fits.npz",
+      "bytes": 32603,
+      "sha256": "c83a83a1eb45cf6fdacfdf377b9436ec34ba90ab2956d3c6022c1001f0713e12"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/slice_parameter_maps.png",
+      "bytes": 90306,
+      "sha256": "e907180bdb872118f18101767f10b95c050cbf2f3abcf53ca8298d88b1c81ae1"
+    },
+    {
+      "path": "results/Hannover/t2ivim_slice_11/validation_report.json",
+      "bytes": 1075,
+      "sha256": "188ae2ad6b042b05f3abc42471be981d00d7fb544cbcd4fc9ef6b28c0d268447"
+    }
+  ]
+}
