@@ -1,0 +1,29 @@
+{
+  "slice_index_zero_based": 11,
+  "fitted_voxels": 833,
+  "parameters": [
+    "perfusion_fraction",
+    "t2star_perfusion_ms",
+    "dp_mm2_per_s",
+    "t2star_tissue_ms",
+    "dt_mm2_per_s"
+  ],
+  "mean_1c_parameters": [
+    130.00736936166126,
+    0.004596871473863815
+  ],
+  "mean_2c_parameters": [
+    0.32136980067471477,
+    149.22553326256354,
+    0.028746083761764508,
+    153.397677239266,
+    0.0021779871686327767
+  ],
+  "rss_1c": 0.1644700961593298,
+  "rss_2c": 0.008076202745089436,
+  "rss_based_bic_1c": -186.82059832393082,
+  "rss_based_bic_2c": -284.56709216350436,
+  "objective": "rician",
+  "snr_assumption": 20.0,
+  "note": "Two-compartment maps contain fitted values on slice 11 only; other voxels are NaN."
+}

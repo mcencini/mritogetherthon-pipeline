@@ -1,0 +1,24 @@
+{
+  "paired_voxels": 9771,
+  "snr_assumption": 20.0,
+  "reused_section4_objective": "rician",
+  "low_signal_proxy": "Fraction of 36 normalised signals <= 2/SNR; not a measured noise map.",
+  "parameters": {
+    "T2star_ms": {
+      "median_mse": 137.6844530133573,
+      "median_rician": 138.78283653378858,
+      "median_signed_difference_rician_minus_mse": 0.9863347111684817,
+      "median_absolute_difference": 0.9988899464955381,
+      "p95_absolute_difference": 3.114236635550327,
+      "spearman_low_signal_fraction_vs_absolute_difference": 0.08703992262798864
+    },
+    "ADC_mm2_per_s": {
+      "median_mse": 0.0041389482303005815,
+      "median_rician": 0.004402379733418939,
+      "median_signed_difference_rician_minus_mse": 0.0002549864728292406,
+      "median_absolute_difference": 0.0002549864728292406,
+      "p95_absolute_difference": 0.0006590303036303211,
+      "spearman_low_signal_fraction_vs_absolute_difference": 0.6253820130467209
+    }
+  }
+}
