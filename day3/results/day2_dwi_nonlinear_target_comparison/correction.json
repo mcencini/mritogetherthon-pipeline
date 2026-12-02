@@ -1,0 +1,146 @@
+{
+  "anchor_volume": 0,
+  "b_values_s_mm2": [
+    0.0,
+    0.0,
+    400.0,
+    500.0,
+    600.0,
+    700.0,
+    800.0
+  ],
+  "te_ms": [
+    50.5,
+    50.5,
+    50.5,
+    50.5,
+    50.5,
+    50.5,
+    50.5
+  ],
+  "rigid_initialization_fallbacks": [],
+  "design": "Identical 2D rotation + translation initialization and one TV-L1 pass, with a shared mask, taper and acceptance rule. Only the target changes.",
+  "input_sha256": {
+    "dwi.nii.gz": "8c809a09498f0f017fb6041932aad1ab51162139da1c97f4fcb48247b67f222a",
+    "bvals": "06bfa9880b1f4f642082cfff61a30a01fe717f910ac4b0f46679f13d20587d8d",
+    "bvecs": "a694448a89b46778a31f184e39ec0911bd4ed10fa1e22772229323ac79524fb4"
+  },
+  "frozen_output_sha256": {
+    "b0_reference": "cb10ae9355c280d4c23ae3065edadb198813cb2fe3fecdb12e27e5d03c5b3ac7",
+    "same_b_reference": "20d9066e676bb23322413f4b292670f5e20b9bc525215af4f6e5bfa6276e5eb5"
+  },
+  "nonlinear_diagnostics": {
+    "b0_reference": [
+      {
+        "volume": 1,
+        "b_s_mm2": 0.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.0046720486134290695,
+        "candidate_feature_rmse": 0.003294670023024082,
+        "candidate_min_jacobian": 0.9670342872813514,
+        "candidate_max_local_shift_pixels": 0.1352641581185902
+      },
+      {
+        "volume": 2,
+        "b_s_mm2": 400.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.13944070041179657,
+        "candidate_feature_rmse": 0.10397893935441971,
+        "candidate_min_jacobian": 0.25789670818890387,
+        "candidate_max_local_shift_pixels": 2.5000000000000004
+      },
+      {
+        "volume": 3,
+        "b_s_mm2": 500.0,
+        "accepted": false,
+        "rigid_feature_rmse": 0.148264080286026,
+        "candidate_feature_rmse": 0.10718640685081482,
+        "candidate_min_jacobian": -0.0038658723854072415,
+        "candidate_max_local_shift_pixels": 2.5000000000000004
+      },
+      {
+        "volume": 4,
+        "b_s_mm2": 600.0,
+        "accepted": false,
+        "rigid_feature_rmse": 0.1490190029144287,
+        "candidate_feature_rmse": 0.11295463144779205,
+        "candidate_min_jacobian": -0.010798070534784116,
+        "candidate_max_local_shift_pixels": 2.500000000000001
+      },
+      {
+        "volume": 5,
+        "b_s_mm2": 700.0,
+        "accepted": false,
+        "rigid_feature_rmse": 0.15309280157089233,
+        "candidate_feature_rmse": 0.11501258611679077,
+        "candidate_min_jacobian": 0.07300614490409266,
+        "candidate_max_local_shift_pixels": 2.5000000000000004
+      },
+      {
+        "volume": 6,
+        "b_s_mm2": 800.0,
+        "accepted": false,
+        "rigid_feature_rmse": 0.15417037904262543,
+        "candidate_feature_rmse": 0.11669188737869263,
+        "candidate_min_jacobian": 0.08306088233428671,
+        "candidate_max_local_shift_pixels": 2.5000000000000004
+      }
+    ],
+    "same_b_reference": [
+      {
+        "volume": 1,
+        "b_s_mm2": 0.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.02545502595603466,
+        "candidate_feature_rmse": 0.023719200864434242,
+        "candidate_min_jacobian": 0.8605649780689103,
+        "candidate_max_local_shift_pixels": 0.2939728984626278
+      },
+      {
+        "volume": 2,
+        "b_s_mm2": 400.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.031921304762363434,
+        "candidate_feature_rmse": 0.02686901204288006,
+        "candidate_min_jacobian": 0.7478869711161806,
+        "candidate_max_local_shift_pixels": 0.7249548365616109
+      },
+      {
+        "volume": 3,
+        "b_s_mm2": 500.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.04458630457520485,
+        "candidate_feature_rmse": 0.021364858373999596,
+        "candidate_min_jacobian": 0.7030855953453871,
+        "candidate_max_local_shift_pixels": 1.533852288723333
+      },
+      {
+        "volume": 4,
+        "b_s_mm2": 600.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.01855909638106823,
+        "candidate_feature_rmse": 0.016639607027173042,
+        "candidate_min_jacobian": 0.9104039776558058,
+        "candidate_max_local_shift_pixels": 0.3562630409066293
+      },
+      {
+        "volume": 5,
+        "b_s_mm2": 700.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.02035515569150448,
+        "candidate_feature_rmse": 0.017482582479715347,
+        "candidate_min_jacobian": 0.8959554925255512,
+        "candidate_max_local_shift_pixels": 0.37512599024871907
+      },
+      {
+        "volume": 6,
+        "b_s_mm2": 800.0,
+        "accepted": true,
+        "rigid_feature_rmse": 0.026764512062072754,
+        "candidate_feature_rmse": 0.02339530736207962,
+        "candidate_min_jacobian": 0.8717194827513565,
+        "candidate_max_local_shift_pixels": 0.4520481627584684
+      }
+    ]
+  }
+}

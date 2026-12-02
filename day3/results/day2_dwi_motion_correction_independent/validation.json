@@ -1,0 +1,51 @@
+{
+  "synthetic_mi_sign_units_and_global_contrast": [
+    {
+      "known_sampling_offset_pixels": [
+        1.5,
+        -2.0
+      ],
+      "amplitude": 1.0,
+      "estimated_sampling_offset_pixels": [
+        1.5119081945936492,
+        -2.037561849337577
+      ],
+      "max_abs_error_pixels": 0.03756184933757689
+    },
+    {
+      "known_sampling_offset_pixels": [
+        -2.0,
+        0.75
+      ],
+      "amplitude": 0.5,
+      "estimated_sampling_offset_pixels": [
+        -1.9983640155500453,
+        0.7450690573854991
+      ],
+      "max_abs_error_pixels": 0.004930942614500888
+    },
+    {
+      "known_sampling_offset_pixels": [
+        0.5,
+        1.25
+      ],
+      "amplitude": 0.3,
+      "estimated_sampling_offset_pixels": [
+        0.5046374747549068,
+        1.250182644865298
+      ],
+      "max_abs_error_pixels": 0.004637474754906834
+    }
+  ],
+  "isolated_real_case_without_control": {
+    "passed": true,
+    "same_corrected_voxel_values": true,
+    "input_files_only": [
+      "dwi.nii.gz",
+      "bvals",
+      "bvecs"
+    ],
+    "python_isolated_mode": true
+  },
+  "frozen_outputs_unchanged_after_evaluation": true
+}

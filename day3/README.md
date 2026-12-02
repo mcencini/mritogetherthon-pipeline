@@ -1,14 +1,14 @@
 # Day 3: placenta MRI processing and results
 
-This team copy includes the scripts, notebooks with their existing execution outputs, the small Nottingham input and the completed Hannover fitting results. Teaching material is adapted from the organisers' [Day 3 hands-on](https://github.com/mcencini/mritogetherthon/tree/main/handson/day3).
+This team copy includes the scripts, notebooks with their existing execution outputs, the small Nottingham input and the completed fitting, denoising, and motion-correction results. Teaching material is adapted from the organisers' [Day 3 hands-on](https://github.com/mcencini/mritogetherthon/tree/main/handson/day3).
 
 ## Notebooks and inputs
 
 | Notebook | Input | Status |
 | --- | --- | --- |
-| `process-055T/process_data_scan.ipynb` | Hannover ZEBRA data downloaded separately to `~/data/day3/Hannover` | Sections 2, 3, 4 fitting, 6 and 7.1 completed; existing plots and outputs retained |
-| `ivim-denoise-fit/ivim_denoise_fit.ipynb` | Bundled `Nottingham/placenta_DWI.nii.gz` (about 31 KB) and acquisition readme | Teaching exercise; not run as part of the completed ZEBRA experiment |
-| `moco-phantom/moco_phantom.ipynb` | `ivs.phantom` and `outer.phantom` from the existing environment or the helper's public-download fallback | 2D motion-correction teaching exercise with remaining TODOs; phantom data not committed |
+| [Hannover ZEBRA fitting](process-055T/process_data_scan.ipynb) | Hannover data downloaded separately | T2*-ADC, T2*-IVIM, and MSE versus Rician comparison |
+| [Nottingham denoising and IVIM](ivim-denoise-fit/ivim_denoise_fit_completed.ipynb) | Bundled Nottingham DWI slice | Denoising, segmented IVIM fits, and parameter maps |
+| [Phantom and selective DWI motion correction](moco-phantom/moco_phantom_completed.ipynb) | Downloaded phantom for Sections 0–5 and [Day 2 reconstructions](../day2/reconstruction/outputs) for Section 6 | Rigid and nonrigid phantom experiments, then selective local correction of the reconstructed DWI |
 
 Open each notebook in its own directory with the Python 3 kernel. No Git LFS download is required for this Day 3 folder. The Hannover archive and large motion phantoms are intentionally kept outside the repository. File sizes and SHA-256 hashes for the files supplied here are recorded in `data_manifest.json`.
 
@@ -34,10 +34,19 @@ Section 7.1 compares MSE and Rician estimates on the same 9,771 voxels. Their me
 
 [View all paired scatter plots](results/Hannover/objective_comparison/mse_vs_rician_scatter.png).
 
-## Result files
+## Motion correction and denoising
+
+[Section 6 of the completed motion notebook](moco-phantom/moco_phantom_completed.ipynb#6.-Apply-selective-motion-correction-to-the-Day-2-DWI) fits each same-b prediction with the target volume held out. Two disjoint diffusion subsets cross-check local displacement before a warp is applied. The `all_motion` run selected volume 3 (b=500), lowering its nRMSE from 0.1485 after rigid correction to 0.0697. The breathing-only run retained the rigid results. `flow_only` was used only after the corrected outputs and decisions were saved.
+
+- [Selective DWI motion correction](results/day2_dwi_selective_moco) includes corrected NIfTI files, b-tables, volume decisions, and simulation scores.
+- [Motion comparison notebooks](day2-motion-correction) document the translation baseline, iterative signal-model experiment, reference ablation, and historical reference-assisted comparison. Their result folders distinguish each experiment.
+- [Phantom motion results](results/motion_correction) include corrected time series, estimated fields, metrics, and figures.
+- [Nottingham results](results/Nottingham) include denoised DWI series, raw and denoised IVIM parameter maps, and fit diagnostics.
+
+## Hannover result files
 
 - `results/Hannover/scan_t2s_map.nii.gz` and `scan_adc_map.nii.gz`: original whole-placenta one-compartment estimates.
 - `results/Hannover/t2ivim_slice_11/`: five two-compartment parameter maps, the fitted-slice mask, numerical fits, mean-fit summary, validation report and figures. Maps contain fitted values on slice 11 only; other voxels are NaN.
 - `results/Hannover/objective_comparison/`: MSE and Rician T2*/ADC maps, paired estimates and voxel coordinates, figures and numeric summary.
 
-The comparison reuses the completed section 4 fit for its current objective. Rerun section 4 whenever the data, protocol, objective or fitting settings change. The original `process-055T/process_data.ipynb` is retained as a teaching template with its original input conventions and remaining TODOs. The optional section 5 bound-counting exercise and the motion exercise still have TODOs. Local backups and Jupyter checkpoints are not part of the experiment results.
+The comparison reuses the completed section 4 fit for its current objective. Rerun section 4 whenever the data, protocol, objective or fitting settings change. The original `process-055T/process_data.ipynb` is retained as a teaching template with its original input conventions and remaining TODOs. The optional ZEBRA Section 5 bound-counting exercise remains in the teaching material. Local backups and Jupyter checkpoints are not part of the experiment results.

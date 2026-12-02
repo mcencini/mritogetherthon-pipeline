@@ -1,0 +1,369 @@
+{
+  "input_header_tr_seconds": 8.0,
+  "alignment_shifts_pixels": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "forward_translation_mm": [
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0
+    ]
+  ],
+  "residual_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "residual_threshold": 1e-06,
+  "nonrigid_candidates": [],
+  "nonrigid_applied": [],
+  "nonrigid_diagnostics": [],
+  "b0_MI_diagnostics": [
+    {
+      "forward_offset_mm": [
+        -0.004221226194565996,
+        -0.009378396547703711
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -2.1263511767073373,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        -0.0032437074724275807,
+        -0.009900955190467877
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -2.1249564395127947,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 9 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.03619367436846181,
+        -0.030583377496398317
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0770487913665843,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.022455137753803405,
+        -0.020542957506786693
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0500285056474572,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        -0.0006561918952486227,
+        -0.0015323906782189162
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0224873035007256,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 13 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        -8.859998484293706e-05,
+        -0.03517216141346021
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.005574728186673,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.009375934261111076,
+        -0.04698116002007846
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -0.9820126686968267,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 11 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    }
+  ],
+  "metrics": {
+    "before": {
+      "by_volume": [
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        }
+      ],
+      "mean": {
+        "nrmse": 0.0,
+        "ncc": 1.0,
+        "ssim": 1.0,
+        "mean_signal_ratio": 1.0
+      }
+    },
+    "paired_rigid": {
+      "by_volume": [
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        }
+      ],
+      "mean": {
+        "nrmse": 0.0,
+        "ncc": 1.0,
+        "ssim": 1.0,
+        "mean_signal_ratio": 1.0
+      }
+    },
+    "paired_hybrid": {
+      "by_volume": [
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        }
+      ],
+      "mean": {
+        "nrmse": 0.0,
+        "ncc": 1.0,
+        "ssim": 1.0,
+        "mean_signal_ratio": 1.0
+      }
+    },
+    "b0_MI_rigid": {
+      "by_volume": [
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        },
+        {
+          "nrmse": 0.0,
+          "ncc": 1.0,
+          "ssim": 1.0,
+          "mean_signal_ratio": 1.0
+        }
+      ],
+      "mean": {
+        "nrmse": 0.0,
+        "ncc": 1.0,
+        "ssim": 1.0,
+        "mean_signal_ratio": 1.0
+      }
+    }
+  },
+  "adc_control_agreement": {
+    "before": {
+      "rmse_mm2_s": 0.0,
+      "negative_adc_voxels": 969
+    },
+    "paired_rigid": {
+      "rmse_mm2_s": 0.0,
+      "negative_adc_voxels": 969
+    },
+    "paired_hybrid": {
+      "rmse_mm2_s": 0.0,
+      "negative_adc_voxels": 969
+    },
+    "b0_MI_rigid": {
+      "rmse_mm2_s": 0.0,
+      "negative_adc_voxels": 969
+    }
+  }
+}
