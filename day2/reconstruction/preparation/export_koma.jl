@@ -4,7 +4,7 @@
 # Default sequence: JuliaHealth/KomaMRI.jl v0.15.0, examples/1.sequences/epi_ramp.seq.
 using KomaMRICore, DelimitedFiles
 
-function export_koma_epi(folder, seq, raw; b_value, rep=nothing, slice=nothing,
+function export_koma_epi(folder, seq, raw; b_value, rep=nothing, slice=nothing, navigators=false,
                          nx=Int(seq.DEF["Nx"]), ny=Int(seq.DEF["Ny"]), fov=seq.DEF["FOV"])
     ctx = adc_label_context(seq)
     profiles = raw.profiles
@@ -12,9 +12,9 @@ function export_koma_epi(folder, seq, raw; b_value, rep=nothing, slice=nothing,
     imaging = Set(ctx.imaging_blocks)
     ids = findall(ctx.adc_blocks) do b
         l = ctx.labels[b]
-        b in imaging && (isnothing(rep) || l.REP == rep) && (isnothing(slice) || l.SLC == slice)
+        (navigators ? Bool(l.NAV) : b in imaging) && (isnothing(rep) || l.REP == rep) && (isnothing(slice) || l.SLC == slice)
     end
-    isempty(ids) && error("No imaging profiles for this REP/SLC selection")
+    isempty(ids) && error("No selected profiles for this REP/SLC selection")
     times = get_adc_sampling_times(seq)                 # seconds, sample centers
     _, k = get_kspace(seq)                              # cycles/m, all ADCs, physical axes
     ends = cumsum([seq.ADC[b].N for b in ctx.adc_blocks])
@@ -30,7 +30,7 @@ function export_koma_epi(folder, seq, raw; b_value, rep=nothing, slice=nothing,
     end
     gx = get_samples(seq).gx                            # waveform knots in s and T/m
     mkpath(folder)
-    writedlm(joinpath(folder, "adc.tsv"), reduce(vcat, rows), '\t')
+    writedlm(joinpath(folder, navigators ? "nav.tsv" : "adc.tsv"), reduce(vcat, rows), '\t')
     writedlm(joinpath(folder, "gx.tsv"), hcat(gx.t, gx.A), '\t')
     writedlm(joinpath(folder, "geometry.tsv"), [nx ny fov[1] fov[2] γ b_value], '\t')
     return folder

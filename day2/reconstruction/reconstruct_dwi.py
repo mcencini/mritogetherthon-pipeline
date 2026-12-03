@@ -16,7 +16,8 @@ Relative paths are resolved from the current working directory; absolute paths
 and ~ paths are also accepted. Inputs must use the Julia TSV export format.
 
 Uses the workshop epi_recon.py, preparation/generate_acquisitions.py, bart_io.py,
-NumPy, SciPy, NiBabel, and the BART executable. No simulation, ghost correction,
+NumPy, SciPy, NiBabel, and the BART executable. Ghost correction uses the notebook
+navigator delay/phase fit by default; disable with --no-ghost-correction. No simulation,
 motion correction, or per-volume intensity normalization is performed.
 """
 
@@ -54,6 +55,8 @@ def main():
     parser.add_argument("--bvecs", type=Path, help="3 x N b-vectors file (default: TEAM/day1/bvecs)")
     parser.add_argument("--exports-dir", type=Path, help="Input root containing dataset/volume_XX/slice_N exports")
     parser.add_argument("--output-dir", type=Path, help="Output root; creates a subfolder per dataset")
+    parser.add_argument("--no-ghost-correction", action="store_true",
+                        help="Disable default navigator delay/even–odd phase estimation and correction")
     parser.add_argument("--overwrite", action="store_true", help="Replace existing reconstruction outputs")
     args = parser.parse_args()
 
@@ -67,6 +70,7 @@ def main():
     sys.path.insert(0, str(recon))
     from preparation.generate_acquisitions import read_koma_export
     import epi_recon as epi
+    from navigator_correction import fit_exported_navigators
     from bart_io import bart, bart_version
 
     seq_path = (args.sequence or team / "day1" / "sequence.seq").expanduser().resolve()
@@ -105,7 +109,8 @@ def main():
         for rep in range(nv):
             for slc in range(nz):
                 folder = source_root / dataset / f"volume_{rep:02d}" / f"slice_{slc}"
-                for name in ("adc.tsv", "gx.tsv", "geometry.tsv"):
+                names = ("adc.tsv", "gx.tsv", "geometry.tsv") + (() if args.no_ghost_correction else ("nav.tsv",))
+                for name in names:
                     if not (folder / name).is_file():
                         raise FileNotFoundError(folder / name)
         for name in OUTPUT_FILES:
@@ -122,6 +127,7 @@ def main():
     for dataset in datasets:
         print(f"\nReconstructing {dataset}: {nv} volumes, {nz} slices", flush=True)
         source = source_root / dataset
+        navigator_fits = []
         dwi = np.empty((nx, ny, nz, nv), dtype=np.float32)
         stats = []
         for rep, expected_b in enumerate(bvals):
@@ -141,7 +147,14 @@ def main():
                 times, indices = np.unique(geometry["gx_time_s"], return_index=True)
                 geometry["gx_tm"] = geometry["gx_tm"][indices]
                 geometry["gx_time_s"] = times
-                kx = epi.adc_trajectory(geometry, delay_us=0)
+                delay_us, phase_rad = 0.0, 0.0
+                if not args.no_ghost_correction:
+                    delay_us, phase_rad, qc = fit_exported_navigators(folder, geometry)
+                    navigator_fits.append(dict(volume=rep, slice=slc, delay_us=delay_us,
+                                               phase_rad=phase_rad, **qc))
+                    print(f"  Volume {rep}, slice {slc}: navigator delay {delay_us:.3f} us, phase {phase_rad:.4f} rad", flush=True)
+                kx = epi.adc_trajectory(geometry, delay_us=delay_us)
+                echoes = epi.correct_native(echoes, geometry["pol"], phase_rad)
                 kspace = epi.regrid(echoes, kx, epi.cartesian_kx(geometry),
                                     geometry["ky_idx"], ny)
                 missing = ~np.isin(np.arange(ny), geometry["ky_idx"])
@@ -162,7 +175,7 @@ def main():
         nii.set_sform(affine, code=2)
         nii.header.set_xyzt_units("mm", "sec")
         nii.header.set_zooms((dx, dy, dz, tr_s))
-        nii.header["descrip"] = f"{dataset}; ramp regrid; BART IFFT; PF zero fill".encode()
+        nii.header["descrip"] = f"{dataset}; ghost correction={not args.no_ghost_correction}; BART; PF zero fill".encode()
         out = output_root / dataset
         out.mkdir(parents=True, exist_ok=True)
         nib.save(nii, out / "dwi.nii.gz")
@@ -185,7 +198,9 @@ def main():
             "coordinate_convention": "Synthetic phantom x/y/z; centred FFT grid; affine code 2",
             "method": "epi.regrid linear complex interpolation + BART fft -iu 3",
             "partial_fourier": f"{expected_lines}/{ny} lines, zero filling",
-            "delay_us": 0, "even_odd_phase_correction_rad": 0,
+            "navigator_fits": navigator_fits,
+            "ghost_correction": not args.no_ghost_correction,
+            "ghost_correction_method": "navigator coherence delay/constant even-odd phase fit per volume/slice" if not args.no_ghost_correction else "disabled",
             "motion_correction": False, "volume_normalization": False,
             "bart_version": bart_version,
             "sequence_file": str(seq_path),

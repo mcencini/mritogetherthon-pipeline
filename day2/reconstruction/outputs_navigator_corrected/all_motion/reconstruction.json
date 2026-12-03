@@ -1,0 +1,162 @@
+{
+  "dataset": "all_motion",
+  "shape_xyzt": [
+    128,
+    64,
+    1,
+    7
+  ],
+  "bvalues_s_mm2": [
+    0.0,
+    0.0,
+    400.0,
+    500.0,
+    600.0,
+    700.0,
+    800.0
+  ],
+  "slice_order": [
+    0
+  ],
+  "voxel_spacing_mm": [
+    1.875,
+    1.875,
+    9.0
+  ],
+  "excited_slice_thickness_mm": 3.0,
+  "volume_interval_s": 8.0,
+  "slice_centres_z_mm": [
+    0.0
+  ],
+  "coordinate_convention": "Synthetic phantom x/y/z; centred FFT grid; affine code 2",
+  "method": "epi.regrid linear complex interpolation + BART fft -iu 3",
+  "partial_fourier": "48/64 lines, zero filling",
+  "navigator_fits": [
+    {
+      "volume": 0,
+      "slice": 0,
+      "delay_us": 3.140986609730353,
+      "phase_rad": 0.0005108999304231078,
+      "status": "fitted",
+      "coherence": 0.9993959151376195,
+      "near_delay_bound": false
+    },
+    {
+      "volume": 1,
+      "slice": 0,
+      "delay_us": 3.1411113947617033,
+      "phase_rad": 0.0005113415912926132,
+      "status": "fitted",
+      "coherence": 0.9993938224553977,
+      "near_delay_bound": false
+    },
+    {
+      "volume": 2,
+      "slice": 0,
+      "delay_us": 3.141102061528657,
+      "phase_rad": 0.0005111344809106455,
+      "status": "fitted",
+      "coherence": 0.9993939985313269,
+      "near_delay_bound": false
+    },
+    {
+      "volume": 3,
+      "slice": 0,
+      "delay_us": 3.1410839178363115,
+      "phase_rad": 0.0005107728390579012,
+      "status": "fitted",
+      "coherence": 0.9993942964092926,
+      "near_delay_bound": false
+    },
+    {
+      "volume": 4,
+      "slice": 0,
+      "delay_us": 3.1410836927992234,
+      "phase_rad": 0.000510700876327901,
+      "status": "fitted",
+      "coherence": 0.9993942922293947,
+      "near_delay_bound": false
+    },
+    {
+      "volume": 5,
+      "slice": 0,
+      "delay_us": 3.141093360246258,
+      "phase_rad": 0.0005113587812275908,
+      "status": "fitted",
+      "coherence": 0.9993941573776279,
+      "near_delay_bound": false
+    },
+    {
+      "volume": 6,
+      "slice": 0,
+      "delay_us": 3.141093243168419,
+      "phase_rad": 0.0005113297092491505,
+      "status": "fitted",
+      "coherence": 0.9993941603320063,
+      "near_delay_bound": false
+    }
+  ],
+  "ghost_correction": true,
+  "ghost_correction_method": "navigator coherence delay/constant even-odd phase fit per volume/slice",
+  "motion_correction": false,
+  "volume_normalization": false,
+  "bart_version": "v0.9.00",
+  "sequence_file": "/home/mri/team/day1/output/sequence.seq",
+  "bvals_file": "/home/mri/team/day1/output/bvals",
+  "bvecs_file": "/home/mri/team/day1/output/bvecs",
+  "sequence_sha256": "6ac382607116a627b7a26feee2f67dd58b2e90c304c040fce3daea8d4d2a8f4a",
+  "input_exports": "/home/mri/team/day2/reconstruction/koma_exports_hwdelay/all_motion",
+  "volume_statistics": [
+    {
+      "volume": 0,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        2479.33154296875
+      ]
+    },
+    {
+      "volume": 1,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        2446.5537109375
+      ]
+    },
+    {
+      "volume": 2,
+      "b_s_mm2": 400.0,
+      "slice_maxima": [
+        2492.40771484375
+      ]
+    },
+    {
+      "volume": 3,
+      "b_s_mm2": 500.0,
+      "slice_maxima": [
+        2469.590087890625
+      ]
+    },
+    {
+      "volume": 4,
+      "b_s_mm2": 600.0,
+      "slice_maxima": [
+        2500.21533203125
+      ]
+    },
+    {
+      "volume": 5,
+      "b_s_mm2": 700.0,
+      "slice_maxima": [
+        2500.91796875
+      ]
+    },
+    {
+      "volume": 6,
+      "b_s_mm2": 800.0,
+      "slice_maxima": [
+        2524.85400390625
+      ]
+    }
+  ],
+  "limitation": "Phantom spins lie at z=0; only the central slice has meaningful anatomy.",
+  "verification": "NIfTI read-back, affine, finiteness, b-values and b-vectors passed"
+}
