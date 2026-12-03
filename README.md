@@ -10,6 +10,28 @@ notebooks and data are in the
 Everything runs in the TogetherThon's environment: set it up first, as that
 repository explains.
 
+## Team 03 pipeline
+
+Run this from the repository root inside the TogetherThon environment:
+
+```bash
+./run_pipeline.sh
+```
+
+The command creates a fresh directory under `outputs/`. It regenerates the Day 1 sequence, simulates and reconstructs the seven volumes, corrects motion and fits directional ADC. The default model includes continuous flow and breathing. Set `DATASET=all_motion` to add the three fetal kicks. Use `PHANTOM_DIR` to point to existing workshop phantom files if they are outside the standard material directory. Missing phantoms are fetched from the organisers' Zenodo record.
+
+| Stage | Result in the run directory |
+| --- | --- |
+| Sequence | `day1/sequence.seq`, `day1/bvals`, `day1/bvecs` |
+| Simulation | `day2/simulation/raw.mrd` |
+| Reconstruction | `day2/reconstruction/flow_breathing/dwi.nii.gz` by default |
+| Motion correction | `day3/dwi.nii.gz` and its matching b-table |
+| Analysis | `day4/adc.nii.gz`, `day4/metrics.json` |
+
+![Team 03 sequence, raw simulation, reconstructed and corrected DWI, and directional ADC](day4/results/pipeline-preview.png)
+
+See [Day 1](day1/README.md), [Day 2](day2/README.md), [Day 3](day3/README.md) and [Day 4](day4/README.md) for the individual experiments and their limitations. The overview uses the centre slice of the simulated 2D phantom.
+
 ## Stages
 
 Every team builds the same five stages, one a day on days 1 to 4, and joins
