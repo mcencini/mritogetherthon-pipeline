@@ -1,0 +1,20 @@
+{
+  "snr_b0": 15.71646650502429,
+  "ghost_to_signal_ratio": 0.011294560122714011,
+  "noise_sigma": 72.15281035876643,
+  "n_volumes": 30,
+  "b_values_s_mm2": "0 50 100 150 200 300 400 500 600 700 800 1000 1200 1500 2000",
+  "b0_repeatability_cov": 0.19736275041199905,
+  "mask_voxels": 2402,
+  "adc_fitted_voxels": 2399,
+  "adc_bmax_s_mm2": 1000,
+  "adc_median_mm2_s": 7.696426240953204e-05,
+  "adc_iqr_mm2_s": 0.0004979568462848147,
+  "adc_fit_r2_median": 0.37354230526594534,
+  "adc_negative_set_to_zero_fraction": 0.3201333889120467,
+  "adc_mean_signal_mm2_s": 0.00016537833439581124,
+  "ivim_bmin_s_mm2": 200,
+  "ivim_f_median": 0.015072169595168605,
+  "ivim_d_median_mm2_s": 3.456626517036602e-05,
+  "max_motion_mm": 5.25
+}
