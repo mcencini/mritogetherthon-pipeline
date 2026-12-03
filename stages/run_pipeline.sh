@@ -16,3 +16,17 @@ else
     echo "Simulation already exists, skipping..."
 fi
 
+if [[ ! -f "$wd/reconstruction/dwi.nii.gz" || $redoall -eq 1 ]]; then
+    cd $wd/reconstruction
+    python reconstruction.py
+else
+    echo "Reconstruction already exists, skipping..."
+fi
+
+if [[ ! -f "$wd/postprocessing/dwi.nii.gz" || $redoall -eq 1 ]]; then
+    cd $wd/postprocessing
+    python moco_denoise.py
+else
+    echo "Postprocessing already exists, skipping..."
+fi
+
