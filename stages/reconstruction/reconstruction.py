@@ -8,7 +8,7 @@ import epi_recon as epi
 from bart_io import bart
 
 export_dir = "/home/mri/team/stages/reconstruction/exports"
-bvals = [0, 600, 1200, 1500, 2000, 2500]
+bvals = np.loadtxt("/home/mri/team/stages/sequence/bvals")
 images = []
 
 for b in bvals[1:]:
@@ -42,4 +42,3 @@ output = "/home/mri/team/stages/reconstruction/dwi.nii.gz"
 nib.save(nii, output)
 
 print("Saved:", output)
-

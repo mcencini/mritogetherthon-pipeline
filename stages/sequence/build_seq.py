@@ -191,7 +191,7 @@ tCenterRef = pp.calc_rf_center(rfref)[0]
 
 seq = pp.Sequence(system)
 volumes = [(0, None)] + [(b, k) for b in b_values for k in diff_axes]
-final_bs = [a[0] for a in volumes]
+final_bs = [int(a[0]) for a in volumes]
 with open(EXPORT/"bvals", "w") as f:
     print(*final_bs, sep=" ", file=f)
 with open(EXPORT/"bvecs", "w") as f:

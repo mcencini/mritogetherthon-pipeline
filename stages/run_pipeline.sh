@@ -18,6 +18,8 @@ fi
 
 if [[ ! -f "$wd/reconstruction/dwi.nii.gz" || $redoall -eq 1 ]]; then
     cd $wd/reconstruction
+    julia --project="/opt/julia/env" exporter.jl
+    bash pack_exports.sh
     python reconstruction.py
 else
     echo "Reconstruction already exists, skipping..."
@@ -30,3 +32,8 @@ else
     echo "Postprocessing already exists, skipping..."
 fi
 
+if [[ ! -f "$wd/analysis/dwi.nii.gz" || $redoall -eq 1 ]]; then
+    echo "Analysis not implemented yet, skipping..."
+else
+    echo "Analysis already exists, skipping..."
+fi

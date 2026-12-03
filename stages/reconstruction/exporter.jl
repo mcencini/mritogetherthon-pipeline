@@ -4,8 +4,9 @@ Pkg.activate("/opt/julia/env")
 using KomaMRI
 using MRIReco
 using KomaMRI.KomaMRIFiles
+using DelimitedFiles
 
-bvals = [0, 600, 1200, 1500, 2000, 2500]
+bvals = readdlm("/home/mri/team/stages/sequence/bvals")
 seq = read_seq("/home/mri/team/stages/sequence/sequence.seq")
 raw = RawAcquisitionData(ISMRMRDFile("/home/mri/team/stages/simulation/raw_exports/raw.mrd"))
 
