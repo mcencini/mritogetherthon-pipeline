@@ -10,6 +10,11 @@ Inputs: day2/reconstruction/koma_exports/<dataset>/volume_XX/slice_N/
 Outputs: day2/reconstruction/outputs/<dataset>/{dwi.nii.gz,bvals,bvecs,
                                              reconstruction.json}
 
+Override inputs with --sequence, --bvals, --bvecs and --exports-dir.
+--exports-dir and --output-dir are roots containing a subfolder per dataset.
+Relative paths are resolved from the current working directory; absolute paths
+and ~ paths are also accepted. Inputs must use the Julia TSV export format.
+
 Uses the workshop epi_recon.py, preparation/generate_acquisitions.py, bart_io.py,
 NumPy, SciPy, NiBabel, and the BART executable. No simulation, ghost correction,
 motion correction, or per-volume intensity normalization is performed.
@@ -44,7 +49,10 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--team-dir", type=Path, default=Path.home() / "team")
     parser.add_argument("--datasets", nargs="+", choices=DATASETS, default=list(DATASETS))
-    parser.add_argument("--exports-dir", type=Path, help="Override the koma_exports root")
+    parser.add_argument("--sequence", type=Path, help="Pulseq file (default: TEAM/day1/sequence.seq)")
+    parser.add_argument("--bvals", type=Path, help="b-values file (default: TEAM/day1/bvals)")
+    parser.add_argument("--bvecs", type=Path, help="3 x N b-vectors file (default: TEAM/day1/bvecs)")
+    parser.add_argument("--exports-dir", type=Path, help="Input root containing dataset/volume_XX/slice_N exports")
     parser.add_argument("--output-dir", type=Path, help="Output root; creates a subfolder per dataset")
     parser.add_argument("--overwrite", action="store_true", help="Replace existing reconstruction outputs")
     args = parser.parse_args()
@@ -61,10 +69,17 @@ def main():
     import epi_recon as epi
     from bart_io import bart, bart_version
 
-    seq_path = team / "day1" / "sequence.seq"
+    seq_path = (args.sequence or team / "day1" / "sequence.seq").expanduser().resolve()
+    sidecars = {
+        "bvals": (args.bvals or team / "day1" / "bvals").expanduser().resolve(),
+        "bvecs": (args.bvecs or team / "day1" / "bvecs").expanduser().resolve(),
+    }
+    for path in (seq_path, *sidecars.values()):
+        if not path.is_file():
+            raise FileNotFoundError(path)
     defs = read_definitions(seq_path)
-    bvals = np.loadtxt(team / "day1" / "bvals", ndmin=1).reshape(-1)
-    bvecs = np.loadtxt(team / "day1" / "bvecs", ndmin=2)
+    bvals = np.loadtxt(sidecars["bvals"], ndmin=1).reshape(-1)
+    bvecs = np.loadtxt(sidecars["bvecs"], ndmin=2)
     nx, ny, nz = (int(defs[k]) for k in ("Nx", "Ny", "NSlices"))
     nv = len(bvals)
     fov_m = np.fromstring(defs["FOV"], sep=" ")
@@ -95,6 +110,8 @@ def main():
                         raise FileNotFoundError(folder / name)
         for name in OUTPUT_FILES:
             destination = output_root / dataset / name
+            if destination.resolve() in (seq_path, *sidecars.values()):
+                raise ValueError(f"Output would overwrite an input: {destination}; choose another --output-dir")
             if destination.exists() and not args.overwrite:
                 raise FileExistsError(f"{destination} exists; use --overwrite or a different --output-dir")
 
@@ -150,15 +167,15 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         nib.save(nii, out / "dwi.nii.gz")
         for name in ("bvals", "bvecs"):
-            shutil.copyfile(team / "day1" / name, out / name)
+            shutil.copyfile(sidecars[name], out / name)
 
         # Verify the actual saved handoff, including its spatial affine and sidecars.
         loaded = nib.load(out / "dwi.nii.gz")
         np.testing.assert_array_equal(np.asanyarray(loaded.dataobj), dwi)
         np.testing.assert_allclose(loaded.affine, affine, atol=1e-6)
         for name in ("bvals", "bvecs"):
-            if (out / name).read_bytes() != (team / "day1" / name).read_bytes():
-                raise ValueError(f"Saved {name} does not match the Day 1 metadata")
+            if (out / name).read_bytes() != sidecars[name].read_bytes():
+                raise ValueError(f"Saved {name} does not match the supplied metadata")
         metadata = {
             "dataset": dataset, "shape_xyzt": list(dwi.shape),
             "bvalues_s_mm2": bvals.tolist(), "slice_order": list(range(nz)),
@@ -171,6 +188,8 @@ def main():
             "delay_us": 0, "even_odd_phase_correction_rad": 0,
             "motion_correction": False, "volume_normalization": False,
             "bart_version": bart_version,
+            "sequence_file": str(seq_path),
+            "bvals_file": str(sidecars["bvals"]), "bvecs_file": str(sidecars["bvecs"]),
             "sequence_sha256": hashlib.sha256(seq_path.read_bytes()).hexdigest(),
             "input_exports": str(source), "volume_statistics": stats,
             "limitation": "Phantom spins lie at z=0; only the central slice has meaningful anatomy.",
