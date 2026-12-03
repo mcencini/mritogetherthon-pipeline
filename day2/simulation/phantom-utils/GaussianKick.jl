@@ -52,24 +52,51 @@ end
 GaussianKick(center::NTuple{2}, direction::NTuple{2}, amplitude, sigma) =
     GaussianKick((center..., 0.0), (direction..., 0.0), amplitude, sigma)
 
-function _bump(action::GaussianKick, x, y, z)
+# Skip inactive samples even within a mixed block of times.
+@inline function _kick_value(x, y, z, t, cx, cy, cz,
+                             amplitude, direction, denominator)
+    if iszero(t)
+        return zero(amplitude)
+    end
+    r2 = (x - cx)^2 + (y - cy)^2 + (z - cz)^2
+    return t * amplitude * exp(-r2 / denominator) * direction
+end
+
+function _kick_displacement!(out, action::GaussianKick,
+                             x, y, z, t, component::Int)
+    direction = action.direction[component]
+    amplitude = action.amplitude
+
+    # No spatial exponential is needed for zero-direction components.
+    if iszero(direction) || iszero(amplitude)
+        fill!(out, zero(eltype(out)))
+        return nothing
+    end
+
+    inactive = t isa Number ? iszero(t) : all(iszero, t)
+    if inactive
+        fill!(out, zero(eltype(out)))
+        return nothing
+    end
+
     cx, cy, cz = action.center
-    return exp.(-((x .- cx).^2 .+ (y .- cy).^2 .+ (z .- cz).^2) ./ (2 * action.sigma^2))
+    denominator = 2 * action.sigma^2
+    # Fuse evaluation into the output, retaining the current motion coordinates.
+    out .= _kick_value.(x, y, z, t, cx, cy, cz,
+                       amplitude, direction, denominator)
+    return nothing
 end
 
 function KomaMRIBase.displacement_x!(ux, action::GaussianKick, x, y, z, t)
-    ux .= t .* action.amplitude .* _bump(action, x, y, z) .* action.direction[1]
-    return nothing
+    return _kick_displacement!(ux, action, x, y, z, t, 1)
 end
 
 function KomaMRIBase.displacement_y!(uy, action::GaussianKick, x, y, z, t)
-    uy .= t .* action.amplitude .* _bump(action, x, y, z) .* action.direction[2]
-    return nothing
+    return _kick_displacement!(uy, action, x, y, z, t, 2)
 end
 
 function KomaMRIBase.displacement_z!(uz, action::GaussianKick, x, y, z, t)
-    uz .= t .* action.amplitude .* _bump(action, x, y, z) .* action.direction[3]
-    return nothing
+    return _kick_displacement!(uz, action, x, y, z, t, 3)
 end
 
 """
