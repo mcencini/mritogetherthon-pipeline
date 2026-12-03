@@ -15,7 +15,7 @@ const SIM_CASES = Dict(
 function simulation_options(args)
     options = Dict{String,Any}("team-dir" => joinpath(homedir(), "team"),
         "dataset" => "all", "overwrite" => false,
-        "check-only" => false, "progress" => false)
+        "check-only" => false, "progress" => false, "hw-delay" => true)
     value_options = ("team-dir", "dataset", "sequence", "bvals", "bvecs",
                      "phantom-dir", "output-dir")
     i = 1
@@ -32,6 +32,8 @@ Usage: julia --project=/opt/julia/env simulate_dwi.jl [options]
   --bvecs PATH          3 x N directions (default: TEAM/day1/bvecs)
   --phantom-dir PATH    Directory containing ivs.phantom and outer.phantom
   --output-dir PATH     Root for raw folders (default: TEAM/day2/simulation)
+  --hw-delay           Enable 3 us hardware timing error (default); retain ideal trajectory
+  --no-hw-delay        Disable hardware timing error for an ideal simulation
   --progress           Show KomaMRI progress during each simulation
   --check-only         Validate inputs and build phantoms without simulating
   --overwrite          Replace outputs for the selected datasets
@@ -41,7 +43,9 @@ Defaults to the notebook's CPU, Float32, single-thread Bloch settings. No KomaUI
 Existing output files are preserved unless --overwrite is supplied.
 """)
             return nothing
-        elseif arg in ("--overwrite", "--check-only", "--progress")
+        elseif arg == "--no-hw-delay"
+            options["hw-delay"] = false
+        elseif arg in ("--overwrite", "--check-only", "--progress", "--hw-delay")
             options[arg[3:end]] = true
         elseif startswith(arg, "--") && arg[3:end] in value_options
             i < length(args) || error("Missing value for $arg")
@@ -129,6 +133,36 @@ function validate_simulated_raw(raw, inputs)
     end
 end
 
+# Use the workshop delay helper: ADCs are sampled 3 us early, equivalent to
+# gradients arriving late relative to sampling. Reconstruction retains ideal timing.
+function simulate_hardware_delay(phantom, inputs, scanner, params, progress)
+    helper = joinpath(inputs.team, "day1", "pulseq", "tools", "simulation", "make_hw_delay_seq.py")
+    isfile(helper) || error("Missing hardware-delay helper: $helper")
+    return mktempdir() do tmp
+        delayed_path = joinpath(tmp, "sequence_hwdelay.seq")
+        run(`python $helper $(inputs.sequence_path) $delayed_path 3e-6`)
+        delayed = read_seq(delayed_path)
+        isapprox(dur(delayed), dur(inputs.seq); atol=1e-8, rtol=0) ||
+            error("Hardware-delay copy changed sequence duration")
+        nominal_times = get_adc_sampling_times(inputs.seq)
+        delayed_times = get_adc_sampling_times(delayed)
+        length(nominal_times) == length(delayed_times) || error("Hardware-delay ADC count mismatch")
+        all(isapprox.(delayed_times, nominal_times .- 3e-6; atol=1e-8, rtol=0)) ||
+            error("Hardware-delay copy did not shift every ADC sample by -3 us")
+        delayed_ctx = KomaMRICore.adc_label_context(delayed)
+        for (a, b) in zip(inputs.ctx.adc_blocks, delayed_ctx.adc_blocks)
+            inputs.ctx.labels[a] == delayed_ctx.labels[b] || error("Hardware-delay labels changed")
+        end
+        delayed_params = copy(params)
+        delayed_params["return_type"] = "mat"
+        signal = Base.invokelatest(simulate, phantom, delayed, scanner;
+            sim_params=delayed_params, verbose=progress)
+        # Intentionally use the ideal sequence, NOT the delayed one, for raw metadata.
+        raw = signal_to_raw_data(signal, inputs.seq)
+        return raw, bytes2hex(sha256(read(delayed_path)))
+    end
+end
+
 function simulate_main(args=ARGS)
     options = simulation_options(args)
     isnothing(options) && return
@@ -167,8 +201,15 @@ function simulate_main(args=ARGS)
         phantom = select_notebook_motion(base, dataset)
         case_params = copy(params)
         println("Simulating $dataset continuously...")
-        raw = Base.invokelatest(simulate, phantom, inputs.seq, scanner;
-            sim_params=case_params, verbose=options["progress"])
+        simulated_sequence_hash = bytes2hex(sha256(read(inputs.sequence_path)))
+        if options["hw-delay"]
+            println("Applying 3 us hardware timing error; exporting ideal trajectory")
+            raw, simulated_sequence_hash = simulate_hardware_delay(
+                phantom, inputs, scanner, case_params, options["progress"])
+        else
+            raw = Base.invokelatest(simulate, phantom, inputs.seq, scanner;
+                sim_params=case_params, verbose=options["progress"])
+        end
         validate_simulated_raw(raw, inputs)
         folder, filename = SIM_CASES[dataset]
         out = joinpath(root, folder)
@@ -183,6 +224,9 @@ function simulate_main(args=ARGS)
         cp(inputs.bvecs_path, joinpath(out, "bvecs"); force=options["overwrite"])
         metadata = Dict("dataset"=>dataset, "sequence"=>inputs.sequence_path,
             "sequence_sha256"=>bytes2hex(sha256(read(inputs.sequence_path))),
+            "hardware_delay_us"=>(options["hw-delay"] ? 3.0 : 0.0),
+            "raw_trajectory"=>"ideal sequence",
+            "simulated_sequence_sha256"=>simulated_sequence_hash,
             "duration_s"=>inputs.duration, "bvalues_s_mm2"=>inputs.bvals,
             "bvecs_columns"=>[collect(inputs.bvecs[:,i]) for i in 1:inputs.nvol],
             "n_slices"=>inputs.nslices, "n_raw_profiles"=>length(raw.profiles),

@@ -33,7 +33,7 @@ Usage: julia --project=/opt/julia/env export_raw_to_koma.jl [options]
   --check-only       Validate raw/sequence labels and metadata without exporting
   --overwrite        Replace existing TSV exports for selected datasets
 
-Writes DATASET/volume_XX/slice_N/{adc.tsv,gx.tsv,geometry.tsv}, plus
+Writes DATASET/volume_XX/slice_N/{adc.tsv,nav.tsv,gx.tsv,geometry.tsv}, plus
 dataset-level bvals, bvecs and export.toml. Preserves REP/SLC order and
 selects imaging echoes using the notebook's export_koma_epi helper.
 No simulation, reconstruction, or ghost correction is performed.
@@ -107,7 +107,7 @@ function export_main(args=ARGS)
         raw_paths[dataset] = path
         # Preflight all expected destinations before writing any exports.
         if !options["overwrite"] && !options["check-only"]
-            for rep in 0:nvol-1, slc in 0:nslices-1, name in ("adc.tsv", "gx.tsv", "geometry.tsv")
+            for rep in 0:nvol-1, slc in 0:nslices-1, name in ("adc.tsv", "nav.tsv", "gx.tsv", "geometry.tsv")
                 target = joinpath(output_root, dataset, "volume_$(lpad(rep,2,'0'))", "slice_$slc", name)
                 isfile(target) && error("$target exists; use --overwrite or --output-dir")
             end
@@ -130,6 +130,12 @@ function export_main(args=ARGS)
             folder = joinpath(output_root, dataset, "volume_$(lpad(rep,2,'0'))", "slice_$slc")
             Base.invokelatest(export_koma_epi, folder, seq, raw;
                 b_value=bvals[rep+1], rep=rep, slice=slc)
+            if Int(seq.DEF["NavigatorLines"]) > 0
+                Base.invokelatest(export_koma_epi, folder, seq, raw;
+                    b_value=bvals[rep+1], rep=rep, slice=slc, navigators=true)
+            elseif isfile(joinpath(folder, "nav.tsv"))
+                rm(joinpath(folder, "nav.tsv"))
+            end
             slc == nslices-1 && println("  Exported volume $rep: b=$(bvals[rep+1]) s/mm²")
         end
         out = joinpath(output_root, dataset)
@@ -141,7 +147,7 @@ function export_main(args=ARGS)
             "bvalues_s_mm2"=>bvals, "n_volumes"=>nvol, "n_slices"=>nslices,
             "volume_order"=>collect(0:nvol-1), "slice_order"=>collect(0:nslices-1),
             "format"=>"export_koma_epi: adc.tsv, gx.tsv, geometry.tsv",
-            "navigators"=>"excluded from imaging exports; original MRD retained",
+            "navigators"=>"separate nav.tsv per volume/slice; acquisition order and ideal trajectory retained",
             "gradient_timestamp_note"=>"Python reconstruction sorts timestamps and removes exact duplicates")
         open(joinpath(out, "export.toml"), "w") do io
             TOML.print(io, metadata)
