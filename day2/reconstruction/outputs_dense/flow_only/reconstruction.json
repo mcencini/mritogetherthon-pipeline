@@ -1,0 +1,217 @@
+{
+  "dataset": "flow_only",
+  "shape_xyzt": [
+    128,
+    64,
+    1,
+    22
+  ],
+  "bvalues_s_mm2": [
+    0.0,
+    5.0,
+    10.0,
+    18.0,
+    25.0,
+    36.0,
+    50.0,
+    75.0,
+    100.0,
+    200.0,
+    300.0,
+    400.0,
+    500.0,
+    600.0,
+    700.0,
+    800.0,
+    900.0,
+    1000.0,
+    1100.0,
+    1200.0,
+    1600.0,
+    2000.0
+  ],
+  "slice_order": [
+    0
+  ],
+  "voxel_spacing_mm": [
+    1.875,
+    1.875,
+    9.0
+  ],
+  "excited_slice_thickness_mm": 3.0,
+  "volume_interval_s": 8.0,
+  "slice_centres_z_mm": [
+    0.0
+  ],
+  "coordinate_convention": "Synthetic phantom x/y/z; centred FFT grid; affine code 2",
+  "method": "epi.regrid linear complex interpolation + BART fft -iu 3",
+  "partial_fourier": "48/64 lines, zero filling",
+  "delay_us": 0,
+  "even_odd_phase_correction_rad": 0,
+  "motion_correction": false,
+  "volume_normalization": false,
+  "bart_version": "v0.9.00",
+  "sequence_file": "/home/mri/team/day1/output_dense/sequence.seq",
+  "bvals_file": "/home/mri/team/day1/output_dense/bvals",
+  "bvecs_file": "/home/mri/team/day1/output_dense/bvecs",
+  "sequence_sha256": "e87feedff1378565e0015c7ef9ab9cc192af2955bd793a687c4926c07426923e",
+  "input_exports": "/home/mri/team/day2/reconstruction/koma_exports_dense/flow_only",
+  "volume_statistics": [
+    {
+      "volume": 0,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        2349.69921875
+      ]
+    },
+    {
+      "volume": 1,
+      "b_s_mm2": 5.0,
+      "slice_maxima": [
+        2325.33251953125
+      ]
+    },
+    {
+      "volume": 2,
+      "b_s_mm2": 10.0,
+      "slice_maxima": [
+        2309.421875
+      ]
+    },
+    {
+      "volume": 3,
+      "b_s_mm2": 18.0,
+      "slice_maxima": [
+        2270.224365234375
+      ]
+    },
+    {
+      "volume": 4,
+      "b_s_mm2": 25.0,
+      "slice_maxima": [
+        2357.2529296875
+      ]
+    },
+    {
+      "volume": 5,
+      "b_s_mm2": 36.0,
+      "slice_maxima": [
+        2302.221923828125
+      ]
+    },
+    {
+      "volume": 6,
+      "b_s_mm2": 50.0,
+      "slice_maxima": [
+        2399.07568359375
+      ]
+    },
+    {
+      "volume": 7,
+      "b_s_mm2": 75.0,
+      "slice_maxima": [
+        2396.47265625
+      ]
+    },
+    {
+      "volume": 8,
+      "b_s_mm2": 100.0,
+      "slice_maxima": [
+        2403.160888671875
+      ]
+    },
+    {
+      "volume": 9,
+      "b_s_mm2": 200.0,
+      "slice_maxima": [
+        2380.0732421875
+      ]
+    },
+    {
+      "volume": 10,
+      "b_s_mm2": 300.0,
+      "slice_maxima": [
+        2387.061767578125
+      ]
+    },
+    {
+      "volume": 11,
+      "b_s_mm2": 400.0,
+      "slice_maxima": [
+        2373.97216796875
+      ]
+    },
+    {
+      "volume": 12,
+      "b_s_mm2": 500.0,
+      "slice_maxima": [
+        2330.71435546875
+      ]
+    },
+    {
+      "volume": 13,
+      "b_s_mm2": 600.0,
+      "slice_maxima": [
+        2327.9951171875
+      ]
+    },
+    {
+      "volume": 14,
+      "b_s_mm2": 700.0,
+      "slice_maxima": [
+        2411.859130859375
+      ]
+    },
+    {
+      "volume": 15,
+      "b_s_mm2": 800.0,
+      "slice_maxima": [
+        2459.651123046875
+      ]
+    },
+    {
+      "volume": 16,
+      "b_s_mm2": 900.0,
+      "slice_maxima": [
+        2456.270263671875
+      ]
+    },
+    {
+      "volume": 17,
+      "b_s_mm2": 1000.0,
+      "slice_maxima": [
+        2437.9140625
+      ]
+    },
+    {
+      "volume": 18,
+      "b_s_mm2": 1100.0,
+      "slice_maxima": [
+        2427.7490234375
+      ]
+    },
+    {
+      "volume": 19,
+      "b_s_mm2": 1200.0,
+      "slice_maxima": [
+        2404.53076171875
+      ]
+    },
+    {
+      "volume": 20,
+      "b_s_mm2": 1600.0,
+      "slice_maxima": [
+        2368.9736328125
+      ]
+    },
+    {
+      "volume": 21,
+      "b_s_mm2": 2000.0,
+      "slice_maxima": [
+        2403.181884765625
+      ]
+    }
+  ],
+  "limitation": "Phantom spins lie at z=0; only the central slice has meaningful anatomy.",
+  "verification": "NIfTI read-back, affine, finiteness, b-values and b-vectors passed"
+}

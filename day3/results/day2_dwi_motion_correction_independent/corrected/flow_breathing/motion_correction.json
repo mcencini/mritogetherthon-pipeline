@@ -1,0 +1,115 @@
+{
+  "method": "within-run Mattes MI translation; first b0 reference",
+  "uses_external_control": false,
+  "reference_input": "/home/mri/team/day2/reconstruction/outputs/flow_breathing/dwi.nii.gz",
+  "reference_volume": 0,
+  "corrected_slice_zero_based": 2,
+  "registration_mask_source": "this run reference volume only",
+  "shape_xyzt": [
+    128,
+    64,
+    5,
+    7
+  ],
+  "b_values": [
+    0.0,
+    0.0,
+    400.0,
+    500.0,
+    600.0,
+    700.0,
+    800.0
+  ],
+  "input_sha256": {
+    "dwi.nii.gz": "3f7454449dda10eee19619656f217ae61f26eda3e6318572f9e4edc63e4b2b7b",
+    "bvals": "06bfa9880b1f4f642082cfff61a30a01fe717f910ac4b0f46679f13d20587d8d",
+    "bvecs": "a694448a89b46778a31f184e39ec0911bd4ed10fa1e22772229323ac79524fb4"
+  },
+  "input_header_tr_s": 1.0,
+  "output_header_tr_s": 8.0,
+  "transforms": [
+    {
+      "volume": 0,
+      "b_s_mm2": 0.0,
+      "forward_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "fallback_to_pcc": false,
+      "optimizer_stop": "anchor copied exactly; no transform estimated"
+    },
+    {
+      "volume": 1,
+      "b_s_mm2": 0.0,
+      "forward_offset_mm": [
+        -0.007751572583624112,
+        3.467760597618597
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -2.0966123961651784,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "volume": 2,
+      "b_s_mm2": 400.0,
+      "forward_offset_mm": [
+        0.02832914203293003,
+        -1.2867786401502441
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0602033537901716,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "volume": 3,
+      "b_s_mm2": 500.0,
+      "forward_offset_mm": [
+        0.0010978487305463671,
+        2.8747710154473523
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.046354694495572,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 9 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "volume": 4,
+      "b_s_mm2": 600.0,
+      "forward_offset_mm": [
+        -0.01379227365203105,
+        0.8636642939563499
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0229447662500577,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 13 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "volume": 5,
+      "b_s_mm2": 700.0,
+      "forward_offset_mm": [
+        -0.02638943496250374,
+        -0.03283635843732148
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0038901108999638,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 12 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "volume": 6,
+      "b_s_mm2": 800.0,
+      "forward_offset_mm": [
+        -0.0013444674612308543,
+        3.4279098045022818
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -0.9932398027740262,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 12 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    }
+  ],
+  "limitations": [
+    "Translation only, no rotation/non-rigid/through-plane correction.",
+    "Output pose is this run first b0 pose, not a known no-motion pose.",
+    "Only central phantom slice is processed; other planes unchanged.",
+    "Within-readout artifacts and local kicks may remain."
+  ],
+  "output_sha256": "520eebc24b82bab91d1898485b026047d998694813d0fe536c45c823b7c06796"
+}

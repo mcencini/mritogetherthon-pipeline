@@ -1,0 +1,209 @@
+{
+  "n_voxels": 405,
+  "b_values": [
+    0.0,
+    1.0,
+    3.0,
+    9.0,
+    18.0,
+    32.0,
+    54.0,
+    88.0,
+    110.0,
+    147.0,
+    180.0,
+    200.0,
+    230.0,
+    270.0,
+    300.0,
+    350.0,
+    400.0,
+    450.0,
+    500.0
+  ],
+  "TE_ms": 61.45,
+  "noise_roi_voxels": 167,
+  "sigma_neighbour": [
+    24.63641493892697,
+    23.063877815165668,
+    26.20895206268826,
+    39.31342809403239,
+    31.450742475225915,
+    28.82984726895709,
+    24.1122358976732,
+    22.01551973265814,
+    26.73313110394203,
+    24.1122358976732,
+    25.684773021434502,
+    28.82984726895709,
+    26.73313110394203,
+    25.684773021434502,
+    22.539698773911905,
+    21.491340691404375,
+    20.442982608896845,
+    15.201192196359193,
+    16.773729320120488
+  ],
+  "sigma_curve_residual": [
+    20.815589054174186,
+    28.722264616950355,
+    29.961259612881413,
+    51.72652942944736,
+    36.06548335638988,
+    41.17728918252115,
+    27.025816867334193,
+    33.641071780788245,
+    30.765956816757306,
+    36.84902554156927,
+    37.9159631714073,
+    39.45734290076357,
+    26.061513741874332,
+    33.99491358483315,
+    27.081907991651537,
+    23.52283220417432,
+    28.147710084370434,
+    22.718850454783475,
+    26.15403039844985
+  ],
+  "snr_proxy_b0": 27.695327503549166,
+  "snr_proxy_b500": 9.84107957079433,
+  "mean_fits": {
+    "raw": {
+      "mono_all": [
+        519.4446287031983,
+        0.0030023429536015747
+      ],
+      "mono_high_b": [
+        360.76401137835614,
+        0.001656810239346643
+      ],
+      "ivim": [
+        669.4063686254844,
+        0.34237737281361547,
+        0.0022437190590043924,
+        0.30537508964752047
+      ],
+      "rss_mono": 54997.718604193724,
+      "rss_ivim": 4428.29137210251,
+      "bic_mono": 157.3304300393508,
+      "bic_ivim": 115.35302809574517
+    },
+    "gaussian": {
+      "mono_all": [
+        519.8523616947393,
+        0.0030027740170903198
+      ],
+      "mono_high_b": [
+        360.9117553585506,
+        0.0016560396410017196
+      ],
+      "ivim": [
+        670.1615073663173,
+        0.3428018590748954,
+        0.002242801516495949,
+        0.3052642079907207
+      ],
+      "rss_mono": 55230.084844399316,
+      "rss_ivim": 4416.145130765275,
+      "bic_mono": 157.41053623698275,
+      "bic_ivim": 115.3008419038004
+    },
+    "nlm": {
+      "mono_all": [
+        519.8617241367622,
+        0.0030138595971886343
+      ],
+      "mono_high_b": [
+        358.22973595714234,
+        0.0016420987460501915
+      ],
+      "ivim": [
+        670.1817907859427,
+        0.34247915718166555,
+        0.002254376836163489,
+        0.3079794554811577
+      ],
+      "rss_mono": 55180.634155364314,
+      "rss_ivim": 4566.924556111404,
+      "bic_mono": 157.3935168177995,
+      "bic_ivim": 115.93872589270455
+    }
+  },
+  "methods": {
+    "raw": {
+      "median_parameters": {
+        "S0": 726.1706120060352,
+        "f": 0.4007723191795002,
+        "D": 0.0020023118030609065,
+        "Dstar": 0.2963385504100098
+      },
+      "converged_voxels": 405,
+      "nonconverged_voxels": 0,
+      "median_effective_sigma_proxy": 24.63641493892697,
+      "mean_curve_relative_change_percent": 0.0,
+      "fast_gap_near_upper_bound_voxels": 28
+    },
+    "gaussian": {
+      "median_parameters": {
+        "S0": 728.6918834535638,
+        "f": 0.385876404446402,
+        "D": 0.00211511099244767,
+        "Dstar": 0.31855405826913025
+      },
+      "converged_voxels": 405,
+      "nonconverged_voxels": 0,
+      "median_effective_sigma_proxy": 16.761003615125553,
+      "mean_curve_relative_change_percent": 0.08661560129427115,
+      "fast_gap_near_upper_bound_voxels": 28
+    },
+    "nlm": {
+      "median_parameters": {
+        "S0": 726.2426613150882,
+        "f": 0.38934437510964165,
+        "D": 0.0020599731795805072,
+        "Dstar": 0.30557353665353865
+      },
+      "converged_voxels": 405,
+      "nonconverged_voxels": 0,
+      "median_effective_sigma_proxy": 14.951380180535894,
+      "mean_curve_relative_change_percent": 0.1837635786395495,
+      "fast_gap_near_upper_bound_voxels": 28
+    }
+  },
+  "comparisons": {
+    "gaussian": {
+      "f": {
+        "median_absolute_change": 0.019987248967051063,
+        "normalised_median_absolute_change_percent": 4.987182999058142
+      },
+      "D": {
+        "median_absolute_change": 9.774305810518946e-05,
+        "normalised_median_absolute_change_percent": 4.881510359963468
+      },
+      "Dstar": {
+        "median_absolute_change": 0.023168884062789608,
+        "normalised_median_absolute_change_percent": 7.818383410033379
+      }
+    },
+    "nlm": {
+      "f": {
+        "median_absolute_change": 0.016231759781787702,
+        "normalised_median_absolute_change_percent": 4.050119982093307
+      },
+      "D": {
+        "median_absolute_change": 0.00010932508018856799,
+        "normalised_median_absolute_change_percent": 5.459942853128281
+      },
+      "Dstar": {
+        "median_absolute_change": 0.020021971266564603,
+        "normalised_median_absolute_change_percent": 6.756451780864316
+      }
+    }
+  },
+  "limitations": [
+    "Real slice has no parameter ground truth; changes do not establish accuracy.",
+    "Tissue differences/model residuals are noise proxies, not an independent noise measurement.",
+    "Spatial filters induce correlated noise and can remove anatomy; magnitude noise floor remains.",
+    "BIC compares mono and IVIM on the same 19 measurements, not the high-b-only fit."
+  ]
+}

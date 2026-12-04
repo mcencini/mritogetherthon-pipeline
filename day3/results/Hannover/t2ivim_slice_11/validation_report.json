@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "objective": "rician",
+  "snr_assumption": 20.0,
+  "mean_signal_1c_params_T2ms_ADC": [
+    130.00736936166126,
+    0.004596871473863815
+  ],
+  "mean_signal_2c_params_f_T2p_Dp_T2t_Dt": [
+    0.32136980067471477,
+    149.22553326256354,
+    0.028746083761764508,
+    153.397677239266,
+    0.0021779871686327767
+  ],
+  "mean_2c_optimizer_success": true,
+  "rss": {
+    "one_compartment": 0.1644700961593298,
+    "two_compartments": 0.008076202745089436
+  },
+  "rss_based_bic": {
+    "one_compartment": -186.82059832393082,
+    "two_compartments": -284.56709216350436
+  },
+  "bic_note": "Exercise formula based on Gaussian RSS; this is not a Rician likelihood BIC.",
+  "slice_index_zero_based": 11,
+  "slice_voxels": 833,
+  "finite_slice_fits": 833,
+  "slice_parameter_medians": {
+    "f": 0.4009929186701774,
+    "T2*_p (ms)": 199.65823004344514,
+    "D_p (mm²/s)": 0.018604294314814352,
+    "T2*_t (ms)": 149.4049637798944,
+    "D_t (mm²/s)": 0.0019014023188195534
+  },
+  "model_limit_checks": "Passed f=0, f=1, and S(b=0, shortest TE)=1 checks."
+}

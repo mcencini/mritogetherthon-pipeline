@@ -1,0 +1,37 @@
+{
+  "selected_model_for_this_simulation": "mono",
+  "selection_metric": "lowest mean image nRMSE at the prespecified final pass versus the pose-matched control",
+  "selected_corrected_nifti": "mono/corrected.nii.gz",
+  "mean_final_control_nrmse": {
+    "mono": 0.046762207273526916,
+    "double": 0.04772162545538906
+  },
+  "final_b500_control_nrmse": {
+    "mono": 0.07549149543046951,
+    "double": 0.07670122385025024
+  },
+  "held_out_b_nrmse": {
+    "mono": {
+      "400.0": 0.10605467110872269,
+      "500.0": 0.14064344763755798,
+      "600.0": 0.07178812474012375,
+      "700.0": 0.08201844990253448,
+      "800.0": 0.09695910662412643
+    },
+    "double": {
+      "400.0": 0.10117710381746292,
+      "500.0": 0.13996852934360504,
+      "600.0": 0.07122749090194702,
+      "700.0": 0.07765937596559525,
+      "800.0": 0.08599713444709778
+    }
+  },
+  "mean_held_out_b_nrmse": {
+    "mono": 0.09949276000261306,
+    "double": 0.0952059268951416
+  },
+  "both_corrected_outputs_frozen_before_scoring": {
+    "mono": "e7ea13e1ecba0a9938562243688a86ed8b5759ec6dc0a89e560f1ca6747cfd40",
+    "double": "c5b03d5c95a32eba4184d98bb7412056709ed84a908ae228aa4c41480b3b81d2"
+  }
+}

@@ -1,0 +1,7 @@
+# Keep the small bundled binary input and generated results byte-for-byte.
+*.nii -text
+*.nii.gz -text
+*.npz -text
+
+# Retain notebook execution outputs despite the environment nbstripout default.
+*.ipynb -filter

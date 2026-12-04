@@ -1,0 +1,369 @@
+{
+  "input_header_tr_seconds": 1.0,
+  "alignment_shifts_pixels": [
+    [
+      0.0,
+      1.975000023841858
+    ],
+    [
+      0.0,
+      0.125
+    ],
+    [
+      0.0,
+      2.6500000953674316
+    ],
+    [
+      0.0,
+      0.42500001192092896
+    ],
+    [
+      0.0,
+      1.5
+    ],
+    [
+      0.0,
+      1.975000023841858
+    ],
+    [
+      0.0,
+      0.125
+    ]
+  ],
+  "forward_translation_mm": [
+    [
+      -0.0,
+      -3.7031250447034836
+    ],
+    [
+      -0.0,
+      -0.234375
+    ],
+    [
+      -0.0,
+      -4.968750178813934
+    ],
+    [
+      -0.0,
+      -0.7968750223517418
+    ],
+    [
+      -0.0,
+      -2.8125
+    ],
+    [
+      -0.0,
+      -3.7031250447034836
+    ],
+    [
+      -0.0,
+      -0.234375
+    ]
+  ],
+  "residual_scores": [
+    0.001051673898473382,
+    0.0028459078166633844,
+    0.012234310619533062,
+    0.013703325763344765,
+    0.014753616414964199,
+    0.0015805666334927082,
+    0.006001911126077175
+  ],
+  "residual_threshold": 0.028019576267013326,
+  "nonrigid_candidates": [],
+  "nonrigid_applied": [],
+  "nonrigid_diagnostics": [],
+  "b0_MI_diagnostics": [
+    {
+      "forward_offset_mm": [
+        -0.004917324486582307,
+        -3.7130555426974503
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -2.1242094274644616,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 9 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        -0.002590002886624207,
+        -0.253917880402314
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -2.099701366657647,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.03603275269548673,
+        -4.999821236143596
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0621742243019017,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 10 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.01547378968246433,
+        -0.8361221290497555
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0469517821707768,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 12 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.0030852218849444575,
+        -2.833198411943068
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.024483736784562,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 12 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.0019549633574242687,
+        -3.738953639695218
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -1.0036013512030588,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 11 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    },
+    {
+      "forward_offset_mm": [
+        0.01121569643489869,
+        -0.28031953603206833
+      ],
+      "fallback_to_pcc": false,
+      "metric_value": -0.9934600558574262,
+      "optimizer_stop": "RegularStepGradientDescentOptimizerv4: Step too small after 13 iterations. Current step (0.00390625) is less than minimum step (0.005)."
+    }
+  ],
+  "metrics": {
+    "before": {
+      "by_volume": [
+        {
+          "nrmse": 0.3190526068210602,
+          "ncc": 0.6629917837527046,
+          "ssim": 0.34206128120422363,
+          "mean_signal_ratio": 0.9838317036628723
+        },
+        {
+          "nrmse": 0.02985226735472679,
+          "ncc": 0.996850142205735,
+          "ssim": 0.992638349533081,
+          "mean_signal_ratio": 1.0000207424163818
+        },
+        {
+          "nrmse": 0.4293335974216461,
+          "ncc": 0.5948642405895909,
+          "ssim": 0.21406526863574982,
+          "mean_signal_ratio": 0.9711551070213318
+        },
+        {
+          "nrmse": 0.13415850698947906,
+          "ncc": 0.9597564685378673,
+          "ssim": 0.8960517644882202,
+          "mean_signal_ratio": 1.0003429651260376
+        },
+        {
+          "nrmse": 0.33520469069480896,
+          "ncc": 0.7588789443528704,
+          "ssim": 0.42303869128227234,
+          "mean_signal_ratio": 0.9916282296180725
+        },
+        {
+          "nrmse": 0.381401389837265,
+          "ncc": 0.7006328348556625,
+          "ssim": 0.3332110345363617,
+          "mean_signal_ratio": 0.9842734932899475
+        },
+        {
+          "nrmse": 0.04075748845934868,
+          "ncc": 0.9964981471642284,
+          "ssim": 0.9901886582374573,
+          "mean_signal_ratio": 1.00056791305542
+        }
+      ],
+      "mean": {
+        "nrmse": 0.23853722108261927,
+        "ncc": 0.8100675087798085,
+        "ssim": 0.5987507211310523,
+        "mean_signal_ratio": 0.9902600220271519
+      }
+    },
+    "paired_rigid": {
+      "by_volume": [
+        {
+          "nrmse": 0.0015569478273391724,
+          "ncc": 0.9999914661068225,
+          "ssim": 0.9999779462814331,
+          "mean_signal_ratio": 1.000024437904358
+        },
+        {
+          "nrmse": 0.010738850571215153,
+          "ncc": 0.9995926927289895,
+          "ssim": 0.9988448023796082,
+          "mean_signal_ratio": 0.9999825358390808
+        },
+        {
+          "nrmse": 0.056882183998823166,
+          "ncc": 0.9923570034683514,
+          "ssim": 0.9775521755218506,
+          "mean_signal_ratio": 0.9993606209754944
+        },
+        {
+          "nrmse": 0.06348062306642532,
+          "ncc": 0.9909558641913592,
+          "ssim": 0.9735317230224609,
+          "mean_signal_ratio": 1.0002042055130005
+        },
+        {
+          "nrmse": 0.06684905290603638,
+          "ncc": 0.9902148329029423,
+          "ssim": 0.970451831817627,
+          "mean_signal_ratio": 0.9996673464775085
+        },
+        {
+          "nrmse": 0.00429789163172245,
+          "ncc": 0.9999608636958129,
+          "ssim": 0.9998939633369446,
+          "mean_signal_ratio": 1.000051498413086
+        },
+        {
+          "nrmse": 0.026940977200865746,
+          "ncc": 0.9984712022334384,
+          "ssim": 0.995243489742279,
+          "mean_signal_ratio": 1.0003063678741455
+        }
+      ],
+      "mean": {
+        "nrmse": 0.03296378960034677,
+        "ncc": 0.995934846475388,
+        "ssim": 0.9879279903003148,
+        "mean_signal_ratio": 0.9999424304280963
+      }
+    },
+    "paired_hybrid": {
+      "by_volume": [
+        {
+          "nrmse": 0.0015569478273391724,
+          "ncc": 0.9999914661068225,
+          "ssim": 0.9999779462814331,
+          "mean_signal_ratio": 1.000024437904358
+        },
+        {
+          "nrmse": 0.010738850571215153,
+          "ncc": 0.9995926927289895,
+          "ssim": 0.9988448023796082,
+          "mean_signal_ratio": 0.9999825358390808
+        },
+        {
+          "nrmse": 0.056882183998823166,
+          "ncc": 0.9923570034683514,
+          "ssim": 0.9775521755218506,
+          "mean_signal_ratio": 0.9993606209754944
+        },
+        {
+          "nrmse": 0.06348062306642532,
+          "ncc": 0.9909558641913592,
+          "ssim": 0.9735317230224609,
+          "mean_signal_ratio": 1.0002042055130005
+        },
+        {
+          "nrmse": 0.06684905290603638,
+          "ncc": 0.9902148329029423,
+          "ssim": 0.970451831817627,
+          "mean_signal_ratio": 0.9996673464775085
+        },
+        {
+          "nrmse": 0.00429789163172245,
+          "ncc": 0.9999608636958129,
+          "ssim": 0.9998939633369446,
+          "mean_signal_ratio": 1.000051498413086
+        },
+        {
+          "nrmse": 0.026940977200865746,
+          "ncc": 0.9984712022334384,
+          "ssim": 0.995243489742279,
+          "mean_signal_ratio": 1.0003063678741455
+        }
+      ],
+      "mean": {
+        "nrmse": 0.03296378960034677,
+        "ncc": 0.995934846475388,
+        "ssim": 0.9879279903003148,
+        "mean_signal_ratio": 0.9999424304280963
+      }
+    },
+    "b0_MI_rigid": {
+      "by_volume": [
+        {
+          "nrmse": 0.0011247890070080757,
+          "ncc": 0.9999955469758286,
+          "ssim": 0.9999879002571106,
+          "mean_signal_ratio": 1.0000190734863281
+        },
+        {
+          "nrmse": 0.010578149929642677,
+          "ncc": 0.9996050449185588,
+          "ssim": 0.9988811016082764,
+          "mean_signal_ratio": 0.9999752044677734
+        },
+        {
+          "nrmse": 0.05741118639707565,
+          "ncc": 0.9922149944313922,
+          "ssim": 0.9772166013717651,
+          "mean_signal_ratio": 0.999294102191925
+        },
+        {
+          "nrmse": 0.06363072991371155,
+          "ncc": 0.9909129617453578,
+          "ssim": 0.9733559489250183,
+          "mean_signal_ratio": 1.0001494884490967
+        },
+        {
+          "nrmse": 0.0670185461640358,
+          "ncc": 0.9901650620617081,
+          "ssim": 0.9702558517456055,
+          "mean_signal_ratio": 0.9996375441551208
+        },
+        {
+          "nrmse": 0.004749532323330641,
+          "ncc": 0.9999521812307794,
+          "ssim": 0.9998742938041687,
+          "mean_signal_ratio": 0.9999918341636658
+        },
+        {
+          "nrmse": 0.028160344809293747,
+          "ncc": 0.998330014747469,
+          "ssim": 0.9948430061340332,
+          "mean_signal_ratio": 1.0002403259277344
+        }
+      ],
+      "mean": {
+        "nrmse": 0.03323903979201402,
+        "ncc": 0.9958822580158706,
+        "ssim": 0.9877735291208539,
+        "mean_signal_ratio": 0.9999010818345206
+      }
+    }
+  },
+  "adc_control_agreement": {
+    "before": {
+      "rmse_mm2_s": 0.0004463987571111474,
+      "negative_adc_voxels": 986
+    },
+    "paired_rigid": {
+      "rmse_mm2_s": 0.00017967107255640832,
+      "negative_adc_voxels": 961
+    },
+    "paired_hybrid": {
+      "rmse_mm2_s": 0.00017967107255640832,
+      "negative_adc_voxels": 961
+    },
+    "b0_MI_rigid": {
+      "rmse_mm2_s": 0.00017928956348926768,
+      "negative_adc_voxels": 960
+    }
+  }
+}

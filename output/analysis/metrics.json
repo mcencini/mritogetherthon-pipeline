@@ -1,0 +1,22 @@
+{
+  "adc_model": "ADC_x, monoexponential with fitted S0",
+  "adc_units": "mm^2/s",
+  "n_volumes": 7,
+  "n_b0_volumes": 1,
+  "b_values_s_mm2": "0 5 200 500 600 700 1100",
+  "signal_mask_rule": "fraction of the 99th percentile of positive mean b=0 signal",
+  "signal_mask_fraction": 0.2,
+  "signal_mask_threshold": 372.10881347656255,
+  "n_signal_mask_voxels": 2875,
+  "n_fitted_voxels": 2875,
+  "fitted_fraction_in_signal_mask": 1.0,
+  "adc_median_mm2_s": 5.199880479920983e-05,
+  "adc_p95_mm2_s": 0.002889172886809973,
+  "median_signal_rmse_over_fitted_s0": 0.03217070937921816,
+  "p95_signal_rmse_over_fitted_s0": 0.14880542655803014,
+  "fraction_adc_at_zero_bound": 0.27269565217391306,
+  "fraction_adc_at_upper_bound": 0.0,
+  "adc_upper_bound_mm2_s": 0.01,
+  "leave_one_b_out_median_adc_range_mm2_s": 3.366745359958457e-05,
+  "leave_one_b_out_p95_adc_range_mm2_s": 0.0009584094941576716
+}

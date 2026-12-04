@@ -1,0 +1,17 @@
+{
+  "method": "joint 2-D NLM after motion correction",
+  "sigma_proxy": 163.07490235147887,
+  "sigma_estimator": "b0 neighbour-difference spatial variation proxy; includes structure/artifacts",
+  "slice_index": 0,
+  "roi_voxels": 1188,
+  "mask_voxels": 2632,
+  "nrmse_to_input_percent": [
+    10.170446979510857,
+    10.823024475484974,
+    11.264618025615519,
+    11.292909702876536,
+    10.732479962147895,
+    11.35403188572251,
+    11.473714037496995
+  ]
+}

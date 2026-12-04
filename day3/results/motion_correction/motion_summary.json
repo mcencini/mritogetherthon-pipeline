@@ -1,0 +1,65 @@
+{
+  "type": "2D frame-to-reference; not slice-to-volume",
+  "snr": 30,
+  "seed": 1,
+  "n_frames": 60,
+  "pixel_size_mm": [
+    1.875,
+    1.875
+  ],
+  "breathing": {
+    "rmse_before": 0.08338580091395216,
+    "rmse_after_rigid": 0.032953862602913074,
+    "displacement_mae_mm": 0.049555360221347475,
+    "displacement_max_error_mm": 0.15951670010966
+  },
+  "kicks": {
+    "rmse_before": 0.02827118567947622,
+    "rmse_rigid": 0.02780228825643017,
+    "rmse_nonrigid": 0.019446175804879853,
+    "active_frame_rmse_before": 0.07791913730819866,
+    "active_frame_rmse_rigid": 0.06242898004743575,
+    "active_frame_rmse_nonrigid": 0.03091333395435156,
+    "active_endpoint_error_before_mm": 1.654328757425044,
+    "active_endpoint_error_after_mm": 0.7399285664087407,
+    "inactive_endpoint_error_after_mm": 0.18385729029826445,
+    "folded_pixel_fraction": 0.0
+  },
+  "mixed": {
+    "rmse_before": 0.08847662220609752,
+    "rmse_rigid": 0.0380551482559549,
+    "rmse_hybrid": 0.03319462092713399,
+    "rmse_nonrigid_every_frame": 0.030954083497119794,
+    "nonrigid_frames": [
+      7,
+      8,
+      9,
+      20,
+      21,
+      22,
+      42,
+      43,
+      44
+    ],
+    "nonrigid_times_s": [
+      0.7000000000000001,
+      0.8,
+      0.9,
+      2.0,
+      2.1,
+      2.2,
+      4.2,
+      4.3,
+      4.4
+    ],
+    "selection_precision_against_truth": 1.0,
+    "selection_recall_against_truth": 1.0,
+    "endpoint_error_hybrid_mm": 0.18380242945766184,
+    "folded_pixel_fraction": 0.0
+  },
+  "limitations": [
+    "Only 2D in-plane motion; no through-plane reconstruction.",
+    "Optical flow is ambiguous in uniform tissue and may invent small motion in static frames.",
+    "The image-only gate assumes most frames contain no local kick."
+  ]
+}

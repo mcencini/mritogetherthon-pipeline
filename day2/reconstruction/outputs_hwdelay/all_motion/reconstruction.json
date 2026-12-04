@@ -1,0 +1,97 @@
+{
+  "dataset": "all_motion",
+  "shape_xyzt": [
+    128,
+    64,
+    1,
+    7
+  ],
+  "bvalues_s_mm2": [
+    0.0,
+    0.0,
+    400.0,
+    500.0,
+    600.0,
+    700.0,
+    800.0
+  ],
+  "slice_order": [
+    0
+  ],
+  "voxel_spacing_mm": [
+    1.875,
+    1.875,
+    9.0
+  ],
+  "excited_slice_thickness_mm": 3.0,
+  "volume_interval_s": 8.0,
+  "slice_centres_z_mm": [
+    0.0
+  ],
+  "coordinate_convention": "Synthetic phantom x/y/z; centred FFT grid; affine code 2",
+  "method": "epi.regrid linear complex interpolation + BART fft -iu 3",
+  "partial_fourier": "48/64 lines, zero filling",
+  "delay_us": 0,
+  "even_odd_phase_correction_rad": 0,
+  "motion_correction": false,
+  "volume_normalization": false,
+  "bart_version": "v0.9.00",
+  "sequence_file": "/home/mri/team/day1/output/sequence.seq",
+  "bvals_file": "/home/mri/team/day1/output/bvals",
+  "bvecs_file": "/home/mri/team/day1/output/bvecs",
+  "sequence_sha256": "6ac382607116a627b7a26feee2f67dd58b2e90c304c040fce3daea8d4d2a8f4a",
+  "input_exports": "/home/mri/team/day2/reconstruction/koma_exports_hwdelay/all_motion",
+  "volume_statistics": [
+    {
+      "volume": 0,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        2457.9638671875
+      ]
+    },
+    {
+      "volume": 1,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        2429.070556640625
+      ]
+    },
+    {
+      "volume": 2,
+      "b_s_mm2": 400.0,
+      "slice_maxima": [
+        2475.75537109375
+      ]
+    },
+    {
+      "volume": 3,
+      "b_s_mm2": 500.0,
+      "slice_maxima": [
+        2408.289306640625
+      ]
+    },
+    {
+      "volume": 4,
+      "b_s_mm2": 600.0,
+      "slice_maxima": [
+        2366.417236328125
+      ]
+    },
+    {
+      "volume": 5,
+      "b_s_mm2": 700.0,
+      "slice_maxima": [
+        2454.998046875
+      ]
+    },
+    {
+      "volume": 6,
+      "b_s_mm2": 800.0,
+      "slice_maxima": [
+        2417.0390625
+      ]
+    }
+  ],
+  "limitation": "Phantom spins lie at z=0; only the central slice has meaningful anatomy.",
+  "verification": "NIfTI read-back, affine, finiteness, b-values and b-vectors passed"
+}
