@@ -3,8 +3,7 @@ Pkg.activate("/opt/julia/env")
 
 using KomaMRI
 
-ROOT = normpath("/home/mri/data/")
-phantom_utils_dir = normpath(joinpath(ROOT, "phantom-utils"))
+phantom_utils_dir = normpath(joinpath(@__DIR__, "phantom-utils"))
 
 include(joinpath(phantom_utils_dir, "GaussianKick.jl"))
 include(joinpath(phantom_utils_dir, "compile_motion.jl"))
@@ -20,7 +19,7 @@ sys = Scanner()
 ####-------------OBJECT-------------
 # 2D placenta phantom
 # Placenta with flow motion
-DIR = normpath(joinpath(ROOT, "phantoms"))
+DIR = normpath("/home/mri/data/phantoms")
 ivs   = read_phantom(joinpath(DIR, "ivs.phantom"));
 outer = read_phantom(joinpath(DIR, "outer.phantom"));
 
