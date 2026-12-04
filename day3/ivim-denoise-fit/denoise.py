@@ -17,7 +17,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "day2-motion-correction"))
 
 from correct_day2_dwi_independent import CENTRAL_SLICE, tissue_mask
-from denoise_fit_helpers import robust_sigma, uniform_region
+from denoise_fit_helpers import robust_sigma, uniform_region, noise_from_neighbours
 
 CASES = ("flow_only", "flow_breathing", "all_motion")
 
@@ -174,9 +174,75 @@ def run_day2_denoising(repo, *, output_dir=None):
     return report
 
 
+def run_single_dataset(input_dir, output_dir):
+    """Denoise motion-corrected data; use a labelled spatial proxy for a single b0."""
+    input_dir, output_dir = Path(input_dir).resolve(), Path(output_dir).resolve()
+    if input_dir == output_dir:
+        raise ValueError("Input and output directories must differ")
+    image = nib.load(input_dir / "dwi.nii.gz")
+    original = np.asarray(image.dataobj)
+    bvals = np.loadtxt(input_dir / "bvals", ndmin=1)
+    bvecs = np.loadtxt(input_dir / "bvecs", ndmin=2)
+    if original.ndim != 4 or original.shape[2] not in (1, 5) or original.shape[3] != len(bvals) or bvecs.shape != (3, len(bvals)) or not np.isfinite(original).all():
+        raise ValueError("Expected finite single- or five-slice DWI and matching gradients")
+    b0s = np.flatnonzero(bvals == 0)
+    if len(b0s) == 0:
+        raise ValueError("At least one b=0 is required")
+    slice_index = original.shape[2] // 2
+    data = original[:, :, slice_index, :].astype(np.float64)
+    screening = input_dir / "screening_maps.npz"
+    if screening.is_file():
+        with np.load(screening) as maps:
+            mask = maps["mask"].astype(bool)
+    else:
+        mask = tissue_mask(data[..., b0s[0]])
+    if mask.shape != data.shape[:2] or not mask.any():
+        raise ValueError("Invalid tissue mask")
+    region = uniform_region(data[..., [b0s[0]]], mask)
+    if len(b0s) >= 2:
+        filtered, sigma = filter_volumes(data, mask, region, tuple(b0s[:2]))
+        estimator = "robust difference of b0 repeats / sqrt(2)"
+    else:
+        # A spatial variation proxy, NOT a calibrated receiver noise estimate.
+        sigma = float(noise_from_neighbours(data[..., [b0s[0]]], region)[0])
+        if not np.isfinite(sigma) or sigma < 0:
+            raise ValueError("Insufficient uniform tissue to estimate spatial variation")
+        estimator = "b0 neighbour-difference spatial variation proxy; includes structure/artifacts"
+        filtered = data.copy()
+        if sigma > np.finfo(data.dtype).eps * np.max(np.abs(data[mask])):
+            nearest = ndimage.distance_transform_edt(~mask, return_distances=False, return_indices=True)
+            filled = data[tuple(nearest)]
+            joint = denoise_nl_means(filled, patch_size=3, patch_distance=3,
+                                    h=0.8 * sigma, sigma=sigma, fast_mode=True,
+                                    preserve_range=True, channel_axis=-1)
+            filtered[mask] = joint[mask]
+    result = original.astype(np.float32, copy=True)
+    result[:, :, slice_index, :] = filtered
+    output_dir.mkdir(parents=True, exist_ok=True)
+    header = image.header.copy()
+    header.set_data_dtype(np.float32)
+    nib.save(nib.Nifti1Image(result, image.affine, header), output_dir / "dwi.nii.gz")
+    for name in ("bvals", "bvecs"):
+        shutil.copyfile(input_dir / name, output_dir / name)
+    changes = relative_rmse(data, filtered, mask)
+    report = {"method": "joint 2-D NLM after motion correction", "sigma_proxy": sigma,
+              "sigma_estimator": estimator, "slice_index": slice_index,
+              "roi_voxels": int(region.sum()), "mask_voxels": int(mask.sum()),
+              "nrmse_to_input_percent": changes.tolist()}
+    (output_dir / "denoise_summary.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    plot_comparison(data[..., -1], filtered[..., -1], mask, "Denoising comparison", output_dir / "denoise_comparison.png")
+    print(json.dumps(report, indent=2))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--input-dir", type=Path, help="Single motion-corrected dataset directory")
     args = parser.parse_args()
-    run_day2_denoising(args.repo, output_dir=args.output_dir)
+    if args.input_dir:
+        if not args.output_dir:
+            parser.error("--input-dir requires --output-dir")
+        run_single_dataset(args.input_dir, args.output_dir)
+    else:
+        run_day2_denoising(args.repo, output_dir=args.output_dir)
