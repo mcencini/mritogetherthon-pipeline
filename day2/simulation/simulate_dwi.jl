@@ -103,7 +103,7 @@ function build_notebook_phantom(phantom_dir)
     t = collect(0.0:0.01:(60 / breathing_rate))
     curve = TimeCurve(t=t, t_unit=sinpi.((breathing_rate / 60) .* t).^2, periodic=true)
     breathing = translate(0.0, -breathing_amp, 0.0, curve)
-    peaks = (11.40, 25.72, 43.20)
+    peaks = (8.2234, 24.0684, 40.1234)
     amplitudes = (0.008, 0.007, 0.009)
     centers_x = (-0.06, 0.05, 0.0)
     center_y = sum(placenta.y) / length(placenta)
@@ -233,7 +233,7 @@ function simulate_main(args=ARGS)
             "continuous_motion_clock"=>true, "compiled_motion"=>false,
             "breathing_rate_per_min"=>12.0, "breathing_amplitude_m"=>0.005,
             "breathing_enabled"=>dataset != "flow_only", "kicks_enabled"=>dataset == "all_motion",
-            "kick_peaks_s"=>[11.40,25.72,43.20], "kick_amplitudes_m"=>[0.008,0.007,0.009],
+            "kick_peaks_s"=>[8.1234,24.0584,40.1234], "kick_amplitudes_m"=>[0.008,0.007,0.009],
             "kick_centers_x_m"=>[-0.06,0.05,0.0], "kick_sigma_m"=>0.03, "kick_duration_s"=>0.4,
             "motion_direction"=>[0.0,-1.0], "scanner_B0_T"=>scanner.limits.B0,
             "gpu"=>false, "nthreads"=>1, "precision"=>case_params["precision"], "dt_s"=>1e-3, "dt_rf_s"=>5e-5)
