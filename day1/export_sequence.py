@@ -1,6 +1,8 @@
 """Export the team's seven-volume Day 1 sequence with 1–5 slices in the TogetherThon Docker environment."""
 
 import argparse
+from contextlib import redirect_stdout
+import io
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -27,10 +29,15 @@ def export_sequence(output_dir, n_slices=1):
 
     setup = {}
     for index in range(6, 25, 2):
-        run_cell(index, setup)
         if index == 8:
-            # Override before later cells derive slice positions, order and timing.
+            # The notebook prints its own milestone defaults before our overrides.
+            with redirect_stdout(io.StringIO()):
+                run_cell(index, setup)
             setup.update(plot=False, n_slices=n_slices, MILESTONE=3 if n_slices == 1 else 4, te=float(setup["tr"]))
+            print(f"Selected b-values (s/mm²): {', '.join(map(str, B_VALUES))}")
+            print(f"Selected slices: {n_slices}; navigators per slice: {setup['n_nav']}")
+        else:
+            run_cell(index, setup)
     if (setup["n_slices"], setup["n_nav"], setup["n_reps"], setup["diff_axis"]) != (n_slices, 3, 1, "x"):
         raise ValueError("Expected the requested slice count, three navigators, one repetition and x diffusion.")
 

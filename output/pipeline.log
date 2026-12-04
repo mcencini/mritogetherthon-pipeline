@@ -1,6 +1,7 @@
 
 Day 1: sequence
-milestone 4: b = 500, 3 navigators, 5 slice(s)
+Selected b-values (s/mm²): 0, 5, 200, 500, 600, 700, 1100
+Selected slices: 1; navigators per slice: 3
 excitation: peak B1 = 7.7 uT, slice gradient 10.4 mT/m
 refocusing sinc: peak B1 = 9.3 uT, slice gradient 3.3 mT/m
 refocusing SLR: peak B1 = 18.0 uT, slice gradient 3.3 mT/m
@@ -14,8 +15,8 @@ TE min (without diffusion): 32.61 ms
 Minimum common TE on 20 us grid: 52.920 ms; capacity 1102.159 s/mm²; target 1100 s/mm²
 per slice: 80.20 ms (+ 7919.80 ms delay), TR 8000.000 ms (target 8000.000 ms)
 Timing check passed successfully
-written: /tmp/day1-volume-checks-p2_hfs_m/volume-0.seq
-checking /tmp/day1-volume-checks-p2_hfs_m/volume-0.seq
+written: /tmp/day1-volume-checks-f4veg8g8/volume-0.seq
+checking /tmp/day1-volume-checks-f4veg8g8/volume-0.seq
 
 [1] definitions
   [PASS] required definitions present
@@ -65,8 +66,8 @@ Well done -- this sequence is ready for simulation (SIMULATE = True at the botto
 diffusion: b = 5 s/mm^2, dir = [1. 0. 0.], G = 6.1 mT/m, delta = 9.45 ms, Delta = 24.45 ms
 per slice: 80.20 ms (+ 7919.80 ms delay), TR 8000.000 ms (target 8000.000 ms)
 Timing check passed successfully
-written: /tmp/day1-volume-checks-p2_hfs_m/volume-1.seq
-checking /tmp/day1-volume-checks-p2_hfs_m/volume-1.seq for milestone 3
+written: /tmp/day1-volume-checks-f4veg8g8/volume-1.seq
+checking /tmp/day1-volume-checks-f4veg8g8/volume-1.seq for milestone 3
 
 [1] definitions
   [PASS] required definitions present
@@ -117,8 +118,8 @@ Well done -- this sequence is ready for simulation (SIMULATE = True at the botto
 diffusion: b = 200 s/mm^2, dir = [1. 0. 0.], G = 38.3 mT/m, delta = 9.45 ms, Delta = 24.45 ms
 per slice: 80.20 ms (+ 7919.80 ms delay), TR 8000.000 ms (target 8000.000 ms)
 Timing check passed successfully
-written: /tmp/day1-volume-checks-p2_hfs_m/volume-2.seq
-checking /tmp/day1-volume-checks-p2_hfs_m/volume-2.seq for milestone 3
+written: /tmp/day1-volume-checks-f4veg8g8/volume-2.seq
+checking /tmp/day1-volume-checks-f4veg8g8/volume-2.seq for milestone 3
 
 [1] definitions
   [PASS] required definitions present
@@ -169,8 +170,8 @@ Well done -- this sequence is ready for simulation (SIMULATE = True at the botto
 diffusion: b = 500 s/mm^2, dir = [1. 0. 0.], G = 60.6 mT/m, delta = 9.45 ms, Delta = 24.45 ms
 per slice: 80.20 ms (+ 7919.80 ms delay), TR 8000.000 ms (target 8000.000 ms)
 Timing check passed successfully
-written: /tmp/day1-volume-checks-p2_hfs_m/volume-3.seq
-checking /tmp/day1-volume-checks-p2_hfs_m/volume-3.seq for milestone 3
+written: /tmp/day1-volume-checks-f4veg8g8/volume-3.seq
+checking /tmp/day1-volume-checks-f4veg8g8/volume-3.seq for milestone 3
 
 [1] definitions
   [PASS] required definitions present
@@ -221,8 +222,8 @@ Well done -- this sequence is ready for simulation (SIMULATE = True at the botto
 diffusion: b = 600 s/mm^2, dir = [1. 0. 0.], G = 66.4 mT/m, delta = 9.45 ms, Delta = 24.45 ms
 per slice: 80.20 ms (+ 7919.80 ms delay), TR 8000.000 ms (target 8000.000 ms)
 Timing check passed successfully
-written: /tmp/day1-volume-checks-p2_hfs_m/volume-4.seq
-checking /tmp/day1-volume-checks-p2_hfs_m/volume-4.seq for milestone 3
+written: /tmp/day1-volume-checks-f4veg8g8/volume-4.seq
+checking /tmp/day1-volume-checks-f4veg8g8/volume-4.seq for milestone 3
 
 [1] definitions
   [PASS] required definitions present
@@ -273,8 +274,8 @@ Well done -- this sequence is ready for simulation (SIMULATE = True at the botto
 diffusion: b = 700 s/mm^2, dir = [1. 0. 0.], G = 71.7 mT/m, delta = 9.45 ms, Delta = 24.45 ms
 per slice: 80.20 ms (+ 7919.80 ms delay), TR 8000.000 ms (target 8000.000 ms)
 Timing check passed successfully
-written: /tmp/day1-volume-checks-p2_hfs_m/volume-5.seq
-checking /tmp/day1-volume-checks-p2_hfs_m/volume-5.seq for milestone 3
+written: /tmp/day1-volume-checks-f4veg8g8/volume-5.seq
+checking /tmp/day1-volume-checks-f4veg8g8/volume-5.seq for milestone 3
 
 [1] definitions
   [PASS] required definitions present
@@ -325,8 +326,8 @@ Well done -- this sequence is ready for simulation (SIMULATE = True at the botto
 diffusion: b = 1100 s/mm^2, dir = [1. 0. 0.], G = 89.9 mT/m, delta = 9.45 ms, Delta = 24.45 ms
 per slice: 80.20 ms (+ 7919.80 ms delay), TR 8000.000 ms (target 8000.000 ms)
 Timing check passed successfully
-written: /tmp/day1-volume-checks-p2_hfs_m/volume-6.seq
-checking /tmp/day1-volume-checks-p2_hfs_m/volume-6.seq for milestone 3
+written: /tmp/day1-volume-checks-f4veg8g8/volume-6.seq
+checking /tmp/day1-volume-checks-f4veg8g8/volume-6.seq for milestone 3
 
 [1] definitions
   [PASS] required definitions present
@@ -383,7 +384,7 @@ Day 2: simulation and reconstruction (all_motion)
 Loaded 65295 spins; 7 volumes; 1 slices; 56.00000000000002 s
 Simulating all_motion continuously...
 Applying 3 us hardware timing error; exporting ideal trajectory
-357 ADCs shifted by -3.00 us -> /tmp/jl_iiPP2Y/sequence_hwdelay.seq
+357 ADCs shifted by -3.00 us -> /tmp/jl_mtHnFM/sequence_hwdelay.seq
 [ Info: Loading sequence sequence_hwdelay.seq ...
 [ Info: Simulation will be run on the CPU with only 1 thread. To enable multi-threading, start julia with --threads=auto
 ┌ Info: Running simulation in the CPU with 1 thread(s)
@@ -392,139 +393,139 @@ Applying 3 us hardware timing error; exporting ideal trajectory
 │   spins = 65295
 │   time_points = 83364
 └   adc_points = 51408
-Running simulation...   1%|█▋                                                                                                                                                |  ETA: 0:04:40[K
+Running simulation...   1%|█▋                                                                                                                                                |  ETA: 0:04:52[K
    simulated_blocks: 2[K
           rf_blocks: 1[K
         acq_samples: 0[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   2%|██▍                                                                                                                                               |  ETA: 0:04:17[K
+[K[A[K[A[K[ARunning simulation...   2%|██▍                                                                                                                                               |  ETA: 0:04:26[K
    simulated_blocks: 3[K
           rf_blocks: 1[K
         acq_samples: 432[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   2%|███▎                                                                                                                                              |  ETA: 0:03:26[K
+[K[A[K[A[K[ARunning simulation...   2%|███▎                                                                                                                                              |  ETA: 0:03:34[K
    simulated_blocks: 4[K
           rf_blocks: 2[K
         acq_samples: 432[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   3%|████                                                                                                                                              |  ETA: 0:03:23[K
+[K[A[K[A[K[ARunning simulation...   3%|████                                                                                                                                              |  ETA: 0:03:30[K
    simulated_blocks: 5[K
           rf_blocks: 2[K
         acq_samples: 901[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   3%|████▉                                                                                                                                             |  ETA: 0:03:21[K
+[K[A[K[A[K[ARunning simulation...   3%|████▉                                                                                                                                             |  ETA: 0:03:30[K
    simulated_blocks: 6[K
           rf_blocks: 2[K
         acq_samples: 1391[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   4%|█████▋                                                                                                                                            |  ETA: 0:03:20[K
+[K[A[K[A[K[ARunning simulation...   4%|█████▋                                                                                                                                            |  ETA: 0:03:27[K
    simulated_blocks: 7[K
           rf_blocks: 2[K
         acq_samples: 1874[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   4%|██████▌                                                                                                                                           |  ETA: 0:03:19[K
+[K[A[K[A[K[ARunning simulation...   4%|██████▌                                                                                                                                           |  ETA: 0:03:24[K
    simulated_blocks: 8[K
           rf_blocks: 2[K
         acq_samples: 2363[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   5%|███████▎                                                                                                                                          |  ETA: 0:03:18[K
+[K[A[K[A[K[ARunning simulation...   5%|███████▎                                                                                                                                          |  ETA: 0:03:22[K
    simulated_blocks: 9[K
           rf_blocks: 2[K
         acq_samples: 2853[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   6%|████████▏                                                                                                                                         |  ETA: 0:03:17[K
+[K[A[K[A[K[ARunning simulation...   6%|████████▏                                                                                                                                         |  ETA: 0:03:20[K
    simulated_blocks: 10[K
           rf_blocks: 2[K
         acq_samples: 3335[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   6%|████████▉                                                                                                                                         |  ETA: 0:03:16[K
+[K[A[K[A[K[ARunning simulation...   6%|████████▉                                                                                                                                         |  ETA: 0:03:18[K
    simulated_blocks: 11[K
           rf_blocks: 2[K
         acq_samples: 3825[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   7%|█████████▋                                                                                                                                        |  ETA: 0:03:14[K
+[K[A[K[A[K[ARunning simulation...   7%|█████████▋                                                                                                                                        |  ETA: 0:03:17[K
    simulated_blocks: 12[K
           rf_blocks: 2[K
         acq_samples: 4314[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   7%|██████████▌                                                                                                                                       |  ETA: 0:03:13[K
+[K[A[K[A[K[ARunning simulation...   7%|██████████▌                                                                                                                                       |  ETA: 0:03:15[K
    simulated_blocks: 13[K
           rf_blocks: 2[K
         acq_samples: 4797[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   8%|███████████▎                                                                                                                                      |  ETA: 0:03:12[K
+[K[A[K[A[K[ARunning simulation...   8%|███████████▎                                                                                                                                      |  ETA: 0:03:14[K
    simulated_blocks: 14[K
           rf_blocks: 2[K
         acq_samples: 5287[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   8%|████████████▏                                                                                                                                     |  ETA: 0:03:11[K
+[K[A[K[A[K[ARunning simulation...   8%|████████████▏                                                                                                                                     |  ETA: 0:03:12[K
    simulated_blocks: 15[K
           rf_blocks: 2[K
         acq_samples: 5771[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   9%|████████████▉                                                                                                                                     |  ETA: 0:03:09[K
+[K[A[K[A[K[ARunning simulation...   9%|████████████▉                                                                                                                                     |  ETA: 0:03:12[K
    simulated_blocks: 16[K
           rf_blocks: 2[K
         acq_samples: 6259[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...   9%|█████████████▊                                                                                                                                    |  ETA: 0:03:09[K
+[K[A[K[A[K[ARunning simulation...   9%|█████████████▊                                                                                                                                    |  ETA: 0:03:11[K
    simulated_blocks: 17[K
           rf_blocks: 2[K
         acq_samples: 6748[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  10%|██████████████▌                                                                                                                                   |  ETA: 0:03:08[K
+[K[A[K[A[K[ARunning simulation...  10%|██████████████▌                                                                                                                                   |  ETA: 0:03:11[K
    simulated_blocks: 18[K
           rf_blocks: 2[K
         acq_samples: 7231[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  10%|███████████████▍                                                                                                                                  |  ETA: 0:03:03[K
+[K[A[K[A[K[ARunning simulation...  10%|███████████████▍                                                                                                                                  |  ETA: 0:03:06[K
    simulated_blocks: 19[K
           rf_blocks: 2[K
         acq_samples: 7344[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  11%|████████████████▏                                                                                                                                 |  ETA: 0:02:58[K
+[K[A[K[A[K[ARunning simulation...  11%|████████████████▏                                                                                                                                 |  ETA: 0:03:01[K
    simulated_blocks: 20[K
           rf_blocks: 2[K
         acq_samples: 7344[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  12%|█████████████████                                                                                                                                 |  ETA: 0:02:55[K
+[K[A[K[A[K[ARunning simulation...  12%|█████████████████                                                                                                                                 |  ETA: 0:02:56[K
    simulated_blocks: 21[K
           rf_blocks: 2[K
         acq_samples: 7344[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  12%|█████████████████▊                                                                                                                                |  ETA: 0:02:51[K
+[K[A[K[A[K[ARunning simulation...  12%|█████████████████▊                                                                                                                                |  ETA: 0:02:52[K
    simulated_blocks: 22[K
           rf_blocks: 2[K
         acq_samples: 7344[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  13%|██████████████████▌                                                                                                                               |  ETA: 0:02:47[K
+[K[A[K[A[K[ARunning simulation...  13%|██████████████████▌                                                                                                                               |  ETA: 0:02:48[K
    simulated_blocks: 23[K
           rf_blocks: 2[K
         acq_samples: 7344[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  13%|███████████████████▍                                                                                                                              |  ETA: 0:02:43[K
+[K[A[K[A[K[ARunning simulation...  13%|███████████████████▍                                                                                                                              |  ETA: 0:02:44[K
    simulated_blocks: 24[K
           rf_blocks: 2[K
         acq_samples: 7344[K[A[A[A
@@ -536,7 +537,7 @@ Applying 3 us hardware timing error; exporting ideal trajectory
         acq_samples: 7344[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  14%|█████████████████████                                                                                                                             |  ETA: 0:02:37[K
+[K[A[K[A[K[ARunning simulation...  14%|█████████████████████                                                                                                                             |  ETA: 0:02:38[K
    simulated_blocks: 26[K
           rf_blocks: 2[K
         acq_samples: 7344[K[A[A[A
@@ -548,373 +549,373 @@ Applying 3 us hardware timing error; exporting ideal trajectory
         acq_samples: 7344[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  15%|██████████████████████▋                                                                                                                           |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  15%|██████████████████████▋                                                                                                                           |  ETA: 0:02:31[K
    simulated_blocks: 28[K
           rf_blocks: 3[K
         acq_samples: 7776[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  16%|███████████████████████▍                                                                                                                          |  ETA: 0:02:28[K
+[K[A[K[A[K[ARunning simulation...  16%|███████████████████████▍                                                                                                                          |  ETA: 0:02:27[K
    simulated_blocks: 29[K
           rf_blocks: 4[K
         acq_samples: 7776[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  17%|████████████████████████▎                                                                                                                         |  ETA: 0:02:29[K
+[K[A[K[A[K[ARunning simulation...  17%|████████████████████████▎                                                                                                                         |  ETA: 0:02:28[K
    simulated_blocks: 30[K
           rf_blocks: 4[K
         acq_samples: 8236[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  17%|█████████████████████████                                                                                                                         |  ETA: 0:02:30[K
+[K[A[K[A[K[ARunning simulation...  17%|█████████████████████████                                                                                                                         |  ETA: 0:02:29[K
    simulated_blocks: 31[K
           rf_blocks: 4[K
         acq_samples: 8726[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  18%|█████████████████████████▊                                                                                                                        |  ETA: 0:02:31[K
+[K[A[K[A[K[ARunning simulation...  18%|█████████████████████████▊                                                                                                                        |  ETA: 0:02:29[K
    simulated_blocks: 32[K
           rf_blocks: 4[K
         acq_samples: 9214[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  18%|██████████████████████████▋                                                                                                                       |  ETA: 0:02:31[K
+[K[A[K[A[K[ARunning simulation...  18%|██████████████████████████▋                                                                                                                       |  ETA: 0:02:30[K
    simulated_blocks: 33[K
           rf_blocks: 4[K
         acq_samples: 9698[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  19%|███████████████████████████▍                                                                                                                      |  ETA: 0:02:31[K
+[K[A[K[A[K[ARunning simulation...  19%|███████████████████████████▍                                                                                                                      |  ETA: 0:02:30[K
    simulated_blocks: 34[K
           rf_blocks: 4[K
         acq_samples: 10188[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  19%|████████████████████████████▎                                                                                                                     |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  19%|████████████████████████████▎                                                                                                                     |  ETA: 0:02:30[K
    simulated_blocks: 35[K
           rf_blocks: 4[K
         acq_samples: 10671[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  20%|█████████████████████████████                                                                                                                     |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  20%|█████████████████████████████                                                                                                                     |  ETA: 0:02:31[K
    simulated_blocks: 36[K
           rf_blocks: 4[K
         acq_samples: 11160[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  20%|█████████████████████████████▉                                                                                                                    |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  20%|█████████████████████████████▉                                                                                                                    |  ETA: 0:02:31[K
    simulated_blocks: 37[K
           rf_blocks: 4[K
         acq_samples: 11649[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  21%|██████████████████████████████▋                                                                                                                   |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  21%|██████████████████████████████▋                                                                                                                   |  ETA: 0:02:31[K
    simulated_blocks: 38[K
           rf_blocks: 4[K
         acq_samples: 12132[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  22%|███████████████████████████████▌                                                                                                                  |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  22%|███████████████████████████████▌                                                                                                                  |  ETA: 0:02:31[K
    simulated_blocks: 39[K
           rf_blocks: 4[K
         acq_samples: 12622[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  22%|████████████████████████████████▎                                                                                                                 |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  22%|████████████████████████████████▎                                                                                                                 |  ETA: 0:02:31[K
    simulated_blocks: 40[K
           rf_blocks: 4[K
         acq_samples: 13106[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  23%|█████████████████████████████████▏                                                                                                                |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  23%|█████████████████████████████████▏                                                                                                                |  ETA: 0:02:31[K
    simulated_blocks: 41[K
           rf_blocks: 4[K
         acq_samples: 13594[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  23%|█████████████████████████████████▉                                                                                                                |  ETA: 0:02:32[K
+[K[A[K[A[K[ARunning simulation...  23%|█████████████████████████████████▉                                                                                                                |  ETA: 0:02:31[K
    simulated_blocks: 42[K
           rf_blocks: 4[K
         acq_samples: 14084[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  24%|██████████████████████████████████▋                                                                                                               |  ETA: 0:02:31[K
+[K[A[K[A[K[ARunning simulation...  24%|██████████████████████████████████▋                                                                                                               |  ETA: 0:02:30[K
    simulated_blocks: 43[K
           rf_blocks: 4[K
         acq_samples: 14567[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  24%|███████████████████████████████████▌                                                                                                              |  ETA: 0:02:30[K
+[K[A[K[A[K[ARunning simulation...  24%|███████████████████████████████████▌                                                                                                              |  ETA: 0:02:29[K
    simulated_blocks: 44[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  25%|████████████████████████████████████▎                                                                                                             |  ETA: 0:02:27[K
+[K[A[K[A[K[ARunning simulation...  25%|████████████████████████████████████▎                                                                                                             |  ETA: 0:02:26[K
    simulated_blocks: 45[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  25%|█████████████████████████████████████▏                                                                                                            |  ETA: 0:02:25[K
+[K[A[K[A[K[ARunning simulation...  25%|█████████████████████████████████████▏                                                                                                            |  ETA: 0:02:24[K
    simulated_blocks: 46[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  26%|█████████████████████████████████████▉                                                                                                            |  ETA: 0:02:23[K
+[K[A[K[A[K[ARunning simulation...  26%|█████████████████████████████████████▉                                                                                                            |  ETA: 0:02:22[K
    simulated_blocks: 47[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  27%|██████████████████████████████████████▊                                                                                                           |  ETA: 0:02:21[K
+[K[A[K[A[K[ARunning simulation...  27%|██████████████████████████████████████▊                                                                                                           |  ETA: 0:02:19[K
    simulated_blocks: 48[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  27%|███████████████████████████████████████▌                                                                                                          |  ETA: 0:02:18[K
+[K[A[K[A[K[ARunning simulation...  27%|███████████████████████████████████████▌                                                                                                          |  ETA: 0:02:17[K
    simulated_blocks: 49[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  28%|████████████████████████████████████████▍                                                                                                         |  ETA: 0:02:16[K
+[K[A[K[A[K[ARunning simulation...  28%|████████████████████████████████████████▍                                                                                                         |  ETA: 0:02:15[K
    simulated_blocks: 50[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  28%|█████████████████████████████████████████▏                                                                                                        |  ETA: 0:02:14[K
+[K[A[K[A[K[ARunning simulation...  28%|█████████████████████████████████████████▏                                                                                                        |  ETA: 0:02:13[K
    simulated_blocks: 51[K
           rf_blocks: 4[K
         acq_samples: 14688[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  34%|█████████████████████████████████████████████████▎                                                                                                |  ETA: 0:02:01[K
+[K[A[K[A[K[ARunning simulation...  34%|█████████████████████████████████████████████████▎                                                                                                |  ETA: 0:01:59[K
    simulated_blocks: 61[K
           rf_blocks: 6[K
         acq_samples: 18015[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  34%|██████████████████████████████████████████████████                                                                                                |  ETA: 0:02:00[K
+[K[A[K[A[K[ARunning simulation...  34%|██████████████████████████████████████████████████                                                                                                |  ETA: 0:01:59[K
    simulated_blocks: 62[K
           rf_blocks: 6[K
         acq_samples: 18504[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  35%|██████████████████████████████████████████████████▉                                                                                               |  ETA: 0:01:59[K
+[K[A[K[A[K[ARunning simulation...  35%|██████████████████████████████████████████████████▉                                                                                               |  ETA: 0:01:58[K
    simulated_blocks: 63[K
           rf_blocks: 6[K
         acq_samples: 18993[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  35%|███████████████████████████████████████████████████▋                                                                                              |  ETA: 0:01:59[K
+[K[A[K[A[K[ARunning simulation...  35%|███████████████████████████████████████████████████▋                                                                                              |  ETA: 0:01:57[K
    simulated_blocks: 64[K
           rf_blocks: 6[K
         acq_samples: 19476[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  36%|████████████████████████████████████████████████████▍                                                                                             |  ETA: 0:01:58[K
+[K[A[K[A[K[ARunning simulation...  36%|████████████████████████████████████████████████████▍                                                                                             |  ETA: 0:01:56[K
    simulated_blocks: 65[K
           rf_blocks: 6[K
         acq_samples: 19966[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  36%|█████████████████████████████████████████████████████▎                                                                                            |  ETA: 0:01:57[K
+[K[A[K[A[K[ARunning simulation...  36%|█████████████████████████████████████████████████████▎                                                                                            |  ETA: 0:01:56[K
    simulated_blocks: 66[K
           rf_blocks: 6[K
         acq_samples: 20450[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  37%|██████████████████████████████████████████████████████                                                                                            |  ETA: 0:01:56[K
+[K[A[K[A[K[ARunning simulation...  37%|██████████████████████████████████████████████████████                                                                                            |  ETA: 0:01:55[K
    simulated_blocks: 67[K
           rf_blocks: 6[K
         acq_samples: 20938[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  38%|██████████████████████████████████████████████████████▉                                                                                           |  ETA: 0:01:56[K
+[K[A[K[A[K[ARunning simulation...  38%|██████████████████████████████████████████████████████▉                                                                                           |  ETA: 0:01:54[K
    simulated_blocks: 68[K
           rf_blocks: 6[K
         acq_samples: 21428[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  38%|███████████████████████████████████████████████████████▋                                                                                          |  ETA: 0:01:55[K
+[K[A[K[A[K[ARunning simulation...  38%|███████████████████████████████████████████████████████▋                                                                                          |  ETA: 0:01:53[K
    simulated_blocks: 69[K
           rf_blocks: 6[K
         acq_samples: 21911[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  39%|████████████████████████████████████████████████████████▌                                                                                         |  ETA: 0:01:53[K
+[K[A[K[A[K[ARunning simulation...  39%|████████████████████████████████████████████████████████▌                                                                                         |  ETA: 0:01:52[K
    simulated_blocks: 70[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  39%|█████████████████████████████████████████████████████████▎                                                                                        |  ETA: 0:01:52[K
+[K[A[K[A[K[ARunning simulation...  39%|█████████████████████████████████████████████████████████▎                                                                                        |  ETA: 0:01:50[K
    simulated_blocks: 71[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  40%|██████████████████████████████████████████████████████████▏                                                                                       |  ETA: 0:01:50[K
+[K[A[K[A[K[ARunning simulation...  40%|██████████████████████████████████████████████████████████▏                                                                                       |  ETA: 0:01:49[K
    simulated_blocks: 72[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  40%|██████████████████████████████████████████████████████████▉                                                                                       |  ETA: 0:01:49[K
+[K[A[K[A[K[ARunning simulation...  40%|██████████████████████████████████████████████████████████▉                                                                                       |  ETA: 0:01:47[K
    simulated_blocks: 73[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  41%|███████████████████████████████████████████████████████████▊                                                                                      |  ETA: 0:01:47[K
+[K[A[K[A[K[ARunning simulation...  41%|███████████████████████████████████████████████████████████▊                                                                                      |  ETA: 0:01:46[K
    simulated_blocks: 74[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  41%|████████████████████████████████████████████████████████████▌                                                                                     |  ETA: 0:01:46[K
+[K[A[K[A[K[ARunning simulation...  41%|████████████████████████████████████████████████████████████▌                                                                                     |  ETA: 0:01:44[K
    simulated_blocks: 75[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  42%|█████████████████████████████████████████████████████████████▎                                                                                    |  ETA: 0:01:44[K
+[K[A[K[A[K[ARunning simulation...  42%|█████████████████████████████████████████████████████████████▎                                                                                    |  ETA: 0:01:43[K
    simulated_blocks: 76[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  43%|██████████████████████████████████████████████████████████████▏                                                                                   |  ETA: 0:01:43[K
+[K[A[K[A[K[ARunning simulation...  43%|██████████████████████████████████████████████████████████████▏                                                                                   |  ETA: 0:01:42[K
    simulated_blocks: 77[K
           rf_blocks: 6[K
         acq_samples: 22032[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  48%|██████████████████████████████████████████████████████████████████████▏                                                                           |  ETA: 0:01:33[K
+[K[A[K[A[K[ARunning simulation...  48%|██████████████████████████████████████████████████████████████████████▏                                                                           |  ETA: 0:01:32[K
    simulated_blocks: 87[K
           rf_blocks: 8[K
         acq_samples: 25359[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  49%|███████████████████████████████████████████████████████████████████████                                                                           |  ETA: 0:01:33[K
+[K[A[K[A[K[ARunning simulation...  49%|███████████████████████████████████████████████████████████████████████                                                                           |  ETA: 0:01:32[K
    simulated_blocks: 88[K
           rf_blocks: 8[K
         acq_samples: 25848[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  49%|███████████████████████████████████████████████████████████████████████▊                                                                          |  ETA: 0:01:32[K
+[K[A[K[A[K[ARunning simulation...  49%|███████████████████████████████████████████████████████████████████████▊                                                                          |  ETA: 0:01:31[K
    simulated_blocks: 89[K
           rf_blocks: 8[K
         acq_samples: 26337[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  50%|████████████████████████████████████████████████████████████████████████▋                                                                         |  ETA: 0:01:31[K
+[K[A[K[A[K[ARunning simulation...  50%|████████████████████████████████████████████████████████████████████████▋                                                                         |  ETA: 0:01:30[K
    simulated_blocks: 90[K
           rf_blocks: 8[K
         acq_samples: 26820[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  50%|█████████████████████████████████████████████████████████████████████████▍                                                                        |  ETA: 0:01:31[K
+[K[A[K[A[K[ARunning simulation...  50%|█████████████████████████████████████████████████████████████████████████▍                                                                        |  ETA: 0:01:30[K
    simulated_blocks: 91[K
           rf_blocks: 8[K
         acq_samples: 27310[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  51%|██████████████████████████████████████████████████████████████████████████▎                                                                       |  ETA: 0:01:30[K
+[K[A[K[A[K[ARunning simulation...  51%|██████████████████████████████████████████████████████████████████████████▎                                                                       |  ETA: 0:01:29[K
    simulated_blocks: 92[K
           rf_blocks: 8[K
         acq_samples: 27794[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  51%|███████████████████████████████████████████████████████████████████████████                                                                       |  ETA: 0:01:29[K
+[K[A[K[A[K[ARunning simulation...  51%|███████████████████████████████████████████████████████████████████████████                                                                       |  ETA: 0:01:28[K
    simulated_blocks: 93[K
           rf_blocks: 8[K
         acq_samples: 28282[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  52%|███████████████████████████████████████████████████████████████████████████▉                                                                      |  ETA: 0:01:29[K
+[K[A[K[A[K[ARunning simulation...  52%|███████████████████████████████████████████████████████████████████████████▉                                                                      |  ETA: 0:01:28[K
    simulated_blocks: 94[K
           rf_blocks: 8[K
         acq_samples: 28772[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  52%|████████████████████████████████████████████████████████████████████████████▋                                                                     |  ETA: 0:01:28[K
+[K[A[K[A[K[ARunning simulation...  52%|████████████████████████████████████████████████████████████████████████████▋                                                                     |  ETA: 0:01:27[K
    simulated_blocks: 95[K
           rf_blocks: 8[K
         acq_samples: 29255[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  53%|█████████████████████████████████████████████████████████████████████████████▍                                                                    |  ETA: 0:01:27[K
+[K[A[K[A[K[ARunning simulation...  53%|█████████████████████████████████████████████████████████████████████████████▍                                                                    |  ETA: 0:01:26[K
    simulated_blocks: 96[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  54%|██████████████████████████████████████████████████████████████████████████████▎                                                                   |  ETA: 0:01:26[K
+[K[A[K[A[K[ARunning simulation...  54%|██████████████████████████████████████████████████████████████████████████████▎                                                                   |  ETA: 0:01:24[K
    simulated_blocks: 97[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  54%|███████████████████████████████████████████████████████████████████████████████                                                                   |  ETA: 0:01:24[K
+[K[A[K[A[K[ARunning simulation...  54%|███████████████████████████████████████████████████████████████████████████████                                                                   |  ETA: 0:01:23[K
    simulated_blocks: 98[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  55%|███████████████████████████████████████████████████████████████████████████████▉                                                                  |  ETA: 0:01:23[K
+[K[A[K[A[K[ARunning simulation...  55%|███████████████████████████████████████████████████████████████████████████████▉                                                                  |  ETA: 0:01:22[K
    simulated_blocks: 99[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  55%|████████████████████████████████████████████████████████████████████████████████▋                                                                 |  ETA: 0:01:22[K
+[K[A[K[A[K[ARunning simulation...  55%|████████████████████████████████████████████████████████████████████████████████▋                                                                 |  ETA: 0:01:21[K
    simulated_blocks: 100[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  56%|█████████████████████████████████████████████████████████████████████████████████▌                                                                |  ETA: 0:01:20[K
+[K[A[K[A[K[ARunning simulation...  56%|█████████████████████████████████████████████████████████████████████████████████▌                                                                |  ETA: 0:01:19[K
    simulated_blocks: 101[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  56%|██████████████████████████████████████████████████████████████████████████████████▎                                                               |  ETA: 0:01:19[K
+[K[A[K[A[K[ARunning simulation...  56%|██████████████████████████████████████████████████████████████████████████████████▎                                                               |  ETA: 0:01:18[K
    simulated_blocks: 102[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  57%|███████████████████████████████████████████████████████████████████████████████████▏                                                              |  ETA: 0:01:18[K
+[K[A[K[A[K[ARunning simulation...  57%|███████████████████████████████████████████████████████████████████████████████████▏                                                              |  ETA: 0:01:17[K
    simulated_blocks: 103[K
           rf_blocks: 8[K
         acq_samples: 29376[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  62%|███████████████████████████████████████████████████████████████████████████████████████████▏                                                      |  ETA: 0:01:07[K
+[K[A[K[A[K[ARunning simulation...  62%|███████████████████████████████████████████████████████████████████████████████████████████▏                                                      |  ETA: 0:01:06[K
    simulated_blocks: 113[K
           rf_blocks: 10[K
         acq_samples: 32702[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  63%|████████████████████████████████████████████████████████████████████████████████████████████                                                      |  ETA: 0:01:06[K
+[K[A[K[A[K[ARunning simulation...  63%|████████████████████████████████████████████████████████████████████████████████████████████                                                      |  ETA: 0:01:05[K
    simulated_blocks: 114[K
           rf_blocks: 10[K
         acq_samples: 33191[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  64%|████████████████████████████████████████████████████████████████████████████████████████████▊                                                     |  ETA: 0:01:05[K
+[K[A[K[A[K[ARunning simulation...  64%|████████████████████████████████████████████████████████████████████████████████████████████▊                                                     |  ETA: 0:01:04[K
    simulated_blocks: 115[K
           rf_blocks: 10[K
         acq_samples: 33680[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  64%|█████████████████████████████████████████████████████████████████████████████████████████████▋                                                    |  ETA: 0:01:04[K
+[K[A[K[A[K[ARunning simulation...  64%|█████████████████████████████████████████████████████████████████████████████████████████████▋                                                    |  ETA: 0:01:03[K
    simulated_blocks: 116[K
           rf_blocks: 10[K
         acq_samples: 34163[K[A[A[A
@@ -926,37 +927,37 @@ Applying 3 us hardware timing error; exporting ideal trajectory
         acq_samples: 34653[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  65%|███████████████████████████████████████████████████████████████████████████████████████████████▏                                                  |  ETA: 0:01:03[K
+[K[A[K[A[K[ARunning simulation...  65%|███████████████████████████████████████████████████████████████████████████████████████████████▏                                                  |  ETA: 0:01:02[K
    simulated_blocks: 118[K
           rf_blocks: 10[K
         acq_samples: 35137[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  66%|████████████████████████████████████████████████████████████████████████████████████████████████                                                  |  ETA: 0:01:02[K
+[K[A[K[A[K[ARunning simulation...  66%|████████████████████████████████████████████████████████████████████████████████████████████████                                                  |  ETA: 0:01:01[K
    simulated_blocks: 119[K
           rf_blocks: 10[K
         acq_samples: 35625[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  66%|████████████████████████████████████████████████████████████████████████████████████████████████▊                                                 |  ETA: 0:01:01[K
+[K[A[K[A[K[ARunning simulation...  66%|████████████████████████████████████████████████████████████████████████████████████████████████▊                                                 |  ETA: 0:01:00[K
    simulated_blocks: 120[K
           rf_blocks: 10[K
         acq_samples: 36115[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  67%|█████████████████████████████████████████████████████████████████████████████████████████████████▋                                                |  ETA: 0:01:00[K
+[K[A[K[A[K[ARunning simulation...  67%|█████████████████████████████████████████████████████████████████████████████████████████████████▋                                                |  ETA: 0:00:59[K
    simulated_blocks: 121[K
           rf_blocks: 10[K
         acq_samples: 36598[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  67%|██████████████████████████████████████████████████████████████████████████████████████████████████▍                                               |  ETA: 0:00:59[K
+[K[A[K[A[K[ARunning simulation...  67%|██████████████████████████████████████████████████████████████████████████████████████████████████▍                                               |  ETA: 0:00:58[K
    simulated_blocks: 122[K
           rf_blocks: 10[K
         acq_samples: 36720[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  68%|███████████████████████████████████████████████████████████████████████████████████████████████████▎                                              |  ETA: 0:00:58[K
+[K[A[K[A[K[ARunning simulation...  68%|███████████████████████████████████████████████████████████████████████████████████████████████████▎                                              |  ETA: 0:00:57[K
    simulated_blocks: 123[K
           rf_blocks: 10[K
         acq_samples: 36720[K[A[A[A
@@ -974,25 +975,25 @@ Applying 3 us hardware timing error; exporting ideal trajectory
         acq_samples: 36720[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  70%|█████████████████████████████████████████████████████████████████████████████████████████████████████▋                                            |  ETA: 0:00:54[K
+[K[A[K[A[K[ARunning simulation...  70%|█████████████████████████████████████████████████████████████████████████████████████████████████████▋                                            |  ETA: 0:00:53[K
    simulated_blocks: 126[K
           rf_blocks: 10[K
         acq_samples: 36720[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  70%|██████████████████████████████████████████████████████████████████████████████████████████████████████▌                                           |  ETA: 0:00:53[K
+[K[A[K[A[K[ARunning simulation...  70%|██████████████████████████████████████████████████████████████████████████████████████████████████████▌                                           |  ETA: 0:00:52[K
    simulated_blocks: 127[K
           rf_blocks: 10[K
         acq_samples: 36720[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  71%|███████████████████████████████████████████████████████████████████████████████████████████████████████▎                                          |  ETA: 0:00:52[K
+[K[A[K[A[K[ARunning simulation...  71%|███████████████████████████████████████████████████████████████████████████████████████████████████████▎                                          |  ETA: 0:00:51[K
    simulated_blocks: 128[K
           rf_blocks: 10[K
         acq_samples: 36720[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  71%|████████████████████████████████████████████████████████████████████████████████████████████████████████                                          |  ETA: 0:00:51[K
+[K[A[K[A[K[ARunning simulation...  71%|████████████████████████████████████████████████████████████████████████████████████████████████████████                                          |  ETA: 0:00:50[K
    simulated_blocks: 129[K
           rf_blocks: 10[K
         acq_samples: 36720[K[A[A[A
@@ -1010,37 +1011,37 @@ Applying 3 us hardware timing error; exporting ideal trajectory
         acq_samples: 40535[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  78%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                                |  ETA: 0:00:40[K
+[K[A[K[A[K[ARunning simulation...  78%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                                |  ETA: 0:00:39[K
    simulated_blocks: 141[K
           rf_blocks: 12[K
         acq_samples: 41024[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  78%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████▌                               |  ETA: 0:00:39[K
+[K[A[K[A[K[ARunning simulation...  78%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████▌                               |  ETA: 0:00:38[K
    simulated_blocks: 142[K
           rf_blocks: 12[K
         acq_samples: 41507[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  79%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████▍                              |  ETA: 0:00:38[K
+[K[A[K[A[K[ARunning simulation...  79%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████▍                              |  ETA: 0:00:37[K
    simulated_blocks: 143[K
           rf_blocks: 12[K
         acq_samples: 41997[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  80%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▏                             |  ETA: 0:00:37[K
+[K[A[K[A[K[ARunning simulation...  80%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▏                             |  ETA: 0:00:36[K
    simulated_blocks: 144[K
           rf_blocks: 12[K
         acq_samples: 42481[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  80%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████                             |  ETA: 0:00:36[K
+[K[A[K[A[K[ARunning simulation...  80%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████                             |  ETA: 0:00:35[K
    simulated_blocks: 145[K
           rf_blocks: 12[K
         acq_samples: 42969[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  81%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                            |  ETA: 0:00:35[K
+[K[A[K[A[K[ARunning simulation...  81%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                            |  ETA: 0:00:34[K
    simulated_blocks: 146[K
           rf_blocks: 12[K
         acq_samples: 43459[K[A[A[A
@@ -1058,61 +1059,61 @@ Applying 3 us hardware timing error; exporting ideal trajectory
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  82%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▎                         |  ETA: 0:00:32[K
+[K[A[K[A[K[ARunning simulation...  82%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▎                         |  ETA: 0:00:31[K
    simulated_blocks: 149[K
           rf_blocks: 12[K
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  83%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████                         |  ETA: 0:00:31[K
+[K[A[K[A[K[ARunning simulation...  83%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████                         |  ETA: 0:00:30[K
    simulated_blocks: 150[K
           rf_blocks: 12[K
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  83%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                        |  ETA: 0:00:30[K
+[K[A[K[A[K[ARunning simulation...  83%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊                        |  ETA: 0:00:29[K
    simulated_blocks: 151[K
           rf_blocks: 12[K
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  84%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋                       |  ETA: 0:00:29[K
+[K[A[K[A[K[ARunning simulation...  84%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▋                       |  ETA: 0:00:28[K
    simulated_blocks: 152[K
           rf_blocks: 12[K
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  85%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▍                      |  ETA: 0:00:28[K
+[K[A[K[A[K[ARunning simulation...  85%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▍                      |  ETA: 0:00:27[K
    simulated_blocks: 153[K
           rf_blocks: 12[K
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  85%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▎                     |  ETA: 0:00:27[K
+[K[A[K[A[K[ARunning simulation...  85%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▎                     |  ETA: 0:00:26[K
    simulated_blocks: 154[K
           rf_blocks: 12[K
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  86%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████                     |  ETA: 0:00:26[K
+[K[A[K[A[K[ARunning simulation...  86%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████                     |  ETA: 0:00:25[K
    simulated_blocks: 155[K
           rf_blocks: 12[K
         acq_samples: 44064[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  91%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▏            |  ETA: 0:00:16[K
+[K[A[K[A[K[ARunning simulation...  91%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▏            |  ETA: 0:00:15[K
    simulated_blocks: 165[K
           rf_blocks: 14[K
         acq_samples: 47390[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  92%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉            |  ETA: 0:00:15[K
+[K[A[K[A[K[ARunning simulation...  92%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▉            |  ETA: 0:00:14[K
    simulated_blocks: 166[K
           rf_blocks: 14[K
         acq_samples: 47879[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation...  92%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊           |  ETA: 0:00:14[K
+[K[A[K[A[K[ARunning simulation...  92%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████▊           |  ETA: 0:00:13[K
    simulated_blocks: 167[K
           rf_blocks: 14[K
         acq_samples: 48368[K[A[A[A
@@ -1196,11 +1197,11 @@ Applying 3 us hardware timing error; exporting ideal trajectory
         acq_samples: 51408[K[A[A[A
 
 
-[K[A[K[A[K[ARunning simulation... 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| Time: 0:02:57[K
+[K[A[K[A[K[ARunning simulation... 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| Time: 0:02:53[K
    simulated_blocks: 181[K
           rf_blocks: 14[K
         acq_samples: 51408[K
-177.220574 seconds (25.25 M allocations: 2.461 GiB, 0.22% gc time, 1.72% compilation time)
+173.005593 seconds (25.25 M allocations: 2.461 GiB, 0.22% gc time, 1.83% compilation time)
 Saved /home/mri/team/output/simulation/raw_all_motion/all_motion.mrd
 [ Info: Loading sequence sequence.seq ...
 ┌ Info: Pulseq 1.5.0 is supported, but Soft Delay and RF Shimming extensions are not yet included
@@ -1233,14 +1234,33 @@ Reconstructing all_motion: 7 volumes, 1 slices
 Verified and saved: /home/mri/team/output/recon/all_motion
 
 Day 3: motion correction
-all_motion, threshold 0.1654087850958109
+all_motion, threshold 0.16557271229699255
 0 0.0 None False None False
-1 5.0 0.11777040362358093 False {'confirmed': False, 'reason': 'a split estimate failed deformation QC', 'volumes_in_splits': [[0, 2, 4, 6], [0, 3, 5]]} False
-2 200.0 0.14612248539924622 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 4, 6], [0, 3, 5]], 'largest_agreeing_region_pixels': 32, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 1.9964866853013354} True
-3 500.0 0.11221898347139359 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 4, 6], [0, 2, 5]], 'largest_agreeing_region_pixels': 436, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 2.4435840285786106} True
-4 600.0 0.044109418988227844 False {'confirmed': False, 'volumes_in_splits': [[0, 1, 3, 6], [0, 2, 5]], 'largest_agreeing_region_pixels': 0, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 0.6828538287054056} False
-5 700.0 0.12030699849128723 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 3, 6], [0, 2, 4]], 'largest_agreeing_region_pixels': 800, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 2.365552346194503} True
-6 1100.0 0.09763777256011963 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 3, 5], [0, 2, 4]], 'largest_agreeing_region_pixels': 31, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 1.4354854192149322} True
+1 5.0 0.09275881201028824 False {'confirmed': False, 'reason': 'a split estimate failed deformation QC', 'volumes_in_splits': [[0, 2, 4, 6], [0, 3, 5]]} False
+2 200.0 0.13987478613853455 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 4, 6], [0, 3, 5]], 'largest_agreeing_region_pixels': 32, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 2.025954395905945} True
+3 500.0 0.10844886302947998 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 4, 6], [0, 2, 5]], 'largest_agreeing_region_pixels': 418, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 2.4423896658669895} True
+4 600.0 0.04401785135269165 False {'confirmed': False, 'volumes_in_splits': [[0, 1, 3, 6], [0, 2, 5]], 'largest_agreeing_region_pixels': 0, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 0.6450349389231299} False
+5 700.0 0.1210460364818573 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 3, 6], [0, 2, 4]], 'largest_agreeing_region_pixels': 789, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 2.314937285694473} True
+6 1100.0 0.09688064455986023 False {'confirmed': True, 'volumes_in_splits': [[0, 1, 3, 5], [0, 2, 4]], 'largest_agreeing_region_pixels': 31, 'minimum_region_pixels': 27, 'max_full_fit_local_shift_pixels_in_mask': 1.3837281441453417} True
+
+Day 3: denoising after motion correction
+{
+  "method": "joint 2-D NLM after motion correction",
+  "sigma_proxy": 163.07490235147887,
+  "sigma_estimator": "b0 neighbour-difference spatial variation proxy; includes structure/artifacts",
+  "slice_index": 0,
+  "roi_voxels": 1188,
+  "mask_voxels": 2632,
+  "nrmse_to_input_percent": [
+    10.170446979510857,
+    10.823024475484974,
+    11.264618025615519,
+    11.292909702876536,
+    10.732479962147895,
+    11.35403188572251,
+    11.473714037496995
+  ]
+}
 
 Day 4: directional ADC
 {
@@ -1251,19 +1271,19 @@ Day 4: directional ADC
   "b_values_s_mm2": "0 5 200 500 600 700 1100",
   "signal_mask_rule": "fraction of the 99th percentile of positive mean b=0 signal",
   "signal_mask_fraction": 0.2,
-  "signal_mask_threshold": 409.77880859375,
-  "n_signal_mask_voxels": 2857,
-  "n_fitted_voxels": 2857,
+  "signal_mask_threshold": 372.10881347656255,
+  "n_signal_mask_voxels": 2875,
+  "n_fitted_voxels": 2875,
   "fitted_fraction_in_signal_mask": 1.0,
-  "adc_median_mm2_s": 6.871860363411465e-05,
-  "adc_p95_mm2_s": 0.0032713843830719986,
-  "median_signal_rmse_over_fitted_s0": 0.07253128679102201,
-  "p95_signal_rmse_over_fitted_s0": 0.23979254103710662,
-  "fraction_adc_at_zero_bound": 0.35176758837941896,
-  "fraction_adc_at_upper_bound": 0.010500525026251312,
+  "adc_median_mm2_s": 5.199880479920983e-05,
+  "adc_p95_mm2_s": 0.002889172886809973,
+  "median_signal_rmse_over_fitted_s0": 0.03217070937921816,
+  "p95_signal_rmse_over_fitted_s0": 0.14880542655803014,
+  "fraction_adc_at_zero_bound": 0.27269565217391306,
+  "fraction_adc_at_upper_bound": 0.0,
   "adc_upper_bound_mm2_s": 0.01,
-  "leave_one_b_out_median_adc_range_mm2_s": 8.398854267139329e-05,
-  "leave_one_b_out_p95_adc_range_mm2_s": 0.001689724191102429
+  "leave_one_b_out_median_adc_range_mm2_s": 3.366745359958457e-05,
+  "leave_one_b_out_p95_adc_range_mm2_s": 0.0009584094941576716
 }
 
 Complete: /home/mri/team/output

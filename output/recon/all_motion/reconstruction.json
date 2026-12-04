@@ -53,28 +53,28 @@
     {
       "volume": 2,
       "slice": 0,
-      "delay_us": 3.141102066428731,
-      "phase_rad": 0.0005111611913704165,
+      "delay_us": 3.1411020391623126,
+      "phase_rad": 0.0005111812976019713,
       "status": "fitted",
-      "coherence": 0.9993939892738284,
+      "coherence": 0.9993939913090478,
       "near_delay_bound": false
     },
     {
       "volume": 3,
       "slice": 0,
-      "delay_us": 3.141084215056202,
-      "phase_rad": 0.0005107010337063726,
+      "delay_us": 3.14108395626313,
+      "phase_rad": 0.0005107388227865072,
       "status": "fitted",
-      "coherence": 0.9993942887024618,
+      "coherence": 0.9993942932380585,
       "near_delay_bound": false
     },
     {
       "volume": 4,
       "slice": 0,
-      "delay_us": 3.141084231351683,
-      "phase_rad": 0.0005107762450404049,
+      "delay_us": 3.141084332269273,
+      "phase_rad": 0.0005107686058708533,
       "status": "fitted",
-      "coherence": 0.9993942906916922,
+      "coherence": 0.9993942924749597,
       "near_delay_bound": false
     },
     {
@@ -118,21 +118,21 @@
       "volume": 1,
       "b_s_mm2": 5.0,
       "slice_maxima": [
-        2424.7392578125
+        2380.7080078125
       ]
     },
     {
       "volume": 2,
       "b_s_mm2": 200.0,
       "slice_maxima": [
-        2444.975341796875
+        2444.974609375
       ]
     },
     {
       "volume": 3,
       "b_s_mm2": 500.0,
       "slice_maxima": [
-        2480.209716796875
+        2470.51123046875
       ]
     },
     {
