@@ -1,0 +1,255 @@
+{
+  "case": "all_motion",
+  "corrected_slice_zero_based": 0,
+  "bvals": [
+    0.0,
+    5.0,
+    200.0,
+    500.0,
+    600.0,
+    700.0,
+    1100.0
+  ],
+  "te_ms": [
+    52.92,
+    52.92,
+    52.92,
+    52.92,
+    52.92,
+    52.92,
+    52.92
+  ],
+  "anchor_volume": 0,
+  "method": "Leave-one-volume-out mono exponential targets and a reproducible local shift across two disjoint diffusion subsets sharing the anchor b0. Require at least 1 pixel in the full fit, half a pixel in the same direction in both splits, a contiguous 1% of the ROI, acceptable Jacobian and at least 10% feature-RMSE improvement. Residual-size outliers are diagnostic only.",
+  "location": 0.11499469354748726,
+  "scaled_mad": 0.016804697182774542,
+  "threshold": 0.1654087850958109,
+  "volumes": [
+    {
+      "volume": 0,
+      "b_s_mm2": 0.0,
+      "anchor": true,
+      "residual_size_outlier": false,
+      "coherent_residual_p95": null,
+      "applied": false
+    },
+    {
+      "volume": 1,
+      "b_s_mm2": 5.0,
+      "anchor": false,
+      "residual_size_outlier": false,
+      "coherent_residual_p95": 0.11777040362358093,
+      "applied": false,
+      "candidate_qc": {
+        "accepted": true,
+        "rigid_feature_rmse": 0.08979729562997818,
+        "candidate_feature_rmse": 0.05264401435852051,
+        "candidate_min_jacobian": 0.2922245425049058,
+        "candidate_max_local_shift_pixels": 2.4079450640406574,
+        "relative_feature_rmse_reduction": 0.41374610461046357
+      },
+      "stability": {
+        "confirmed": false,
+        "reason": "a split estimate failed deformation QC",
+        "volumes_in_splits": [
+          [
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "volume": 2,
+      "b_s_mm2": 200.0,
+      "anchor": false,
+      "residual_size_outlier": false,
+      "coherent_residual_p95": 0.14612248539924622,
+      "applied": true,
+      "candidate_qc": {
+        "accepted": true,
+        "rigid_feature_rmse": 0.07444248348474503,
+        "candidate_feature_rmse": 0.05977509543299675,
+        "candidate_min_jacobian": 0.4477129141605627,
+        "candidate_max_local_shift_pixels": 2.0515907828708952,
+        "relative_feature_rmse_reduction": 0.1970298056318065
+      },
+      "stability": {
+        "confirmed": true,
+        "volumes_in_splits": [
+          [
+            0,
+            1,
+            4,
+            6
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "largest_agreeing_region_pixels": 32,
+        "minimum_region_pixels": 27,
+        "max_full_fit_local_shift_pixels_in_mask": 1.9964866853013354
+      }
+    },
+    {
+      "volume": 3,
+      "b_s_mm2": 500.0,
+      "anchor": false,
+      "residual_size_outlier": false,
+      "coherent_residual_p95": 0.11221898347139359,
+      "applied": true,
+      "candidate_qc": {
+        "accepted": true,
+        "rigid_feature_rmse": 0.0853211060166359,
+        "candidate_feature_rmse": 0.03799154981970787,
+        "candidate_min_jacobian": 0.4343895412234742,
+        "candidate_max_local_shift_pixels": 2.5000000000000004,
+        "relative_feature_rmse_reduction": 0.5547227222734281
+      },
+      "stability": {
+        "confirmed": true,
+        "volumes_in_splits": [
+          [
+            0,
+            1,
+            4,
+            6
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "largest_agreeing_region_pixels": 436,
+        "minimum_region_pixels": 27,
+        "max_full_fit_local_shift_pixels_in_mask": 2.4435840285786106
+      }
+    },
+    {
+      "volume": 4,
+      "b_s_mm2": 600.0,
+      "anchor": false,
+      "residual_size_outlier": false,
+      "coherent_residual_p95": 0.044109418988227844,
+      "applied": false,
+      "candidate_qc": {
+        "accepted": true,
+        "rigid_feature_rmse": 0.039612703025341034,
+        "candidate_feature_rmse": 0.034224942326545715,
+        "candidate_min_jacobian": 0.8538937632833249,
+        "candidate_max_local_shift_pixels": 0.6482860625902532,
+        "relative_feature_rmse_reduction": 0.13601093304207645
+      },
+      "stability": {
+        "confirmed": false,
+        "volumes_in_splits": [
+          [
+            0,
+            1,
+            3,
+            6
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "largest_agreeing_region_pixels": 0,
+        "minimum_region_pixels": 27,
+        "max_full_fit_local_shift_pixels_in_mask": 0.6828538287054056
+      }
+    },
+    {
+      "volume": 5,
+      "b_s_mm2": 700.0,
+      "anchor": false,
+      "residual_size_outlier": false,
+      "coherent_residual_p95": 0.12030699849128723,
+      "applied": true,
+      "candidate_qc": {
+        "accepted": true,
+        "rigid_feature_rmse": 0.09644199162721634,
+        "candidate_feature_rmse": 0.03905825689435005,
+        "candidate_min_jacobian": 0.7039137337382148,
+        "candidate_max_local_shift_pixels": 2.1140942346559366,
+        "relative_feature_rmse_reduction": 0.5950077737369368
+      },
+      "stability": {
+        "confirmed": true,
+        "volumes_in_splits": [
+          [
+            0,
+            1,
+            3,
+            6
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "largest_agreeing_region_pixels": 800,
+        "minimum_region_pixels": 27,
+        "max_full_fit_local_shift_pixels_in_mask": 2.365552346194503
+      }
+    },
+    {
+      "volume": 6,
+      "b_s_mm2": 1100.0,
+      "anchor": false,
+      "residual_size_outlier": false,
+      "coherent_residual_p95": 0.09763777256011963,
+      "applied": true,
+      "candidate_qc": {
+        "accepted": true,
+        "rigid_feature_rmse": 0.06996051967144012,
+        "candidate_feature_rmse": 0.04955263435840607,
+        "candidate_min_jacobian": 0.7152014469792757,
+        "candidate_max_local_shift_pixels": 1.2980756099451038,
+        "relative_feature_rmse_reduction": 0.2917057421653936
+      },
+      "stability": {
+        "confirmed": true,
+        "volumes_in_splits": [
+          [
+            0,
+            1,
+            3,
+            5
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "largest_agreeing_region_pixels": 31,
+        "minimum_region_pixels": 27,
+        "max_full_fit_local_shift_pixels_in_mask": 1.4354854192149322
+      }
+    }
+  ],
+  "rigid_fallbacks": [],
+  "input_sha256": {
+    "dwi.nii.gz": "e9651e2c6940d5e72433d38f88791559582da952161550c3d32b99df83494bdb",
+    "bvals": "85f565f55912dafeae2ebbeb8d6e47e4533ab12961fac84591949eb25f755a9d",
+    "bvecs": "683c4d00812a7337d44ab975f56f34169d543e750807bfd70548b89d846eb0e3"
+  },
+  "frozen_nifti_sha256": {
+    "initial_rigid.nii.gz": "b7e5da203500d131cc744d77e7f2e87ed5203684d548ef50daafdc0de005339d",
+    "selected_correction.nii.gz": "964d3988ef5952fb95aed362519dfe384d6db9d302860f76445e8edda7e2141a"
+  }
+}

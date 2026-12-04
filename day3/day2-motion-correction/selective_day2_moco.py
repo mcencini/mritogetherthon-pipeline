@@ -9,7 +9,7 @@ import numpy as np
 from scipy import ndimage
 
 from iterative_day2_moco import (
-    CENTRAL_SLICE, INPUT_FILES, estimate_rigid, fit_mono, load_protocol,
+    INPUT_FILES, estimate_rigid, fit_mono, load_protocol,
     nonlinear_after_rigid, registration_feature, resample, rigid_offset,
     sha256, synthesize, tissue_mask, write_nifti,
 )
@@ -59,9 +59,10 @@ def selective_correction(input_dir, sequence, out):
     input_hashes = {name: sha256(input_dir / name) for name in INPUT_FILES}
     image = nib.load(input_dir / 'dwi.nii.gz')
     data = np.asarray(image.dataobj, dtype=np.float32)
-    if data.shape != (128, 64, 5, len(bvals)) or not np.isfinite(data).all():
+    if data.ndim != 4 or data.shape[:2] != (128, 64) or data.shape[2] not in (1, 5) or data.shape[3] != len(bvals) or not np.isfinite(data).all():
         raise ValueError('Expected finite Day 2 phantom data')
-    raw = data[:, :, CENTRAL_SLICE, :]
+    central_slice = data.shape[2] // 2
+    raw = data[:, :, central_slice, :]
     anchor = int(np.flatnonzero(bvals == 0)[0])
     b0 = raw[..., anchor]
     mask = tissue_mask(b0)
@@ -122,7 +123,7 @@ def selective_correction(input_dir, sequence, out):
     for name, central in [('initial_rigid', rigid), ('selected_correction', corrected)]:
         path = out / f'{name}.nii.gz'
         full = data.copy()
-        full[:, :, CENTRAL_SLICE, :] = central
+        full[:, :, central_slice, :] = central
         write_nifti(image, full, path, tr_seconds=tr)
         np.testing.assert_array_equal(np.asarray(nib.load(path).dataobj), full)
         frozen[path.name] = sha256(path)
@@ -132,7 +133,7 @@ def selective_correction(input_dir, sequence, out):
         shutil.copyfile(input_dir / name, out / name)
     np.savez_compressed(out / 'screening_maps.npz', targets=targets, coherent_residuals=residuals,
                         mask=mask, spacing_mm=spacing, sample_offsets_pixels=fields)
-    decision = {'case': input_dir.name, 'bvals': bvals.tolist(), 'te_ms': te.tolist(), 'anchor_volume': anchor,
+    decision = {'case': input_dir.name, 'corrected_slice_zero_based': central_slice, 'bvals': bvals.tolist(), 'te_ms': te.tolist(), 'anchor_volume': anchor,
                 'method': 'Leave-one-volume-out mono exponential targets and a reproducible local shift across two disjoint diffusion subsets sharing the anchor b0. Require at least 1 pixel in the full fit, half a pixel in the same direction in both splits, a contiguous 1% of the ROI, acceptable Jacobian and at least 10% feature-RMSE improvement. Residual-size outliers are diagnostic only.',
                 'location': median, 'scaled_mad': scaled_mad, 'threshold': threshold, 'volumes': records,
                 'rigid_fallbacks': rigid_fallbacks, 'input_sha256': input_hashes, 'frozen_nifti_sha256': frozen}
