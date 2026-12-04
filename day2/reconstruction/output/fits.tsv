@@ -1,0 +1,4 @@
+scenario	delay_us	phase_rad	ghost_b0_uncorrected	ghost_b0_corrected	ghost_b500_uncorrected	ghost_b500_corrected
+flow	-0.001	0.0002	0.0116	0.0115	0.0180	0.0180
+fullmotion	-0.001	0.0003	0.0230	0.0230	0.0309	0.0309
+flow_hwdelay3us	3.257	0.0019	0.8622	0.0434	0.8094	0.0701
