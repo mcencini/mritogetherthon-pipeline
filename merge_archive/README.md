@@ -1,0 +1,1 @@
+These are the two notebook versions that were present in the original unresolved Git index before integration. The completed pushed versions remain at their normal Day 3 paths; these snapshots preserve the earlier local work for review.

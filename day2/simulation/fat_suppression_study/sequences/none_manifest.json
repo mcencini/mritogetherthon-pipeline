@@ -1,0 +1,102 @@
+{
+  "config": {
+    "geometry": {
+      "fov_x_mm": 240,
+      "fov_y_mm": 120,
+      "nx": 128,
+      "ny": 64,
+      "slice_thickness_mm": 3,
+      "n_slices": 1,
+      "slice_gap_factor": 3
+    },
+    "timing": {
+      "te_ms": 47,
+      "tr_s": 8,
+      "n_reps": 1
+    },
+    "readout": {
+      "ramp_sampling_percent": 30,
+      "partial_fourier": 0.75,
+      "navigators": 3
+    },
+    "fat_suppression": {
+      "enabled": false,
+      "method": "none",
+      "field_strength_t": 1.5,
+      "duration_ms": 12,
+      "time_bandwidth": 2,
+      "flip_angle_deg": 90,
+      "chemical_shift_ppm": -3.45,
+      "spoiler_cycles": 4,
+      "inversion_time_ms": 243,
+      "spir_flip_angle_deg": 180,
+      "spair_duration_ms": 30,
+      "spair_beta": 200,
+      "spair_mu": 1.5,
+      "spair_adiabaticity": 4,
+      "stir_duration_ms": 6,
+      "stir_slice_factor": 2.0,
+      "stir_time_bandwidth": 8
+    },
+    "diffusion": {
+      "b_values_s_mm2": [
+        0
+      ],
+      "directions": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ]
+      ]
+    },
+    "output": {
+      "directory": "/tmp/fat_methods_study/sequences",
+      "prefix": "none"
+    }
+  },
+  "tensor_design_rank": 6,
+  "sequence_count": 1,
+  "encodings": [
+    {
+      "index": 0,
+      "file": "none_000_b0.seq",
+      "b_s_mm2": 0.0,
+      "direction_logical_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "repetitions": 1
+    }
+  ],
+  "coordinate_system": "logical x=readout, y=phase-encode, z=slice; not transformed to patient coordinates",
+  "b_value_note": "Nominal diffusion-pair b-value; does not include imaging-gradient cross terms.",
+  "format_note": "One .seq per encoding; bval/bvec are an ordered manifest, not a concatenated acquisition.",
+  "fat_note": "Fat preparations are research prototypes; suppression and scanner safety are not validated."
+}

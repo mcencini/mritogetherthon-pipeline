@@ -1,0 +1,36 @@
+{
+  "field_t": 1.5,
+  "b_s_mm2": 0,
+  "te_ms": 47,
+  "tr_s": 8,
+  "inversion_time_ms": 243,
+  "fat_t1_ms": 350,
+  "outer_t1_ms": 1510,
+  "original_spins": 65295,
+  "synthetic_fat_spins": 63648,
+  "fat_offresonance_hz": -220.3308,
+  "results": {
+    "none": {
+      "fat_relative_l2": 1.0,
+      "water_relative_l2": 1.0
+    },
+    "chess": {
+      "fat_relative_l2": 0.06419677662456455,
+      "water_relative_l2": 0.9986602925053581
+    },
+    "spir": {
+      "fat_relative_l2": 0.019641274584052723,
+      "water_relative_l2": 0.9961264464209223
+    },
+    "spair": {
+      "fat_relative_l2": 0.08451638737173577,
+      "water_relative_l2": 0.991372485810612
+    },
+    "stir": {
+      "fat_relative_l2": 0.14206227035278285,
+      "water_relative_l2": 0.7216761993699401
+    }
+  },
+  "metric_note": "Norm ratios are calculated from complex, zero-filled images before nonlinear POCS. Fat component = boundary-fat minus original complex image for the same method.",
+  "simulation_note": "Static phantom; 32 through-slice fat samples; no noise, uniform B0/B1 and perfect single-frequency fat."
+}
