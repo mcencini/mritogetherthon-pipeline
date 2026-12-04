@@ -1,9 +1,8 @@
-
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import i0e
 
-SNR = None
+SNR = 1
 BOUNDS = None
 BOUNDS_2C = None
 SCALE_2C = None
