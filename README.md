@@ -9,7 +9,7 @@ cd ~/team
 bash run_pipeline.sh
 ```
 
-Results are written to `output/`, which must be empty before the run. To use a different empty folder, run `bash run_pipeline.sh path/to/new-output`. The default simulation includes flow, breathing and kicks. The phantom files are read from the organisers' material or downloaded if absent.
+Results are written to `output/`. A default run overwrites any existing contents of that folder. To preserve previous results, run `bash run_pipeline.sh path/to/new-output` with a different empty folder. The default simulation includes flow, breathing and kicks. The phantom files are read from the organisers' material or downloaded if absent.
 
 | Stage | Script called | Result in the run directory |
 |---|---|---|
