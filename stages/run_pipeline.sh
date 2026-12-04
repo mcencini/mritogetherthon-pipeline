@@ -1,8 +1,10 @@
 set -euo pipefail
 wd=$(pwd)
 redoall=${1:-0}
+many_b=${1:-0}
+
 if [[ $redoall == "h" ]]; then
-    echo "bash run_pipeline.sh [redoall [no_motion]]"
+    echo "bash run_pipeline.sh [redoall [no_motion [many_b]]]"
     exit 0
 fi
 no_motion=${2:-0}
@@ -37,7 +39,12 @@ else
 fi
 
 if [[ ! -f "$wd/analysis/dwi.nii.gz" || $redoall -eq 1 ]]; then
-    echo "Analysis not implemented yet, skipping..."
+    cd $wd/analysis
+    if [[ $many_b -eq 1 ]]; then
+        python full_b0.py
+    else
+        python full_b0.py
+    fi
 else
     echo "Analysis already exists, skipping..."
 fi
