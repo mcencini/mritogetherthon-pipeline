@@ -21,9 +21,9 @@
   ],
   "anchor_volume": 0,
   "method": "Leave-one-volume-out mono exponential targets and a reproducible local shift across two disjoint diffusion subsets sharing the anchor b0. Require at least 1 pixel in the full fit, half a pixel in the same direction in both splits, a contiguous 1% of the ROI, acceptable Jacobian and at least 10% feature-RMSE improvement. Residual-size outliers are diagnostic only.",
-  "location": 0.11499469354748726,
-  "scaled_mad": 0.016804697182774542,
-  "threshold": 0.1654087850958109,
+  "location": 0.1026647537946701,
+  "scaled_mad": 0.020969319500774145,
+  "threshold": 0.16557271229699255,
   "volumes": [
     {
       "volume": 0,
@@ -38,15 +38,15 @@
       "b_s_mm2": 5.0,
       "anchor": false,
       "residual_size_outlier": false,
-      "coherent_residual_p95": 0.11777040362358093,
+      "coherent_residual_p95": 0.09275881201028824,
       "applied": false,
       "candidate_qc": {
         "accepted": true,
-        "rigid_feature_rmse": 0.08979729562997818,
-        "candidate_feature_rmse": 0.05264401435852051,
-        "candidate_min_jacobian": 0.2922245425049058,
-        "candidate_max_local_shift_pixels": 2.4079450640406574,
-        "relative_feature_rmse_reduction": 0.41374610461046357
+        "rigid_feature_rmse": 0.07432033121585846,
+        "candidate_feature_rmse": 0.052320756018161774,
+        "candidate_min_jacobian": 0.40562124540802064,
+        "candidate_max_local_shift_pixels": 2.057473994466224,
+        "relative_feature_rmse_reduction": 0.2960101877614133
       },
       "stability": {
         "confirmed": false,
@@ -71,15 +71,15 @@
       "b_s_mm2": 200.0,
       "anchor": false,
       "residual_size_outlier": false,
-      "coherent_residual_p95": 0.14612248539924622,
+      "coherent_residual_p95": 0.13987478613853455,
       "applied": true,
       "candidate_qc": {
         "accepted": true,
-        "rigid_feature_rmse": 0.07444248348474503,
-        "candidate_feature_rmse": 0.05977509543299675,
-        "candidate_min_jacobian": 0.4477129141605627,
-        "candidate_max_local_shift_pixels": 2.0515907828708952,
-        "relative_feature_rmse_reduction": 0.1970298056318065
+        "rigid_feature_rmse": 0.07179419696331024,
+        "candidate_feature_rmse": 0.05700184777379036,
+        "candidate_min_jacobian": 0.4383729343475846,
+        "candidate_max_local_shift_pixels": 2.066346598883299,
+        "relative_feature_rmse_reduction": 0.20603822892648793
       },
       "stability": {
         "confirmed": true,
@@ -98,7 +98,7 @@
         ],
         "largest_agreeing_region_pixels": 32,
         "minimum_region_pixels": 27,
-        "max_full_fit_local_shift_pixels_in_mask": 1.9964866853013354
+        "max_full_fit_local_shift_pixels_in_mask": 2.025954395905945
       }
     },
     {
@@ -106,15 +106,15 @@
       "b_s_mm2": 500.0,
       "anchor": false,
       "residual_size_outlier": false,
-      "coherent_residual_p95": 0.11221898347139359,
+      "coherent_residual_p95": 0.10844886302947998,
       "applied": true,
       "candidate_qc": {
         "accepted": true,
-        "rigid_feature_rmse": 0.0853211060166359,
-        "candidate_feature_rmse": 0.03799154981970787,
-        "candidate_min_jacobian": 0.4343895412234742,
-        "candidate_max_local_shift_pixels": 2.5000000000000004,
-        "relative_feature_rmse_reduction": 0.5547227222734281
+        "rigid_feature_rmse": 0.08220243453979492,
+        "candidate_feature_rmse": 0.03667473793029785,
+        "candidate_min_jacobian": 0.4787029626276893,
+        "candidate_max_local_shift_pixels": 2.453911660000309,
+        "relative_feature_rmse_reduction": 0.553848518774182
       },
       "stability": {
         "confirmed": true,
@@ -131,9 +131,9 @@
             5
           ]
         ],
-        "largest_agreeing_region_pixels": 436,
+        "largest_agreeing_region_pixels": 418,
         "minimum_region_pixels": 27,
-        "max_full_fit_local_shift_pixels_in_mask": 2.4435840285786106
+        "max_full_fit_local_shift_pixels_in_mask": 2.4423896658669895
       }
     },
     {
@@ -141,15 +141,15 @@
       "b_s_mm2": 600.0,
       "anchor": false,
       "residual_size_outlier": false,
-      "coherent_residual_p95": 0.044109418988227844,
+      "coherent_residual_p95": 0.04401785135269165,
       "applied": false,
       "candidate_qc": {
         "accepted": true,
-        "rigid_feature_rmse": 0.039612703025341034,
-        "candidate_feature_rmse": 0.034224942326545715,
-        "candidate_min_jacobian": 0.8538937632833249,
-        "candidate_max_local_shift_pixels": 0.6482860625902532,
-        "relative_feature_rmse_reduction": 0.13601093304207645
+        "rigid_feature_rmse": 0.03921456262469292,
+        "candidate_feature_rmse": 0.03344417363405228,
+        "candidate_min_jacobian": 0.8634115340974033,
+        "candidate_max_local_shift_pixels": 0.6259247706260002,
+        "relative_feature_rmse_reduction": 0.14714913553586595
       },
       "stability": {
         "confirmed": false,
@@ -168,7 +168,7 @@
         ],
         "largest_agreeing_region_pixels": 0,
         "minimum_region_pixels": 27,
-        "max_full_fit_local_shift_pixels_in_mask": 0.6828538287054056
+        "max_full_fit_local_shift_pixels_in_mask": 0.6450349389231299
       }
     },
     {
@@ -176,15 +176,15 @@
       "b_s_mm2": 700.0,
       "anchor": false,
       "residual_size_outlier": false,
-      "coherent_residual_p95": 0.12030699849128723,
+      "coherent_residual_p95": 0.1210460364818573,
       "applied": true,
       "candidate_qc": {
         "accepted": true,
-        "rigid_feature_rmse": 0.09644199162721634,
-        "candidate_feature_rmse": 0.03905825689435005,
-        "candidate_min_jacobian": 0.7039137337382148,
-        "candidate_max_local_shift_pixels": 2.1140942346559366,
-        "relative_feature_rmse_reduction": 0.5950077737369368
+        "rigid_feature_rmse": 0.09564158320426941,
+        "candidate_feature_rmse": 0.03866598382592201,
+        "candidate_min_jacobian": 0.715750725039304,
+        "candidate_max_local_shift_pixels": 2.0782933256781155,
+        "relative_feature_rmse_reduction": 0.5957199522373029
       },
       "stability": {
         "confirmed": true,
@@ -201,9 +201,9 @@
             4
           ]
         ],
-        "largest_agreeing_region_pixels": 800,
+        "largest_agreeing_region_pixels": 789,
         "minimum_region_pixels": 27,
-        "max_full_fit_local_shift_pixels_in_mask": 2.365552346194503
+        "max_full_fit_local_shift_pixels_in_mask": 2.314937285694473
       }
     },
     {
@@ -211,15 +211,15 @@
       "b_s_mm2": 1100.0,
       "anchor": false,
       "residual_size_outlier": false,
-      "coherent_residual_p95": 0.09763777256011963,
+      "coherent_residual_p95": 0.09688064455986023,
       "applied": true,
       "candidate_qc": {
         "accepted": true,
-        "rigid_feature_rmse": 0.06996051967144012,
-        "candidate_feature_rmse": 0.04955263435840607,
-        "candidate_min_jacobian": 0.7152014469792757,
-        "candidate_max_local_shift_pixels": 1.2980756099451038,
-        "relative_feature_rmse_reduction": 0.2917057421653936
+        "rigid_feature_rmse": 0.06901098787784576,
+        "candidate_feature_rmse": 0.04887159913778305,
+        "candidate_min_jacobian": 0.7262388424414102,
+        "candidate_max_local_shift_pixels": 1.3001734771025069,
+        "relative_feature_rmse_reduction": 0.29182872698056184
       },
       "stability": {
         "confirmed": true,
@@ -238,18 +238,18 @@
         ],
         "largest_agreeing_region_pixels": 31,
         "minimum_region_pixels": 27,
-        "max_full_fit_local_shift_pixels_in_mask": 1.4354854192149322
+        "max_full_fit_local_shift_pixels_in_mask": 1.3837281441453417
       }
     }
   ],
   "rigid_fallbacks": [],
   "input_sha256": {
-    "dwi.nii.gz": "e9651e2c6940d5e72433d38f88791559582da952161550c3d32b99df83494bdb",
+    "dwi.nii.gz": "72f0fbe790878eaeee172e0320604e2089f768ad4db31aea93edcefde1be6c66",
     "bvals": "85f565f55912dafeae2ebbeb8d6e47e4533ab12961fac84591949eb25f755a9d",
     "bvecs": "683c4d00812a7337d44ab975f56f34169d543e750807bfd70548b89d846eb0e3"
   },
   "frozen_nifti_sha256": {
-    "initial_rigid.nii.gz": "b7e5da203500d131cc744d77e7f2e87ed5203684d548ef50daafdc0de005339d",
-    "selected_correction.nii.gz": "964d3988ef5952fb95aed362519dfe384d6db9d302860f76445e8edda7e2141a"
+    "initial_rigid.nii.gz": "10e99bf0e1a20deb00a4d216ac743eb168f0b23f148b83b59db87bbddacf7045",
+    "selected_correction.nii.gz": "55f6b7ee2de7d5caaabe0b7eb215a4bcedd02732faf18c683b0561c29b15e5ed"
   }
 }
