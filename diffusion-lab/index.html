@@ -1,0 +1,960 @@
+<title>Diffusion Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a lab notebook of stacked experiments; each = controls rail | live plots, like a scanner's sequence-timing view. */
+:root {
+  --bg: #F2F4F5;
+  --surface: #FFFFFF;
+  --ink: #15212B;
+  --muted: #5A6A77;
+  --line: #D3DBE1;
+  --soft: #E8EDF0;
+  --rf: #B8235F;
+  --grad: #1E66A8;
+  --geff: #6C45B8;
+  --kspace: #C46F14;
+  --adc: #2A7F52;
+  --warn: #A8551B;
+  --accent: #1E66A8;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --phase-l: 48%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1418; --surface: #162028; --ink: #E2E9EE; --muted: #8C9DAA; --line: #2A3742; --soft: #1D2933;
+    --rf: #EE6A9A; --grad: #62A6E6; --geff: #A88BEB; --kspace: #F0A453; --adc: #5BC48B; --warn: #E89A5E; --accent: #62A6E6;
+    --phase-l: 62%; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1418; --surface: #162028; --ink: #E2E9EE; --muted: #8C9DAA; --line: #2A3742; --soft: #1D2933;
+  --rf: #EE6A9A; --grad: #62A6E6; --geff: #A88BEB; --kspace: #F0A453; --adc: #5BC48B; --warn: #E89A5E; --accent: #62A6E6;
+  --phase-l: 62%; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; font-weight: 600; }
+h3 { font-size: 1.02rem; font-weight: 600; }
+p { margin: 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+a { color: var(--accent); }
+
+header.top { padding-block: 28px 18px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--line); }
+header.top .sub { color: var(--muted); max-width: 60ch; margin-top: 4px; }
+nav.days { display: flex; gap: 4px; flex-wrap: wrap; }
+nav.days a { text-decoration: none; color: var(--muted); font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; padding: 7px 12px; border-radius: 6px; border: 1px solid transparent; display: flex; gap: 8px; align-items: center; }
+nav.days a:hover { color: var(--ink); background: var(--soft); }
+nav.days a[aria-current="page"] { color: var(--ink); background: var(--surface); border-color: var(--line); }
+nav.days a .chip { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 6px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.intro { padding-block: 22px 6px; display: grid; gap: 10px; max-width: 78ch; }
+.intro p { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; background: var(--c); }
+
+section.exp { margin-top: 30px; display: grid; gap: 14px; }
+.exp-head { display: grid; gap: 6px; max-width: 80ch; }
+.exp-head .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.exp-head p { color: var(--muted); }
+.bench { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 880px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.rail { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 14px; }
+.rail h3 { font-size: 0.8rem; font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.ctl { display: grid; gap: 3px; }
+.ctl label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.88rem; }
+.ctl label output { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ctl .hint { font-size: 0.78rem; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+select, textarea, input[type=number] { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100%; }
+textarea { font-family: var(--font-mono); font-size: 0.82rem; resize: vertical; min-height: 64px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row > * { min-width: 0; }
+button { font: inherit; font-size: 0.86rem; font-weight: 500; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; }
+.check input { accent-color: var(--accent); }
+
+.stage { display: grid; gap: 14px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; display: grid; gap: 8px; }
+.panel-head { display: flex; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; align-items: baseline; }
+.panel-head .note { font-size: 0.8rem; color: var(--muted); }
+canvas { display: block; width: 100%; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.readouts div { background: var(--surface); padding: 8px 12px; display: grid; gap: 1px; }
+.readouts .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.readouts .v { font-family: var(--font-mono); font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.readouts .v small { font-size: 0.72rem; color: var(--muted); }
+.readouts .bad .v { color: var(--warn); }
+
+.learn { border-left: 2px solid var(--line); padding-left: 14px; display: grid; gap: 6px; max-width: 80ch; font-size: 0.92rem; }
+.learn p { color: var(--muted); }
+.learn strong { color: var(--ink); font-weight: 600; }
+.eq { font-family: var(--font-mono); font-size: 0.86rem; color: var(--ink); background: var(--soft); border-radius: 6px; padding: 6px 10px; overflow-x: auto; white-space: nowrap; }
+details.learn summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+pre.export { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; max-height: 150px; }
+.status { font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+
+.coming { margin-top: 30px; display: grid; gap: 18px; max-width: 80ch; }
+.coming ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
+.coming .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 10px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Diffusion Lab</h1>
+    <p class="sub">Interactive notes for the MRI TogetherThon placenta diffusion pipeline, one day at a time. Change a parameter, watch the physics respond.</p>
+  </div>
+  <nav class="days" aria-label="Days">
+    <a href="#day1" data-day="day1">Day 1 · Sequence</a>
+    <a href="#day2" data-day="day2">Day 2 · Simulation &amp; recon <span class="chip">next</span></a>
+    <a href="#day3" data-day="day3">Day 3 · Post-processing <span class="chip">next</span></a>
+    <a href="#day4" data-day="day4">Day 4 · Analysis <span class="chip">next</span></a>
+  </nav>
+</header>
+
+<!-- ================================ DAY 1 ================================ -->
+<main id="day1" class="day">
+  <div class="intro">
+    <p>Day 1 builds a diffusion-weighted spin-echo EPI in pypulseq. Three experiments mirror the notebooks: <strong>how gradient timing sets the b-value</strong> (STEP 9 of the pulseq hands-on), <strong>why moving spins lose signal</strong>, and <strong>which b-values carry information</strong> (the TADRED notebook). Hardware limits follow the workshop: 90&nbsp;mT/m, 130&nbsp;T/m/s.</p>
+    <div class="legend">
+      <span style="--c: var(--rf)">RF</span>
+      <span style="--c: var(--grad)">Gradient played</span>
+      <span style="--c: var(--geff)">Effective gradient (after 180° sign flip)</span>
+      <span style="--c: var(--kspace)">q(t) = γ∫G_eff dt</span>
+      <span style="--c: var(--adc)">EPI readout (ADC)</span>
+    </div>
+  </div>
+
+  <!-- ---------- Experiment 1: sequence ---------- -->
+  <section class="exp" id="exp-seq">
+    <div class="exp-head">
+      <span class="eyebrow">Experiment 1 · Stejskal–Tanner timing</span>
+      <h2>From gradient lobes to a b-value</h2>
+      <p>Two equal gradient lobes sit on either side of the 180° pulse. The 180° flips the sign of all phase gathered so far, so the second lobe acts like −G and undoes the first for every spin that stayed put. The b-value measures how far q(t) wanders from zero, and the price is a longer echo time.</p>
+    </div>
+    <div class="bench">
+      <div class="rail">
+        <h3>Diffusion gradients</h3>
+        <div class="ctl">
+          <label for="s-dir">Direction <output id="o-dir"></output></label>
+          <select id="s-dir">
+            <option value="x">x (readout)</option>
+            <option value="y">y (phase encode)</option>
+            <option value="z">z (slice)</option>
+            <option value="xy">(1, 1, 0) / √2</option>
+            <option value="xyz">(1, 1, 1) / √3</option>
+          </select>
+          <span class="hint">Each axis is limited to 90 mT/m, so oblique directions reach a larger total |G|.</span>
+        </div>
+        <div class="ctl"><label for="s-G">Amplitude G <output id="o-G"></output></label><input type="range" id="s-G" min="0" max="90" step="0.5"></div>
+        <div class="ctl"><label for="s-slew">Slew rate <output id="o-slew"></output></label><input type="range" id="s-slew" min="20" max="200" step="5"></div>
+        <div class="ctl"><label for="s-delta">δ, lobe duration (ramp + flat) <output id="o-delta"></output></label><input type="range" id="s-delta" min="0.5" max="40" step="0.1"></div>
+        <div class="ctl"><label for="s-Delta">Δ, onset to onset <output id="o-Delta"></output></label><input type="range" id="s-Delta" min="5" max="80" step="0.1"><span class="hint" id="h-Delta"></span></div>
+        <h3>Target b-value</h3>
+        <div class="row">
+          <input type="number" id="s-btarget" min="0" max="5000" step="50" value="500" aria-label="Target b-value in s/mm²" style="flex: 1 1 90px">
+          <button class="primary" id="b-auto" style="flex: 1 1 140px">Shortest TE for this b</button>
+        </div>
+        <span class="hint" style="font-size:0.78rem;color:var(--muted)">Same strategy as the workshop solution: full amplitude, shortest lobes that reach b, then scale G down to hit b exactly.</span>
+        <h3>EPI readout</h3>
+        <div class="ctl"><label for="s-ny">Phase-encode lines n_y <output id="o-ny"></output></label><input type="range" id="s-ny" min="32" max="160" step="8"></div>
+        <div class="ctl"><label for="s-pf">Partial Fourier <output id="o-pf"></output></label><input type="range" id="s-pf" min="0.5" max="1" step="0.125"></div>
+        <div class="ctl"><label for="s-esp">Echo spacing <output id="o-esp"></output></label><input type="range" id="s-esp" min="0.3" max="1.2" step="0.05"></div>
+        <h3>Tissue</h3>
+        <div class="ctl"><label for="s-T2">T2 <output id="o-T2"></output></label><input type="range" id="s-T2" min="20" max="200" step="5"></div>
+        <div class="ctl"><label for="s-D">D <output id="o-D"></output></label><input type="range" id="s-D" min="0.2" max="3.5" step="0.05"></div>
+      </div>
+      <div class="stage">
+        <div class="readouts" id="ro-seq"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Sequence diagram, one slice</h3><span class="note">time from the centre of the 90° pulse, ms</span></div>
+          <div style="overflow-x:auto"><canvas id="cv-seq" style="min-width:560px" aria-label="Sequence diagram"></canvas></div>
+        </div>
+        <div class="duo">
+          <div class="panel"><div class="panel-head"><h3>Shortest TE vs b</h3><span class="note">at full amplitude</span></div><canvas id="cv-te" aria-label="Shortest TE against b-value"></canvas></div>
+          <div class="panel"><div class="panel-head"><h3>Signal at the echo vs b</h3><span class="note">e<sup>−TE/T2</sup>·e<sup>−bD</sup></span></div><canvas id="cv-sig" aria-label="Echo signal against b-value"></canvas></div>
+        </div>
+        <details class="learn" open>
+          <summary>The math behind it</summary>
+          <p>A spin at position x(t) collects phase φ = γ∫G_eff(t)·x(t)dt. Write q(t) = γ∫₀ᵗG_eff. Integrating by parts, φ = −∫q(t)·v(t)dt, so only motion matters once q(TE) = 0. For Gaussian displacements, ⟨e<sup>iφ</sup>⟩ = e<sup>−Var φ/2</sup>, and for free diffusion that gives</p>
+          <div class="eq">S/S₀ = exp(−bD),   b = ∫₀^TE |q(t)|² dt</div>
+          <p>For two trapezoids of ramp ε (the workshop's <code>bValue</code>):</p>
+          <div class="eq">b = (γG)² [ δ²(Δ − δ/3) + ε³/30 − δε²/6 ]</div>
+          <p>The readout shows the b-value twice: from this formula, and from numerically integrating q(t)² on the plotted waveform. They should agree. b grows like G²δ²Δ, which is why <strong>gradient strength buys echo time</strong>: halving G needs about 1.6× longer lobes for the same b.</p>
+          <p><strong>Bridge from QSM:</strong> the 180° refocuses every static field offset, including the susceptibility field you normally map. The EPI readout still sees that field, and it shows up as distortion along the phase-encode direction (Day 2).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Experiment 2: Monte Carlo ---------- -->
+  <section class="exp" id="exp-mc">
+    <div class="exp-head">
+      <span class="eyebrow">Experiment 2 · Random walkers</span>
+      <h2>Why moving spins lose signal</h2>
+      <p>Thousands of water molecules random-walk while the gradients from Experiment 1 play out. Each dot is coloured by its phase. During the first lobe the magnetisation winds into a helix of pitch 2π/q (stripes). The second lobe unwinds it, but only for spins that stayed where they were. What is left at the echo is the signal.</p>
+    </div>
+    <div class="bench">
+      <div class="rail">
+        <h3>Tissue model</h3>
+        <div class="ctl">
+          <label for="m-model">Model</label>
+          <select id="m-model">
+            <option value="free">Free diffusion</option>
+            <option value="restricted">Restricted (spins in boxes)</option>
+            <option value="ivim">IVIM: tissue + flowing blood</option>
+          </select>
+        </div>
+        <div class="ctl"><label for="m-D">D, tissue <output id="o-mD"></output></label><input type="range" id="m-D" min="0.2" max="3.5" step="0.05"></div>
+        <div class="ctl" id="c-a"><label for="m-a">Box size a <output id="o-ma"></output></label><input type="range" id="m-a" min="3" max="40" step="1"><span class="hint">Spins bounce off walls. Try a long Δ in Experiment 1: the apparent D drops.</span></div>
+        <div class="ctl" id="c-f"><label for="m-f">Blood fraction f <output id="o-mf"></output></label><input type="range" id="m-f" min="0" max="0.6" step="0.01"></div>
+        <div class="ctl" id="c-Ds"><label for="m-Ds">D*, pseudo-diffusion <output id="o-mDs"></output></label><input type="range" id="m-Ds" min="5" max="100" step="1"><span class="hint">Blood in many randomly oriented capillaries looks like very fast diffusion (a toy model here).</span></div>
+        <div class="ctl"><label for="m-N">Spins <output id="o-mN"></output></label><input type="range" id="m-N" min="500" max="8000" step="500"></div>
+        <div class="row">
+          <button class="primary" id="m-run" style="flex:1">Run again</button>
+          <button id="m-play" style="flex:1">Play</button>
+        </div>
+        <div class="ctl"><label for="m-t">Time <output id="o-mt"></output></label><input type="range" id="m-t" min="0" max="100" step="1" value="100"></div>
+        <p class="status" id="m-status"></p>
+      </div>
+      <div class="stage">
+        <div class="readouts" id="ro-mc"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Spins in a 120 µm strip, along the gradient</h3><span class="note" id="m-pitch"></span></div>
+          <canvas id="cv-spins" aria-label="Spin positions coloured by phase"></canvas>
+        </div>
+        <div class="duo">
+          <div class="panel"><div class="panel-head"><h3>Phasors</h3><span class="note">dots: individual spins · arrow: voxel signal</span></div><canvas id="cv-phasor" aria-label="Phasor diagram"></canvas></div>
+          <div class="panel"><div class="panel-head"><h3>|signal| over time</h3><span class="note">dot: theory at TE</span></div><canvas id="cv-mag" aria-label="Signal magnitude over time"></canvas></div>
+        </div>
+        <details class="learn">
+          <summary>What to try</summary>
+          <p><strong>Free diffusion:</strong> the simulated echo matches e<sup>−bD</sup> to within Monte Carlo noise (about 1/√N). Double D and the loss squares.</p>
+          <p><strong>Restricted:</strong> set a = 8 µm and lengthen Δ. Free water would travel √(2DΔ) ≈ 10 µm in 30 ms, but the walls cap the displacement, so the apparent D falls as Δ grows. Real placental tissue (cells, villi) behaves partly like this. It's the basis of microstructure imaging.</p>
+          <p><strong>IVIM:</strong> fast "blood" spins dephase almost fully at modest b. Their signal is gone by b ≈ 200 s/mm², which is why placenta protocols pack many low b-values.</p>
+          <p><strong>Note:</strong> the field of view is 120 µm, while a real voxel is about 2 mm. That's fine because the physics is translation-invariant: only displacement matters once q(TE) = 0.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Experiment 3: protocol ---------- -->
+  <section class="exp" id="exp-proto">
+    <div class="exp-head">
+      <span class="eyebrow">Experiment 3 · Protocol design</span>
+      <h2>Which b-values carry information?</h2>
+      <p>The setting of the TADRED notebook: simulate noisy signals at your b-values, fit D, and see how good the estimate is. Rician noise (the magnitude of complex Gaussian noise) puts a floor under the signal, which biases high-b points.</p>
+    </div>
+    <div class="bench">
+      <div class="rail">
+        <h3>Protocol</h3>
+        <div class="ctl">
+          <label for="p-b">b-values, s/mm² <output id="o-pn"></output></label>
+          <textarea id="p-b" rows="3" spellcheck="false"></textarea>
+          <span class="hint">Example protocol of the TADRED notebook. Repeat a value to average it.</span>
+        </div>
+        <h3>Truth</h3>
+        <div class="ctl">
+          <label for="p-model">Signal model</label>
+          <select id="p-model"><option value="adc">ADC: e^(−bD)</option><option value="ivim">IVIM: f e^(−bD*) + (1−f) e^(−bD)</option></select>
+        </div>
+        <div class="ctl"><label for="p-D">D <output id="o-pD"></output></label><input type="range" id="p-D" min="0.2" max="3.5" step="0.05"></div>
+        <div class="ctl" id="c-pf"><label for="p-f">f <output id="o-pf2"></output></label><input type="range" id="p-f" min="0" max="0.6" step="0.01"></div>
+        <div class="ctl" id="c-pDs"><label for="p-Ds">D* <output id="o-pDs"></output></label><input type="range" id="p-Ds" min="5" max="100" step="1"></div>
+        <div class="ctl"><label for="p-snr">SNR at b = 0 <output id="o-psnr"></output></label><input type="range" id="p-snr" min="5" max="100" step="1"></div>
+        <h3>Fit</h3>
+        <label class="check"><input type="checkbox" id="p-seg"> Fit only b ≥ 200 (segmented)</label>
+        <label class="check"><input type="checkbox" id="p-log" checked> Log signal axis</label>
+        <button id="p-noise">New noise draw</button>
+        <h3>bvals / bvecs for the stage</h3>
+        <div class="ctl">
+          <label for="p-dirs">Directions per non-zero b</label>
+          <select id="p-dirs"><option value="1">1 (direction of Experiment 1)</option><option value="3" selected>3 orthogonal (x, y, z)</option><option value="6">6 (enough for a tensor)</option></select>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="readouts" id="ro-proto"></div>
+        <div class="duo">
+          <div class="panel"><div class="panel-head"><h3>Signal decay</h3><span class="note">line: truth · dots: one noisy draw · dashed: fit</span></div><canvas id="cv-decay" aria-label="Signal decay with fit"></canvas></div>
+          <div class="panel"><div class="panel-head"><h3>Information about D per measurement</h3><span class="note">ticks: your b-values</span></div><canvas id="cv-info" aria-label="Fisher information about D against b"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Fitted D over 1000 noise draws</h3><span class="note">the notebook's baseline RMSE</span></div>
+          <canvas id="cv-hist" aria-label="Histogram of fitted D"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>bvals and bvecs (FSL format)</h3><button id="p-copy">Copy both</button></div>
+          <pre class="export" id="p-export"></pre>
+          <p class="status" id="p-status">The stage writes <code>bvals</code> (one line) and <code>bvecs</code> (three lines, zero for b = 0), one volume per column.</p>
+        </div>
+        <details class="learn" open>
+          <summary>The math behind it</summary>
+          <p>With Gaussian noise σ and S = S₀e<sup>−bD</sup>, the Fisher information about D from one measurement is</p>
+          <div class="eq">I(b) = (∂S/∂D)² / σ² = b² S₀² e^(−2bD) / σ²,   maximal at b = 1/D</div>
+          <p>So for D = 1.7×10⁻³ mm²/s the single most informative b is about 590 s/mm². The Cramér–Rao bound is Var(D̂) ≥ 1/ΣI(bᵢ). TADRED learns this kind of trade-off from data, for models where there's no clean formula. In IVIM, the low b-values are what pin down f and D*. Compare the histogram with and without the segmented fit when the truth is IVIM.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================================ DAYS 2-4 ================================ -->
+<main id="day2" class="day" hidden>
+  <div class="coming">
+    <div class="card"><h2>Day 2 · Simulation and reconstruction</h2>
+      <p style="color:var(--muted)">This page fills in during the TogetherThon. Planned experiments:</p>
+      <ul>
+        <li>The EPI k-space trajectory with ramp sampling and partial Fourier, line by line.</li>
+        <li>Off-resonance: how a B0 field map (your QSM territory) shifts and stretches the image along phase encode.</li>
+        <li>N/2 ghosts from gradient delays, and how navigator echoes remove them.</li>
+        <li>Placenta phantoms (<code>ivs.phantom</code>, <code>outer.phantom</code>) and what KomaMRI simulates.</li>
+      </ul></div>
+  </div>
+</main>
+<main id="day3" class="day" hidden>
+  <div class="coming">
+    <div class="card"><h2>Day 3 · Post-processing</h2>
+      <p style="color:var(--muted)">Planned experiments:</p>
+      <ul>
+        <li>Rician noise and the noise floor, and why magnitude averaging biases ADC.</li>
+        <li>Denoising (MP-PCA style) on a toy diffusion series.</li>
+        <li>Motion and registration between volumes of different b.</li>
+      </ul></div>
+  </div>
+</main>
+<main id="day4" class="day" hidden>
+  <div class="coming">
+    <div class="card"><h2>Day 4 · Analysis</h2>
+      <p style="color:var(--muted)">Planned experiments:</p>
+      <ul>
+        <li>Voxel-wise ADC and IVIM maps: least squares, segmented fits, Bayesian priors.</li>
+        <li>The diffusion tensor from bvecs: eigenvalues, FA, and the direction field.</li>
+        <li>Writing <code>adc.nii.gz</code> and <code>metrics.json</code> for the analysis stage.</li>
+      </ul></div>
+  </div>
+</main>
+
+<footer>Built for learning alongside the MRI TogetherThon hands-on notebooks. The models are simplified on purpose: crushers, eddy currents and slice profiles are ignored, and the IVIM random walk is a toy model of perfusion.</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+// ------------------------------------------------------------------ constants
+const GAMMA = 42.577478e6;            // Hz/T
+const GR = 2 * Math.PI * GAMMA;       // rad/s/T
+const EXC_AFTER = 2.0;                // ms from 90° centre to end of excitation block (incl. slice rephaser)
+const REF_HALF = 3.0;                 // ms: half of (crusher + 180° + crusher)
+const EPI_PRE = 0.6;                  // ms: EPI prephaser
+const RAST = 0.01;                    // ms gradient raster
+const DIRS = { x: [1,0,0], y: [0,1,0], z: [0,0,1], xy: [1/Math.SQRT2, 1/Math.SQRT2, 0], xyz: [1/Math.sqrt(3), 1/Math.sqrt(3), 1/Math.sqrt(3)] };
+
+const $ = (id) => document.getElementById(id);
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = (v, d = 1) => Number.isFinite(v) ? v.toFixed(d) : '–';
+
+// ------------------------------------------------------------------ state
+const seq = { dir: 'x', G: 90, slew: 130, delta: 10, Delta: 20, ny: 64, pf: 0.75, esp: 0.5, T2: 80, D: 1.7 };
+const mc = { model: 'free', D: 1.7, a: 8, f: 0.25, Ds: 30, N: 3000 };
+const pr = { b: '0 0 50 100 150 200 300 400 500 600 700 800 1000 1200 1500 2000', model: 'ivim', D: 1.7, f: 0.25, Ds: 30, snr: 30, seg: false, log: true, dirs: 3, seed: 1 };
+
+// ------------------------------------------------------------------ sequence timing
+function gMaxDir(dir) { const n = DIRS[dir]; return 90 / Math.max(...n.map(Math.abs)); }
+
+function timing(s) {
+  const rise = s.G > 0 ? Math.ceil(s.G / s.slew / RAST - 1e-9) * RAST : 0;      // ms (mT/m / T/m/s = ms)
+  const delta = Math.max(s.delta, rise);
+  const flat = delta - rise;
+  const dur = delta + rise;                       // trapezoid total
+  const DeltaMin = dur + 2 * REF_HALF;
+  const Delta = Math.max(s.Delta, DeltaMin);
+  const nLines = Math.round(s.ny * s.pf);
+  const linesBefore = Math.max(0, nLines - s.ny / 2);
+  const tEcho = EPI_PRE + (linesBefore + 0.5) * s.esp;
+  const epiDur = EPI_PRE + nLines * s.esp;
+  const tc = Math.max(EXC_AFTER + dur + REF_HALF, Delta - REF_HALF + tEcho);
+  const TE = 2 * tc;
+  const t1 = tc - REF_HALF - dur;
+  const t2 = t1 + Delta;
+  const epiStart = TE - tEcho;
+  return { rise, delta, flat, dur, Delta, DeltaMin, nLines, tEcho, epiDur, tc, TE, t1, t2, epiStart, G: s.G };
+}
+
+function bFormula(G, T) {                       // G mT/m, times ms -> s/mm²
+  const g = GAMMA * G * 1e-3, d = T.delta * 1e-3, e = T.rise * 1e-3, D = T.Delta * 1e-3;
+  return (2 * Math.PI * g) ** 2 * (d * d * (D - d / 3) + e ** 3 / 30 - d * e * e / 6) * 1e-6;
+}
+
+function trap(t, start, rise, flat, amp) {
+  const u = t - start, tot = 2 * rise + flat;
+  if (u < 0 || u > tot) return 0;
+  if (rise > 0 && u < rise) return amp * u / rise;
+  if (u <= rise + flat) return amp;
+  return rise > 0 ? amp * (tot - u) / rise : 0;
+}
+const gPlayed = (t, T) => trap(t, T.t1, T.rise, T.flat, T.G) + trap(t, T.t2, T.rise, T.flat, T.G);
+const gEff = (t, T) => (t < T.tc ? 1 : -1) * gPlayed(t, T);
+
+function bNumeric(T) {                          // ∫ q(t)² dt, q in rad/m
+  const dt = 0.002; let q = 0, b = 0;
+  for (let t = 0; t < T.TE; t += dt) { q += GR * gEff(t + dt / 2, T) * 1e-3 * dt * 1e-3; b += q * q * dt * 1e-3; }
+  return b * 1e-6;
+}
+
+// shortest TE for target b at full amplitude, then scale G down (like the workshop solution)
+function autoFor(bTarget, s) {
+  const Gm = gMaxDir(s.dir);
+  const out = { ...s, G: Gm };
+  if (bTarget <= 0) { out.G = 0; const T = timing(out); out.Delta = T.DeltaMin; return out; }
+  const rise = Math.ceil(Gm / s.slew / RAST - 1e-9) * RAST;
+  for (let d = rise; d < 200; d += 0.1) {
+    out.delta = Math.round(d * 100) / 100; out.Delta = 0; out.G = Gm;
+    const T = timing(out);
+    const b = bFormula(Gm, T);
+    if (b >= bTarget) {
+      // scale G; rise shrinks with G, iterate a few times
+      for (let k = 0; k < 6; k++) { const Tk = timing(out); out.G = Math.min(Gm, out.G * Math.sqrt(bTarget / bFormula(out.G, Tk))); }
+      out.Delta = timing(out).DeltaMin;
+      return out;
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------ canvas helpers
+function setup(cv, h) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || cv.parentElement.clientWidth;
+  cv.style.height = h + 'px';
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+function niceTicks(min, max, n = 5) {
+  const span = max - min; if (!(span > 0)) return [min];
+  let step = Math.pow(10, Math.floor(Math.log10(span / n)));
+  const err = span / n / step;
+  if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+  const out = []; for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function tickLabel(v) { const a = Math.abs(v); if (a === 0) return '0'; if (a >= 1000) return String(Math.round(v)); if (a >= 1) return String(+v.toFixed(2)); return String(+v.toPrecision(2)); }
+
+// generic xy chart
+function chart(cv, o) {
+  const { ctx, w, h } = setup(cv, o.height || 220);
+  const m = { l: 50, r: 14, t: 10, b: 38 };
+  const pw = w - m.l - m.r, ph = h - m.t - m.b;
+  const ink = css('--ink'), muted = css('--muted'), line = css('--line');
+  const ly = !!o.logy;
+  const fy = (v) => ly ? Math.log10(Math.max(v, o.ymin)) : v;
+  const y0 = fy(o.ymin), y1 = fy(o.ymax);
+  const X = (v) => m.l + (v - o.xmin) / (o.xmax - o.xmin) * pw;
+  const Y = (v) => m.t + ph - (fy(v) - y0) / (y1 - y0) * ph;
+  ctx.font = '11px ' + css('--font-mono'); ctx.lineWidth = 1;
+  // grid + ticks
+  ctx.strokeStyle = line; ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (const t of niceTicks(o.xmin, o.xmax, Math.max(3, Math.floor(pw / 70)))) {
+    const x = X(t); ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke(); ctx.fillText(tickLabel(t), x, m.t + ph + 5);
+  }
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  let yt;
+  if (ly) { yt = []; for (let e = Math.ceil(y0); e <= Math.floor(y1); e++) yt.push(Math.pow(10, e)); }
+  else yt = niceTicks(o.ymin, o.ymax, Math.max(3, Math.floor(ph / 40)));
+  for (const t of yt) { const y = Y(t); ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); ctx.stroke(); ctx.fillText(tickLabel(t), m.l - 6, y); }
+  ctx.strokeStyle = muted; ctx.beginPath(); ctx.moveTo(m.l, m.t); ctx.lineTo(m.l, m.t + ph); ctx.lineTo(m.l + pw, m.t + ph); ctx.stroke();
+  ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(o.xlabel || '', m.l + pw / 2, h - 2);
+  ctx.save(); ctx.translate(11, m.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText(o.ylabel || '', 0, 0); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t - 2, pw + 2, ph + 4); ctx.clip();
+  for (const s of (o.bands || [])) { ctx.fillStyle = s.color; ctx.globalAlpha = s.alpha ?? 0.15; ctx.fillRect(X(s.x0), m.t, X(s.x1) - X(s.x0), ph); ctx.globalAlpha = 1; }
+  for (const s of (o.series || [])) {
+    ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 2; ctx.setLineDash(s.dash || []);
+    ctx.beginPath(); let started = false;
+    for (let i = 0; i < s.x.length; i++) { const y = s.y[i]; if (!Number.isFinite(y) || (ly && y <= 0)) { started = false; continue; } const px = X(s.x[i]), py = Y(y); if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  for (const v of (o.vlines || [])) { ctx.strokeStyle = v.color; ctx.lineWidth = v.width || 1; ctx.setLineDash(v.dash || [4, 3]); ctx.beginPath(); ctx.moveTo(X(v.x), m.t); ctx.lineTo(X(v.x), m.t + ph); ctx.stroke(); ctx.setLineDash([]); if (v.label) { ctx.fillStyle = v.color; ctx.textAlign = v.align || 'left'; ctx.textBaseline = 'top'; ctx.fillText(v.label, X(v.x) + (v.align === 'right' ? -4 : 4), m.t + 2); } }
+  for (const p of (o.points || [])) { ctx.fillStyle = p.color; for (let i = 0; i < p.x.length; i++) { if (ly && p.y[i] <= 0) continue; ctx.beginPath(); ctx.arc(X(p.x[i]), Y(p.y[i]), p.r || 3.5, 0, 2 * Math.PI); ctx.fill(); } }
+  for (const tk of (o.rugs || [])) { ctx.strokeStyle = tk.color; ctx.lineWidth = 2; for (const x of tk.x) { ctx.beginPath(); ctx.moveTo(X(x), m.t + ph); ctx.lineTo(X(x), m.t + ph - 10); ctx.stroke(); } }
+  ctx.restore();
+  return { X, Y, ctx, m, pw, ph };
+}
+
+// ------------------------------------------------------------------ binding controls
+function bind(id, obj, key, show, cb, parse = parseFloat) {
+  const el = $(id), out = $('o-' + id.split('-')[1]) ;
+  el.value = obj[key];
+  const upd = () => { obj[key] = el.type === 'checkbox' ? el.checked : parse(el.value); if (show) show(); cb(); };
+  el.addEventListener('input', upd);
+  if (el.tagName === 'SELECT') el.addEventListener('change', upd);
+  return el;
+}
+
+// ================================================================== EXPERIMENT 1
+let simTime = null; // ms cursor from experiment 2
+function updateSeqLabels() {
+  const T = timing(seq);
+  const gm = gMaxDir(seq.dir);
+  $('s-G').max = gm.toFixed(1);
+  if (seq.G > gm) { seq.G = gm; }
+  $('s-G').value = seq.G;
+  $('s-delta').min = Math.max(0.1, T.rise).toFixed(2);
+  if (seq.delta < T.rise) seq.delta = T.rise;
+  $('s-delta').value = seq.delta;
+  $('s-Delta').min = T.DeltaMin.toFixed(2);
+  if (seq.Delta < T.DeltaMin) seq.Delta = T.DeltaMin;
+  $('s-Delta').value = seq.Delta;
+  $('o-dir').textContent = '|G| ≤ ' + fmt(gm, 1) + ' mT/m';
+  $('o-G').textContent = fmt(seq.G, 1) + ' mT/m';
+  $('o-slew').textContent = seq.slew + ' T/m/s';
+  $('o-delta').textContent = fmt(seq.delta, 2) + ' ms';
+  $('o-Delta').textContent = fmt(seq.Delta, 2) + ' ms';
+  $('h-Delta').textContent = 'Minimum ' + fmt(T.DeltaMin, 2) + ' ms: lobe + crusher, 180°, crusher (6 ms).';
+  $('o-ny').textContent = seq.ny;
+  $('o-pf').textContent = seq.pf === 1 ? 'off (full)' : (seq.pf * 8) + '/8';
+  $('o-esp').textContent = fmt(seq.esp, 2) + ' ms';
+  $('o-T2').textContent = seq.T2 + ' ms';
+  $('o-D').textContent = fmt(seq.D, 2) + '×10⁻³ mm²/s';
+}
+
+function readouts(el, items) {
+  el.innerHTML = items.map(([k, v, u, bad]) => `<div class="${bad ? 'bad' : ''}"><span class="k">${k}</span><span class="v">${v}${u ? ` <small>${u}</small>` : ''}</span></div>`).join('');
+}
+
+function drawSeq() {
+  const T = timing(seq);
+  const b = bFormula(seq.G, T), bn = bNumeric(T);
+  const sT2 = Math.exp(-T.TE / seq.T2), sD = Math.exp(-b * seq.D * 1e-3);
+  readouts($('ro-seq'), [
+    ['b (formula)', fmt(b, 0), 's/mm²'],
+    ['b = ∫q² dt', fmt(bn, 0), 's/mm²'],
+    ['TE', fmt(T.TE, 1), 'ms'],
+    ['Ramp ε', fmt(T.rise, 2), 'ms'],
+    ['Flat top', fmt(T.flat, 2), 'ms'],
+    ['e^(−TE/T2)', fmt(sT2, 3), ''],
+    ['e^(−bD)', fmt(sD, 3), ''],
+    ['Echo signal', fmt(sT2 * sD, 3), '× S₀'],
+  ]);
+
+  const cv = $('cv-seq');
+  const rows = [['RF', 'rf'], ['G played', 'grad'], ['G effective', 'geff'], ['q(t)', 'kspace'], ['ADC', 'adc']];
+  const rowH = 54, top = 8, gutter = 92, axisH = 30;
+  const { ctx, w, h } = setup(cv, top + rows.length * rowH + axisH);
+  const tmin = -2.5, tmax = T.epiStart + T.epiDur + 2;
+  const X = (t) => gutter + (t - tmin) / (tmax - tmin) * (w - gutter - 12);
+  const ink = css('--ink'), muted = css('--muted'), line = css('--line');
+  const col = { rf: css('--rf'), grad: css('--grad'), geff: css('--geff'), kspace: css('--kspace'), adc: css('--adc') };
+  ctx.font = '12px ' + css('--font-body');
+  // baselines and labels
+  rows.forEach(([name, c], i) => {
+    const y = top + i * rowH + rowH / 2;
+    ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gutter, y); ctx.lineTo(w - 12, y); ctx.stroke();
+    ctx.fillStyle = col[c]; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '600 12px ' + css('--font-body'); ctx.fillText(name, 4, y);
+  });
+  const rowY = (i) => top + i * rowH + rowH / 2;
+  const amp = rowH * 0.4;
+  // RF
+  function sinc(tc, width, a, label) {
+    ctx.strokeStyle = col.rf; ctx.lineWidth = 1.8; ctx.beginPath();
+    for (let k = 0; k <= 80; k++) { const u = -1 + 2 * k / 80; const x = u * 3; const v = x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x); const yy = rowY(0) - a * v * (0.54 + 0.46 * Math.cos(Math.PI * u)); const px = X(tc + u * width / 2); k ? ctx.lineTo(px, yy) : ctx.moveTo(px, yy); }
+    ctx.stroke(); ctx.fillStyle = col.rf; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = '11px ' + css('--font-mono'); ctx.fillText(label, X(tc), rowY(0) + 6);
+  }
+  sinc(0, 3, amp * 0.55, '90°'); sinc(T.tc, 4, amp, '180°');
+  // gradient rows
+  const gm = Math.max(gMaxDir(seq.dir), 1);
+  function wave(row, f, color, fill) {
+    const y0 = rowY(row), N = Math.max(400, Math.round(w * 1.5));
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) { const t = tmin + (tmax - tmin) * k / N; const v = f(t); const py = y0 - v; k ? ctx.lineTo(X(t), py) : ctx.moveTo(X(t), py); }
+    if (fill) { ctx.lineTo(X(tmax), y0); ctx.lineTo(X(tmin), y0); ctx.closePath(); ctx.fillStyle = color; ctx.globalAlpha = 0.16; ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); for (let k = 0; k <= N; k++) { const t = tmin + (tmax - tmin) * k / N; const py = y0 - f(t); k ? ctx.lineTo(X(t), py) : ctx.moveTo(X(t), py); } }
+    ctx.strokeStyle = color; ctx.lineWidth = 1.8; ctx.stroke();
+  }
+  // crushers (grey) + EPI readout gradient in played row
+  const crush = (t) => trap(t, T.tc - REF_HALF, 0.25, 0.5, 30) + trap(t, T.tc + 2, 0.25, 0.5, 30);
+  const epiG = (t) => { if (t < T.epiStart + EPI_PRE || t > T.epiStart + T.epiDur) return 0; const u = (t - T.epiStart - EPI_PRE) / seq.esp; const k = Math.floor(u); const fr = u - k; const s = k % 2 ? -1 : 1; const r = Math.min(1, Math.min(fr, 1 - fr) / 0.15); return s * 25 * r; };
+  wave(1, (t) => (crush(t) + epiG(t)) / gm * amp, muted, false);
+  wave(1, (t) => gPlayed(t, T) / gm * amp, col.grad, true);
+  wave(2, (t) => (t <= T.TE ? gEff(t, T) : 0) / gm * amp, col.geff, true);
+  // q(t)
+  const qN = 1200, qs = new Float64Array(qN + 1); let q = 0, qmax = 1e-9; const dtq = (T.TE - 0) / qN;
+  for (let k = 0; k < qN; k++) { q += gEff((k + 0.5) * dtq, T) * dtq; qs[k + 1] = q; qmax = Math.max(qmax, Math.abs(q)); }
+  const qOf = (t) => (t <= 0 || t >= T.TE) ? 0 : qs[Math.min(qN, Math.round(t / dtq))];
+  wave(3, (t) => qOf(t) / qmax * amp, col.kspace, true);
+  // ADC blocks
+  ctx.fillStyle = col.adc;
+  for (let k = 0; k < T.nLines; k++) { const t0 = T.epiStart + EPI_PRE + k * seq.esp; ctx.globalAlpha = 0.75; ctx.fillRect(X(t0 + 0.05 * seq.esp), rowY(4) - 9, Math.max(1, X(t0 + 0.95 * seq.esp) - X(t0 + 0.05 * seq.esp)), 18); }
+  ctx.globalAlpha = 1;
+  // brackets δ and Δ on row 1
+  if (seq.G > 0) {
+    const yb = rowY(1) - amp - 8;
+    const br = (a, bb, y, label, below) => { const d = below ? -4 : 4; ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(a), y + d); ctx.lineTo(X(a), y); ctx.lineTo(X(bb), y); ctx.lineTo(X(bb), y + d); ctx.stroke(); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = below ? 'top' : 'bottom'; ctx.font = '11px ' + css('--font-mono'); ctx.fillText(label, (X(a) + X(bb)) / 2, below ? y + 2 : y - 1); };
+    br(T.t1, T.t1 + T.delta, yb + 2, 'δ ' + fmt(T.delta, 1));
+    br(T.t1, T.t2, rowY(1) + 9, 'Δ ' + fmt(T.Delta, 1) + ' ms', true);
+  }
+  // TE line
+  const xe = X(T.TE);
+  ctx.strokeStyle = ink; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(xe, top); ctx.lineTo(xe, top + rows.length * rowH); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = '11px ' + css('--font-mono'); ctx.fillText('TE ' + fmt(T.TE, 1), xe + 4, top);
+  const xc = X(T.tc); ctx.strokeStyle = line; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(xc, top); ctx.lineTo(xc, top + rows.length * rowH); ctx.stroke(); ctx.setLineDash([]);
+  // MC cursor
+  if (simTime != null) { const xs = X(simTime); ctx.strokeStyle = col.kspace; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xs, top); ctx.lineTo(xs, top + rows.length * rowH); ctx.stroke(); }
+  // axis
+  const ya = top + rows.length * rowH + 4;
+  ctx.strokeStyle = muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gutter, ya); ctx.lineTo(w - 12, ya); ctx.stroke();
+  ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.font = '11px ' + css('--font-mono');
+  for (const t of niceTicks(0, tmax, Math.max(4, Math.floor((w - gutter) / 60)))) { ctx.beginPath(); ctx.moveTo(X(t), ya); ctx.lineTo(X(t), ya + 4); ctx.stroke(); ctx.fillText(tickLabel(t), X(t), ya + 6); }
+}
+
+let curveCache = { key: '', data: null };
+function drawSeqCurves() {
+  const T = timing(seq);
+  const key = [seq.dir, seq.slew, seq.ny, seq.pf, seq.esp].join('|');
+  if (curveCache.key !== key) {
+    const bs = [], te = [];
+    for (let bb = 0; bb <= 3000; bb += 50) { const s = autoFor(bb, seq); if (!s) continue; bs.push(bb); te.push(timing(s).TE); }
+    curveCache = { key, data: { bs, te } };
+  }
+  const { bs, te } = curveCache.data;
+  const bNow = bFormula(seq.G, T);
+  const col = { g: css('--grad'), k: css('--kspace'), r: css('--rf'), ink: css('--ink'), adc: css('--adc'), geff: css('--geff') };
+  const temax = Math.max(...te, T.TE) * 1.08;
+  const c1 = chart($('cv-te'), { xmin: 0, xmax: 3000, ymin: 0, ymax: temax, xlabel: 'b, s/mm²', ylabel: 'TE, ms', series: [{ x: bs, y: te, color: col.g }], points: [{ x: [bNow], y: [T.TE], color: col.k, r: 5 }], height: 210 });
+  const sigT2 = te.map((t) => Math.exp(-t / seq.T2));
+  const sig = te.map((t, i) => Math.exp(-t / seq.T2 - bs[i] * seq.D * 1e-3));
+  chart($('cv-sig'), { xmin: 0, xmax: 3000, ymin: 0, ymax: 1, xlabel: 'b, s/mm²', ylabel: 'S / S₀', series: [
+    { x: bs, y: sigT2, color: col.geff, dash: [5, 4], width: 1.5 },
+    { x: bs, y: sig, color: col.g } ],
+    points: [{ x: [bNow], y: [Math.exp(-T.TE / seq.T2 - bNow * seq.D * 1e-3)], color: col.k, r: 5 }], height: 210 });
+  const ctx = $('cv-sig').getContext('2d');
+  ctx.font = '11px ' + css('--font-mono'); ctx.textAlign = 'right'; ctx.fillStyle = col.geff; ctx.fillText('T2 cost only', $('cv-sig').clientWidth - 18, 20);
+}
+
+function renderSeq() { updateSeqLabels(); drawSeq(); drawSeqCurves(); }
+
+function initSeq() {
+  const a = autoFor(500, seq); Object.assign(seq, a);
+  bind('s-dir', seq, 'dir', null, () => { renderSeq(); scheduleMC(); renderProto(); }, String);
+  bind('s-G', seq, 'G', null, () => { renderSeq(); scheduleMC(); });
+  bind('s-slew', seq, 'slew', null, () => { renderSeq(); scheduleMC(); });
+  bind('s-delta', seq, 'delta', null, () => { renderSeq(); scheduleMC(); });
+  bind('s-Delta', seq, 'Delta', null, () => { renderSeq(); scheduleMC(); });
+  bind('s-ny', seq, 'ny', null, () => { renderSeq(); scheduleMC(); }, (v) => parseInt(v, 10));
+  bind('s-pf', seq, 'pf', null, () => { renderSeq(); scheduleMC(); });
+  bind('s-esp', seq, 'esp', null, () => { renderSeq(); scheduleMC(); });
+  bind('s-T2', seq, 'T2', null, renderSeq);
+  bind('s-D', seq, 'D', null, renderSeq);
+  $('b-auto').addEventListener('click', () => {
+    const bt = Math.max(0, parseFloat($('s-btarget').value) || 0);
+    const s = autoFor(bt, seq);
+    if (s) { Object.assign(seq, s); renderSeq(); scheduleMC(); }
+  });
+}
+
+// ================================================================== EXPERIMENT 2
+const W = 120;  // µm display window
+let sim = null, frame = 0, playing = false, raf = 0, mcTimer = 0;
+
+function randn() { let u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+function runMC() {
+  const T = timing(seq);
+  const N = mc.N, nSteps = Math.max(200, Math.ceil(T.TE / 0.05)), dt = T.TE / nSteps;   // ms
+  const F = 240, every = Math.max(1, Math.floor(nSteps / F));
+  const x = new Float64Array(N), lo = new Float64Array(N), Dv = new Float64Array(N), ph = new Float64Array(N);
+  const jitter = new Float32Array(N), fast = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    x[i] = Math.random() * W; jitter[i] = Math.random();
+    Dv[i] = mc.D;
+    if (mc.model === 'ivim' && Math.random() < mc.f) { Dv[i] = mc.Ds; fast[i] = 1; }
+    if (mc.model === 'restricted') { lo[i] = Math.floor(x[i] / mc.a) * mc.a; }
+  }
+  const c = GR * 1e-12;                       // rad per (mT/m · µm · ms)
+  const frames = [], times = [], mag = new Float32Array(nSteps + 1), qAtFrame = [];
+  const store = (k) => { const fx = new Float32Array(N), fp = new Float32Array(N); for (let i = 0; i < N; i++) { fx[i] = mc.model === 'restricted' ? x[i] : ((x[i] % W) + W) % W; fp[i] = ph[i]; } frames.push({ x: fx, p: fp }); times.push(k * dt); };
+  let q = 0;
+  store(0); qAtFrame.push(0); mag[0] = 1;
+  for (let k = 1; k <= nSteps; k++) {
+    const t = (k - 0.5) * dt, g = gEff(t, T), cg = c * g * dt;
+    q += g * dt;
+    let sc = 0, ss = 0;
+    for (let i = 0; i < N; i++) {
+      ph[i] += cg * x[i];
+      let xn = x[i] + Math.sqrt(2 * Dv[i] * dt) * randn();
+      if (mc.model === 'restricted') { const l = lo[i], hi = l + mc.a; for (let r = 0; r < 4 && (xn < l || xn > hi); r++) { if (xn < l) xn = 2 * l - xn; if (xn > hi) xn = 2 * hi - xn; } }
+      x[i] = xn; sc += Math.cos(ph[i]); ss += Math.sin(ph[i]);
+    }
+    mag[k] = Math.hypot(sc, ss) / N;
+    if (k % every === 0 || k === nSteps) { store(k); qAtFrame.push(q); }
+  }
+  const b = bFormula(seq.G, T), bD = b * 1e-3;
+  let theory;
+  if (mc.model === 'ivim') theory = mc.f * Math.exp(-bD * mc.Ds) + (1 - mc.f) * Math.exp(-bD * mc.D);
+  else theory = Math.exp(-bD * mc.D);
+  sim = { T, frames, times, mag, dt, nSteps, jitter, fast, b, theory, qAtFrame, N };
+  frame = frames.length - 1;
+  $('m-t').max = frames.length - 1; $('m-t').value = frame;
+}
+
+function scheduleMC() { clearTimeout(mcTimer); $('m-status').textContent = 'Simulating…'; mcTimer = setTimeout(() => { runMC(); $('m-status').textContent = ''; drawMC(); drawSeq(); }, 120); }
+
+let phaseL = '50%';
+function phaseColor(p) { const h = ((p % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI) * 360; return `hsl(${h.toFixed(0)} 70% ${phaseL})`; }
+
+function drawMC() {
+  if (!sim) return;
+  const fr = sim.frames[frame], t = sim.times[frame];
+  simTime = t; phaseL = css('--phase-l') || '50%';
+  const inkC = css('--ink');
+  $('o-mt').textContent = fmt(t, 1) + ' / ' + fmt(sim.T.TE, 1) + ' ms';
+  const sEnd = sim.mag[sim.nSteps];
+  const aD = sim.b > 0 ? -Math.log(sEnd) / (sim.b * 1e-3) : NaN;
+  readouts($('ro-mc'), [
+    ['b', fmt(sim.b, 0), 's/mm²'],
+    ['Simulated S(TE)', fmt(sEnd, 3), ''],
+    [mc.model === 'restricted' ? 'Free-water e^(−bD)' : 'Theory', fmt(sim.theory, 3), ''],
+    ['Apparent D', fmt(aD, 2), '×10⁻³ mm²/s'],
+    ['MC noise ≈ 1/√N', fmt(1 / Math.sqrt(sim.N), 3), ''],
+  ]);
+  // q in mT/m·ms; phase across 1 µm = GR · q·1e-3 · 1e-3 · 1e-6 = GR·q·1e-12 rad/µm
+  const kPerUm = Math.abs(sim.qAtFrame[frame]) * GR * 1e-12;
+  $('m-pitch').textContent = kPerUm > 1e-6 ? 'helix pitch 2π/q = ' + fmt(2 * Math.PI / kPerUm, 1) + ' µm' : 'q = 0: no helix';
+
+  // spins strip
+  const cv = $('cv-spins');
+  const { ctx, w, h } = setup(cv, 170);
+  const ml = 8, mr = 8, mt = 8, mb = 26, pw = w - ml - mr, ph = h - mt - mb;
+  const X = (v) => ml + v / W * pw;
+  if (mc.model === 'restricted') { ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; for (let v = 0; v <= W + 1e-6; v += mc.a) { ctx.beginPath(); ctx.moveTo(X(v), mt); ctx.lineTo(X(v), mt + ph); ctx.stroke(); } }
+  const nShow = Math.min(sim.N, 2500);
+  for (let i = 0; i < nShow; i++) {
+    const xv = fr.x[i]; if (xv < 0 || xv > W) continue;
+    ctx.fillStyle = phaseColor(fr.p[i]);
+    const r = sim.fast[i] ? 2.6 : 1.9;
+    ctx.beginPath(); ctx.arc(X(xv), mt + sim.jitter[i] * ph, r, 0, 2 * Math.PI); ctx.fill();
+    if (sim.fast[i]) { ctx.strokeStyle = inkC; ctx.lineWidth = 0.6; ctx.stroke(); }
+  }
+  ctx.fillStyle = css('--muted'); ctx.font = '11px ' + css('--font-mono'); ctx.textBaseline = 'top';
+  ctx.strokeStyle = css('--muted'); ctx.beginPath(); ctx.moveTo(ml, mt + ph + 6); ctx.lineTo(ml + pw, mt + ph + 6); ctx.stroke();
+  for (const v of niceTicks(0, W, 6)) { ctx.textAlign = v === 0 ? 'left' : v >= W ? 'right' : 'center'; ctx.fillText(v + (v >= W ? ' µm' : ''), X(v), mt + ph + 10); }
+  if (mc.model === 'ivim') { ctx.textAlign = 'right'; ctx.fillStyle = css('--ink'); ctx.textBaseline = 'top'; ctx.fillText('outlined: blood', w - mr, mt); }
+
+  // phasor
+  {
+    const cvp = $('cv-phasor'); const { ctx, w, h } = setup(cvp, 230);
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 18;
+    ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+    let sc = 0, ss = 0;
+    for (let i = 0; i < sim.N; i++) { sc += Math.cos(fr.p[i]); ss += Math.sin(fr.p[i]); }
+    for (let i = 0; i < Math.min(sim.N, 500); i++) { const p = fr.p[i]; ctx.fillStyle = phaseColor(p); ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc(cx + R * Math.cos(p), cy - R * Math.sin(p), 2.4, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    const mx = sc / sim.N, my = ss / sim.N;
+    const ex = cx + R * mx, ey = cy - R * my;
+    ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke();
+    const ang = Math.atan2(ey - cy, ex - cx), L = Math.hypot(mx, my) * R;
+    if (L > 8) { ctx.fillStyle = css('--ink'); ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - 9 * Math.cos(ang - 0.4), ey - 9 * Math.sin(ang - 0.4)); ctx.lineTo(ex - 9 * Math.cos(ang + 0.4), ey - 9 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle = css('--muted'); ctx.font = '11px ' + css('--font-mono'); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('|m| = ' + fmt(Math.hypot(mx, my), 3), 6, 4);
+  }
+  // magnitude timeline
+  {
+    const n = sim.nSteps, step = Math.max(1, Math.floor(n / 600)), xs = [], ys = [];
+    for (let k = 0; k <= n; k += step) { xs.push(k * sim.dt); ys.push(sim.mag[k]); }
+    xs.push(n * sim.dt); ys.push(sim.mag[n]);
+    const T = sim.T;
+    chart($('cv-mag'), { xmin: 0, xmax: T.TE, ymin: 0, ymax: 1.02, xlabel: 'time, ms', ylabel: '|signal| / S₀', height: 230,
+      bands: [{ x0: T.t1, x1: T.t1 + T.dur, color: css('--geff') }, { x0: T.t2, x1: T.t2 + T.dur, color: css('--geff') }],
+      series: [{ x: xs, y: ys, color: css('--grad') }],
+      vlines: [{ x: t, color: css('--kspace'), dash: [], width: 2 }],
+      points: [{ x: [T.TE], y: [sim.theory], color: css('--rf'), r: 5 }] });
+  }
+}
+
+function setMCVis() {
+  $('c-a').hidden = mc.model !== 'restricted';
+  $('c-f').hidden = mc.model !== 'ivim';
+  $('c-Ds').hidden = mc.model !== 'ivim';
+  $('o-mD').textContent = fmt(mc.D, 2) + '×10⁻³ mm²/s';
+  $('o-ma').textContent = mc.a + ' µm';
+  $('o-mf').textContent = fmt(mc.f, 2);
+  $('o-mDs').textContent = mc.Ds + '×10⁻³ mm²/s';
+  $('o-mN').textContent = mc.N;
+}
+
+function initMC() {
+  bind('m-model', mc, 'model', setMCVis, scheduleMC, String);
+  bind('m-D', mc, 'D', setMCVis, scheduleMC);
+  bind('m-a', mc, 'a', setMCVis, scheduleMC);
+  bind('m-f', mc, 'f', setMCVis, scheduleMC);
+  bind('m-Ds', mc, 'Ds', setMCVis, scheduleMC);
+  bind('m-N', mc, 'N', setMCVis, scheduleMC, (v) => parseInt(v, 10));
+  setMCVis();
+  $('m-run').addEventListener('click', scheduleMC);
+  $('m-t').addEventListener('input', () => { frame = parseInt($('m-t').value, 10); stop(); drawMC(); drawSeq(); });
+  $('m-play').addEventListener('click', () => { playing ? stop() : play(); });
+}
+function play() {
+  if (!sim) return;
+  if (frame >= sim.frames.length - 1) frame = 0;
+  playing = true; $('m-play').textContent = 'Pause';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = 0;
+  const tick = (ts) => {
+    if (!playing) return;
+    if (ts - last > (reduce ? 120 : 33)) { last = ts; frame = Math.min(sim.frames.length - 1, frame + 1); $('m-t').value = frame; drawMC(); drawSeq(); if (frame >= sim.frames.length - 1) { stop(); return; } }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function stop() { playing = false; cancelAnimationFrame(raf); $('m-play').textContent = 'Play'; }
+
+// ================================================================== EXPERIMENT 3
+let rngState = 1;
+function rand() { rngState = (rngState * 1664525 + 1013904223) >>> 0; return (rngState + 0.5) / 4294967296; }
+function randnS() { let u = rand(), v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+function parseB() { return pr.b.split(/[\s,;]+/).map(Number).filter((v) => Number.isFinite(v) && v >= 0); }
+function truth(b) { const bd = b * 1e-3; return pr.model === 'ivim' ? pr.f * Math.exp(-bd * pr.Ds) + (1 - pr.f) * Math.exp(-bd * pr.D) : Math.exp(-bd * pr.D); }
+function rician(s, sig) { return Math.hypot(s + sig * randnS(), sig * randnS()); }
+
+function fitADC(bs, ss) {           // weighted log-linear: ln S = a - b D, weights S²
+  let sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = 0; i < bs.length; i++) { if (pr.seg && bs[i] < 200) continue; const s = Math.max(ss[i], 1e-6); const wgt = s * s, x = bs[i], y = Math.log(s); sw += wgt; sx += wgt * x; sy += wgt * y; sxx += wgt * x * x; sxy += wgt * x * y; }
+  const den = sw * sxx - sx * sx; if (!(Math.abs(den) > 1e-12)) return { D: NaN, S0: NaN };
+  const slope = (sw * sxy - sx * sy) / den, icpt = (sy - slope * sx) / sw;
+  return { D: -slope * 1e3, S0: Math.exp(icpt) };
+}
+
+function setProtoVis() {
+  $('c-pf').hidden = pr.model !== 'ivim';
+  $('c-pDs').hidden = pr.model !== 'ivim';
+  $('o-pD').textContent = fmt(pr.D, 2) + '×10⁻³ mm²/s';
+  $('o-pf2').textContent = fmt(pr.f, 2);
+  $('o-pDs').textContent = pr.Ds + '×10⁻³ mm²/s';
+  $('o-psnr').textContent = pr.snr;
+  $('o-pn').textContent = parseB().length + ' volumes';
+}
+
+function renderProto() {
+  setProtoVis();
+  const bs = parseB();
+  const col = { g: css('--grad'), k: css('--kspace'), r: css('--rf'), adc: css('--adc'), geff: css('--geff'), muted: css('--muted') };
+  const sig = 1 / pr.snr;
+  const bmax = Math.max(1000, ...bs) * 1.05;
+  // one noise draw
+  rngState = pr.seed * 7919 + 17;
+  const noisy = bs.map((b) => rician(truth(b), sig));
+  const fit = fitADC(bs, noisy);
+  const xs = [], yt = [], yf = [];
+  for (let k = 0; k <= 200; k++) { const b = bmax * k / 200; xs.push(b); yt.push(truth(b)); yf.push(fit.S0 * Math.exp(-b * fit.D * 1e-3)); }
+  const nz = bs.filter((b) => !pr.seg || b >= 200).length;
+  chart($('cv-decay'), { xmin: 0, xmax: bmax, ymin: pr.log ? 0.01 : 0, ymax: pr.log ? 1.5 : 1.1, logy: pr.log, xlabel: 'b, s/mm²', ylabel: 'S / S₀', height: 240,
+    series: [{ x: xs, y: yt, color: col.g }, { x: xs, y: yf, color: col.r, dash: [6, 4], width: 1.6 }, { x: [0, bmax], y: [sig * Math.sqrt(Math.PI / 2), sig * Math.sqrt(Math.PI / 2)], color: col.muted, dash: [2, 4], width: 1 }],
+    points: [{ x: bs, y: noisy, color: col.k, r: 3.5 }] });
+  // info
+  const dI = pr.D * 1e-3, ib = [], iv = [];
+  for (let k = 0; k <= 200; k++) { const b = 3000 * k / 200; ib.push(b); iv.push(b * b * Math.exp(-2 * b * dI)); }
+  const imax = Math.max(...iv);
+  chart($('cv-info'), { xmin: 0, xmax: 3000, ymin: 0, ymax: 1.05, xlabel: 'b, s/mm²', ylabel: 'I(b) / max', height: 240,
+    series: [{ x: ib, y: iv.map((v) => v / imax), color: col.adc }],
+    vlines: [{ x: 1 / dI, color: col.adc, label: 'b = 1/D = ' + fmt(1 / dI, 0) }],
+    rugs: [{ x: bs, color: col.k }] });
+  // Monte Carlo
+  const R = 1000, Ds = [];
+  rngState = pr.seed * 104729 + 3;
+  for (let r = 0; r < R; r++) { const s = bs.map((b) => rician(truth(b), sig)); const f = fitADC(bs, s); if (Number.isFinite(f.D)) Ds.push(f.D); }
+  const mean = Ds.reduce((a, v) => a + v, 0) / Ds.length;
+  const sd = Math.sqrt(Ds.reduce((a, v) => a + (v - mean) ** 2, 0) / Ds.length);
+  const rmse = Math.sqrt(Ds.reduce((a, v) => a + (v - pr.D) ** 2, 0) / Ds.length);
+  let crlb = 0; for (const b of bs) { if (pr.seg && b < 200) continue; const bb = b * 1e-3; crlb += (bb * Math.exp(-bb * pr.D)) ** 2; }
+  const crlbSD = crlb > 0 ? sig / Math.sqrt(crlb) : NaN;
+  readouts($('ro-proto'), [
+    ['True D', fmt(pr.D, 2), '×10⁻³'],
+    ['Fit, this draw', fmt(fit.D, 2), '×10⁻³'],
+    ['Mean fit (1000)', fmt(mean, 2), '×10⁻³', Math.abs(mean - pr.D) > 0.1 * pr.D],
+    ['SD', fmt(sd, 3), '×10⁻³'],
+    ['RMSE', fmt(rmse, 3), '×10⁻³'],
+    ['CRLB SD (ADC)', fmt(crlbSD, 3), '×10⁻³'],
+  ]);
+  // histogram
+  if (Ds.length) {
+    const lo = Math.min(pr.D * 0.4, ...Ds), hi = Math.max(pr.D * 1.6, ...Ds);
+    const lo2 = Math.max(0, Math.min(lo, mean - 5 * sd)), hi2 = Math.min(hi, mean + 5 * sd, pr.D * 3);
+    const nb = 50, hx = [], hy = new Array(nb).fill(0), wbin = (hi2 - lo2) / nb;
+    for (const v of Ds) { const k = Math.floor((v - lo2) / wbin); if (k >= 0 && k < nb) hy[k]++; }
+    const ymax = Math.max(...hy) * 1.1 || 1;
+    const c = chart($('cv-hist'), { xmin: lo2, xmax: hi2, ymin: 0, ymax, xlabel: 'fitted D, ×10⁻³ mm²/s', ylabel: 'count', height: 190,
+      vlines: [{ x: pr.D, color: css('--ink'), label: 'truth', dash: [] }, { x: mean, color: col.r, label: 'mean', align: 'right' }] });
+    c.ctx.fillStyle = col.g; c.ctx.globalAlpha = 0.65;
+    for (let k = 0; k < nb; k++) { if (!hy[k]) continue; const x0 = c.X(lo2 + k * wbin), x1 = c.X(lo2 + (k + 1) * wbin); const y = c.Y(hy[k]); c.ctx.fillRect(x0 + 0.5, y, Math.max(1, x1 - x0 - 1), c.m.t + c.ph - y); }
+    c.ctx.globalAlpha = 1;
+  }
+  // export
+  const dirs = pr.dirs === 1 ? [DIRS[seq.dir]] : pr.dirs === 3 ? [[1, 0, 0], [0, 1, 0], [0, 0, 1]] :
+    [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1]].map((v) => { const n = Math.hypot(...v); return v.map((c) => c / n); });
+  const vb = [], vv = [];
+  for (const b of bs) { if (b === 0) { vb.push(0); vv.push([0, 0, 0]); } else for (const d of dirs) { vb.push(b); vv.push(d); } }
+  const f4 = (v) => (Math.abs(v) < 1e-12 ? 0 : v).toFixed(4).replace(/\.?0+$/, '') || '0';
+  const txt = '# bvals (' + vb.length + ' volumes)\n' + vb.join(' ') + '\n\n# bvecs\n' + [0, 1, 2].map((a) => vv.map((d) => f4(d[a])).join(' ')).join('\n');
+  $('p-export').textContent = txt;
+  $('p-export').dataset.bvals = vb.join(' ');
+  $('p-export').dataset.bvecs = [0, 1, 2].map((a) => vv.map((d) => f4(d[a])).join(' ')).join('\n');
+}
+
+function initProto() {
+  $('p-b').value = pr.b;
+  $('p-b').addEventListener('input', () => { pr.b = $('p-b').value; renderProto(); });
+  bind('p-model', pr, 'model', null, renderProto, String);
+  bind('p-D', pr, 'D', null, renderProto);
+  bind('p-f', pr, 'f', null, renderProto);
+  bind('p-Ds', pr, 'Ds', null, renderProto);
+  bind('p-snr', pr, 'snr', null, renderProto);
+  bind('p-dirs', pr, 'dirs', null, renderProto, (v) => parseInt(v, 10));
+  $('p-seg').checked = pr.seg; $('p-seg').addEventListener('change', () => { pr.seg = $('p-seg').checked; renderProto(); });
+  $('p-log').checked = pr.log; $('p-log').addEventListener('change', () => { pr.log = $('p-log').checked; renderProto(); });
+  $('p-noise').addEventListener('click', () => { pr.seed++; renderProto(); });
+  $('p-copy').addEventListener('click', () => {
+    const t = $('p-export').dataset.bvals + '\n----\n' + $('p-export').dataset.bvecs;
+    const ok = () => { $('p-status').textContent = 'Copied. Paste into the two files bvals and bvecs (split at the ---- line).'; };
+    try { navigator.clipboard.writeText(t).then(ok, () => selectPre()); } catch (e) { selectPre(); }
+  });
+}
+function selectPre() { const r = document.createRange(); r.selectNodeContents($('p-export')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('p-status').textContent = 'Copying is blocked here: the text is selected, press Ctrl+C.'; }
+
+// ================================================================== routing + redraw
+function route() {
+  const id = (location.hash || '#day1').slice(1);
+  const valid = ['day1', 'day2', 'day3', 'day4'].includes(id) ? id : 'day1';
+  document.querySelectorAll('main.day').forEach((m) => { m.hidden = m.id !== valid; });
+  document.querySelectorAll('nav.days a').forEach((a) => { a.toggleAttribute('aria-current', false); if (a.dataset.day === valid) a.setAttribute('aria-current', 'page'); });
+  if (valid === 'day1') redrawAll();
+}
+function redrawAll() { if ($('day1').hidden) return; renderSeq(); drawMC(); renderProto(); }
+
+initSeq(); initMC(); initProto();
+runMC();
+window.addEventListener('hashchange', route);
+route();
+let rt = 0, lastW = 0;
+new ResizeObserver((es) => { const wNow = Math.round(es[0].contentRect.width); if (wNow === lastW) return; lastW = wNow; clearTimeout(rt); rt = setTimeout(redrawAll, 80); }).observe(document.querySelector('.wrap'));
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawAll);
+})();
+</script>
