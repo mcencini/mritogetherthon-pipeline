@@ -6,11 +6,12 @@ using MRIReco
 using KomaMRI.KomaMRIFiles
 using DelimitedFiles
 
-bvals = readdlm("/home/mri/team/stages/sequence/bvals")
+bvals = Int.(readdlm("/home/mri/team/stages/sequence/bvals"))
+@info "b-values read from file" bvals
 seq = read_seq("/home/mri/team/stages/sequence/sequence.seq")
 raw = RawAcquisitionData(ISMRMRDFile("/home/mri/team/stages/simulation/raw_exports/raw.mrd"))
 
-include("/home/mri/team/day2/reconstruction/preparation/export_koma.jl")
+include("/home/mri/team/stages/reconstruction/helpers/export_koma.jl")
 export_dir = "/home/mri/team/stages/reconstruction/exports"
 
 for (i, b) in enumerate(bvals)

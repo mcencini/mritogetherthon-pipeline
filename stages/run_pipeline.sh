@@ -1,7 +1,11 @@
-set -uo pipefail
+set -euo pipefail
 wd=$(pwd)
-redoall=0
-
+redoall=${1:-0}
+if [[ $redoall == "h" ]]; then
+    echo "bash run_pipeline.sh [redoall [no_motion]]"
+    exit 0
+fi
+no_motion=${2:-0}
 if [[ ! -f "$wd/sequence/sequence.seq" || $redoall -eq 1 ]]; then
     cd $wd/sequence
     python build_seq.py
@@ -11,7 +15,7 @@ fi
 
 if [[ ! -f "$wd/simulation/raw_exports/raw.mrd" || $redoall -eq 1 ]]; then
     cd $wd/simulation
-    julia --project="/opt/julia/env" simulation.jl
+    julia --project="/opt/julia/env" simulation.jl "$no_motion"
 else
     echo "Simulation already exists, skipping..."
 fi

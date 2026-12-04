@@ -3,12 +3,12 @@ Pkg.activate("/opt/julia/env")
 
 using KomaMRI
 
-ROOT = normpath(joinpath(@__DIR__, "..", "..",
-                        "day2", "simulation", "phantom-utils"))
+ROOT = normpath("/home/mri/data/")
+phantom_utils_dir = normpath(joinpath(ROOT, "phantom-utils"))
 
-include(joinpath(ROOT, "GaussianKick.jl"))
-include(joinpath(ROOT, "compile_motion.jl"))
-include(joinpath(ROOT, "dvf.jl"))
+include(joinpath(phantom_utils_dir, "GaussianKick.jl"))
+include(joinpath(phantom_utils_dir, "compile_motion.jl"))
+include(joinpath(phantom_utils_dir, "dvf.jl"))
 
 ####-------------SEQUENCE-------------
 seq = read_seq("/home/mri/team/stages/sequence/sequence.seq")
@@ -20,7 +20,7 @@ sys = Scanner()
 ####-------------OBJECT-------------
 # 2D placenta phantom
 # Placenta with flow motion
-DIR = "/home/mri/material/data/phantoms/"
+DIR = normpath(joinpath(ROOT, "phantoms"))
 ivs   = read_phantom(joinpath(DIR, "ivs.phantom"));
 outer = read_phantom(joinpath(DIR, "outer.phantom"));
 
@@ -67,15 +67,24 @@ for (i, t_peak) in enumerate(KICK_TIMES)
 end
 
 # ALL MOTIONS => MOTION LIST
-full_motion = MotionList(
-    flow,
-    breathing,
-    fetal_kicks...,
-)
+if parse(Bool,ARGS[1])
+    @info "Simulating without motion"
+    full_motion = MotionList(
+        flow,
+    )
+else
+    @info "Simulating with motion"
+    full_motion = MotionList(
+        flow,
+        breathing,
+        fetal_kicks...,
+    )
+end
 
 placenta.motion = full_motion
 
-obj = placenta
+obj = copy(placenta)
+obj.motion = compile_motion(placenta.motion, placenta.x, placenta.y, placenta.z; t_start=0.0, t_end=t_breathing[end])
 
 ####-------------SIMULATION-------------
 raw = simulate(obj, seq, sys)

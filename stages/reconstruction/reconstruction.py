@@ -1,14 +1,10 @@
-import sys
-sys.path.insert(0, "/home/mri/team/day2/reconstruction")
-
 import nibabel as nib
 import numpy as np
-import matplotlib.pyplot as plt
-import epi_recon as epi
-from bart_io import bart
+import helpers.epi_recon as epi
+from helpers.bart_io import bart
 
 export_dir = "/home/mri/team/stages/reconstruction/exports"
-bvals = np.loadtxt("/home/mri/team/stages/sequence/bvals")
+bvals = np.loadtxt("/home/mri/team/stages/sequence/bvals", dtype=int, ndmin=1)
 images = []
 
 for b in bvals[1:]:
