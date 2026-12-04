@@ -19,7 +19,24 @@ slice_gap_factor = 3                                # center-to-center distance 
 te = 30e-3                                          # [s] ~ 3*T1
 tr = 4.0                                            # [s], for all slices together
 n_reps = 2
-b_values = [
+optimal_bvalues = [
+    0,
+    1,
+    3,
+    9,
+    18,
+    32,
+    54,
+    88,
+    147,
+    200,
+    230,
+    450,
+    500,
+    1000,
+    1500,
+]
+many_bvalues = [
     1,
     3,
     9,
@@ -44,6 +61,10 @@ b_values = [
     1500,
     2000,
 ]  # [ 300., 600., 1000., 1500., 2000.]          # [s/mm^2], 0 = no diffusion weighting is added automatically
+
+
+b_values = optimal_bvalues
+
 diff_axes = ['b']#['a', 'b', 'c']                         # 'x', 'y', 'z' or a vector, e.g. (1, 1, 0)
 directions = {'a': (1, 1, 1), 'b': (1, -1, 0), 'c': (1, 1, -2)}
 # ---- EPI readout ----

@@ -43,7 +43,7 @@ if [[ ! -f "$wd/analysis/dwi.nii.gz" || $redoall -eq 1 ]]; then
     if [[ $many_b -eq 1 ]]; then
         python full_b0.py
     else
-        python full_b0.py
+        python optimal_b.py
     fi
 else
     echo "Analysis already exists, skipping..."
