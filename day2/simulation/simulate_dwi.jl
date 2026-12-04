@@ -110,7 +110,7 @@ function build_notebook_phantom(phantom_dir)
     kicks = [gaussian_kick((centers_x[i], center_y), (0.0, -1.0), amplitudes[i], 0.03,
         TimeCurve(t=[peaks[i]-0.20, peaks[i], peaks[i]+0.20], t_unit=[0.0, 1.0, 0.0]))
         for i in eachindex(peaks)]
-    return (; placenta, flow, breathing, kicks)
+    return (; placenta, flow, breathing, kicks, peaks, amplitudes, centers_x)
 end
 
 function select_notebook_motion(base, dataset)
@@ -233,8 +233,8 @@ function simulate_main(args=ARGS)
             "continuous_motion_clock"=>true, "compiled_motion"=>false,
             "breathing_rate_per_min"=>12.0, "breathing_amplitude_m"=>0.005,
             "breathing_enabled"=>dataset != "flow_only", "kicks_enabled"=>dataset == "all_motion",
-            "kick_peaks_s"=>[8.1234,24.0584,40.1234], "kick_amplitudes_m"=>[0.008,0.007,0.009],
-            "kick_centers_x_m"=>[-0.06,0.05,0.0], "kick_sigma_m"=>0.03, "kick_duration_s"=>0.4,
+            "kick_peaks_s"=>collect(base.peaks), "kick_amplitudes_m"=>collect(base.amplitudes),
+            "kick_centers_x_m"=>collect(base.centers_x), "kick_sigma_m"=>0.03, "kick_duration_s"=>0.4,
             "motion_direction"=>[0.0,-1.0], "scanner_B0_T"=>scanner.limits.B0,
             "gpu"=>false, "nthreads"=>1, "precision"=>case_params["precision"], "dt_s"=>1e-3, "dt_rf_s"=>5e-5)
         open(joinpath(out, "simulation.toml"), "w") do io
