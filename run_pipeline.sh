@@ -58,6 +58,8 @@ python3 "$root/day3/day2-motion-correction/selective_day2_moco.py" \
     --input-dir "$output/recon/$dataset" --sequence "$output/sequence/sequence.seq" \
     --output-dir "$output/postprocessing"
 cp "$output/postprocessing/selected_correction.nii.gz" "$output/postprocessing/dwi.nii.gz"
+printf '\nDay 3: denoising after motion correction\n'
+python3 "$root/day3/ivim-denoise-fit/denoise.py" --input-dir "$output/postprocessing" --output-dir "$output/postprocessing/denoised"
 printf '\nDay 4: directional ADC\n'
-python3 "$root/day4/fit_adc.py" --input-dir "$output/postprocessing" --output-dir "$output/analysis"
+python3 "$root/day4/fit_adc.py" --input-dir "$output/postprocessing/denoised" --output-dir "$output/analysis"
 printf '\nComplete: %s\n' "$output"
