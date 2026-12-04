@@ -1,0 +1,3 @@
+# original volume index, b-value, reason (method: b0)
+26	150	fit residual (z 16.8)
+46	750	signal drop (ratio 0.52); fit residual (z 26.1)

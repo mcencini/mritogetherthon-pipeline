@@ -1,0 +1,29 @@
+# Short IVIM candidate: b[s/mm^2] x y z
+# 25 acquired volumes: 21 diffusion-weighted + 4 b0; dummy TRs separate.
+# b0 indices: 0,7,15,24. Full 52-volume protocol: protocol_full.txt.
+# Three orthogonal directions only: full tensor is not identifiable.
+0 0 0 0
+10 1 0 0
+10 0 1 0
+10 0 0 1
+20 1 0 0
+20 0 1 0
+20 0 0 1
+0 0 0 0
+200 1 0 0
+200 0 1 0
+200 0 0 1
+250 1 0 0
+250 0 1 0
+250 0 0 1
+350 1 0 0
+0 0 0 0
+350 0 1 0
+350 0 0 1
+500 1 0 0
+500 0 1 0
+500 0 0 1
+750 1 0 0
+750 0 1 0
+750 0 0 1
+0 0 0 0

@@ -1,0 +1,52 @@
+{
+  "base_commit": "fe279e25e4cedaecd00996c2feab1a18d2839f05",
+  "protocol_sha256": "a0729e73bd491a112376c928eaa7d911afd259b765ea49206bf3de7fd90fca10",
+  "volumes": 25,
+  "b0_indices": [
+    0,
+    7,
+    15,
+    24
+  ],
+  "te_ms": 44.3,
+  "tr_seconds": 1.5,
+  "dummy_trs": 2,
+  "exit_code": 0,
+  "wall_seconds": 401.91470485698665,
+  "peak_memory_mib": 3319.65234375,
+  "noise_sigma": 107,
+  "scope": "Full pipeline with a fresh explicit output directory; not a fresh-HOME no-argument test",
+  "residual_flags": [
+    0,
+    7,
+    15,
+    24
+  ],
+  "rejected_volumes": [],
+  "analysis": {
+    "n_volumes": 25,
+    "snr_b0": 22.61081302283292,
+    "static_adc_target": 0.0,
+    "static_adc_tolerance": 0.0001,
+    "static_voxels": 151,
+    "static_adc_median": -3.274199253766331e-05,
+    "static_adc_iqr": 0.00014906782954070733,
+    "static_adc_mean": -1.2944875460907254e-05,
+    "static_adc_negative_fraction": 0.6291390728476821,
+    "static_adc_within_tolerance_fraction": 0.6158940397350994,
+    "static_adc_ok": true,
+    "blood_voxels": 367,
+    "blood_adc_median": 3.5017341458049946e-05,
+    "blood_adc_iqr": 0.000886605462285305,
+    "blood_adc_mean": 0.0003546062872318382,
+    "blood_adc_negative_fraction": 0.3896457765667575,
+    "blood_d_median": 2.642231356128671e-05,
+    "blood_f_median": -0.007521241212067764
+  },
+  "limitations": [
+    "No fresh-HOME no-argument test.",
+    "No matched current 52-volume end-to-end baseline measured here.",
+    "First-b0 darkness remains unexplained.",
+    "Full tensor is not identifiable with this short direction set."
+  ]
+}

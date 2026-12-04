@@ -1,0 +1,51 @@
+{
+  "segment_parameters": {
+    "erosion_iterations": 1,
+    "s0_percentile": 95,
+    "s0_fraction": 0.25,
+    "t2_range": [
+      0.4,
+      0.7
+    ],
+    "md_range": [
+      0.003,
+      0.006
+    ],
+    "opening_iterations": 1,
+    "closing_iterations": 1
+  },
+  "msk_range": [
+    0.4,
+    0.8
+  ],
+  "no_diffusion_variant": "Constant zero feature with range filtering disabled",
+  "feature_smoothing_sigma_voxels": 1.0,
+  "excluded_volumes": [
+    4,
+    7,
+    10,
+    20,
+    52,
+    55,
+    58,
+    93,
+    95
+  ],
+  "qc_list_status": "Josh's final QC list",
+  "volumes_kept": 93,
+  "total_volumes": 102,
+  "md_units": "mm^2/s",
+  "msk_fit": {
+    "echo_time_ms": 117,
+    "b_values": "b=0 or b>=200"
+  },
+  "msk_md_trial": {
+    "md_range": [
+      0.0013,
+      0.0024
+    ],
+    "additional_cleanup": false,
+    "selected": false,
+    "reason": "Severe loss of placenta; Dice 0.064."
+  }
+}

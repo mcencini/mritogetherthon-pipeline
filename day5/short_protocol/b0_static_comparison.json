@@ -1,0 +1,41 @@
+{
+  "static_voxels": 255,
+  "b0_indices": [
+    0,
+    7,
+    15,
+    24
+  ],
+  "max_mean_signal_deviation_percent": 1.2929085255480977,
+  "added_noise": false,
+  "rows": [
+    {
+      "volume": 0,
+      "static_mean_signal": 10.040589871359806,
+      "mean_signal_ratio_to_first": 1.0,
+      "mean_signal_ratio_to_four_b0_mean": 0.987070914744519,
+      "median_voxel_ratio_to_four_b0_mean": 0.9883284588320096
+    },
+    {
+      "volume": 7,
+      "static_mean_signal": 10.20666168600905,
+      "mean_signal_ratio_to_first": 1.0165400456324738,
+      "mean_signal_ratio_to_four_b0_mean": 1.003397112716881,
+      "median_voxel_ratio_to_four_b0_mean": 1.0034973403682412
+    },
+    {
+      "volume": 15,
+      "static_mean_signal": 10.204433430643643,
+      "mean_signal_ratio_to_first": 1.0163181208856256,
+      "mean_signal_ratio_to_four_b0_mean": 1.003178057254005,
+      "median_voxel_ratio_to_four_b0_mean": 1.0036065769158347
+    },
+    {
+      "volume": 24,
+      "static_mean_signal": 10.236738594840554,
+      "mean_signal_ratio_to_first": 1.019535577689539,
+      "mean_signal_ratio_to_four_b0_mean": 1.0063539152845948,
+      "median_voxel_ratio_to_four_b0_mean": 1.005301313049719
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+sequence             38.1 s      749 MB peak
+simulation          309.1 s     3320 MB peak
+noise                 0.3 s       68 MB peak
+reconstruction        6.2 s       93 MB peak
+denoising             1.6 s      117 MB peak
+postprocessing       43.1 s      213 MB peak
+analysis              0.6 s      116 MB peak

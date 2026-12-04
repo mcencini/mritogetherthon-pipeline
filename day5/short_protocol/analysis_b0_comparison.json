@@ -1,0 +1,18 @@
+{
+  "first_b0": {
+    "n_volumes": 22,
+    "static_adc_median": -3.3917019561111554e-05,
+    "static_adc_ok": true,
+    "blood_adc_median": 2.5006198195299176e-05,
+    "blood_d_median": 3.614857283054459e-05,
+    "blood_f_median": -0.026181469436424187
+  },
+  "mean_four_b0": {
+    "n_volumes": 25,
+    "static_adc_median": -2.6808357204034314e-05,
+    "static_adc_ok": true,
+    "blood_adc_median": 3.4214524315309974e-05,
+    "blood_d_median": 3.614857283054459e-05,
+    "blood_f_median": -0.012836446937718904
+  }
+}

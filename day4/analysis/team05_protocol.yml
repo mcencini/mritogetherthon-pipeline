@@ -1,0 +1,37 @@
+io:
+  baseline_threshold: 10.0
+  input_image_1: null
+  input_image_2: null
+  no_output_image: false
+  num_threads: 1
+  output_directory: null
+  output_filename_base: null
+  output_format: null
+pipeline:
+- - SLICE_Check
+  - options:
+      overwrite: false
+      skip: false
+      write_image: false
+    protocol:
+      bSubregionalCheck: false
+      checkTimes: 0
+      correlationDeviationThresholdbaseline: 3.0
+      correlationDeviationThresholdgradient: 3.5
+      headSkipSlicePercentage: 0.1
+      quadFit: true
+      subregionalCheckRelaxationFactor: 1.1
+      tailSkipSlicePercentage: 0.1
+- - INTERLACE_Check
+  - options:
+      overwrite: false
+      skip: false
+      write_image: false
+    protocol:
+      correlationDeviationBaseline: 2.5
+      correlationDeviationGradient: 3.0
+      correlationThresholdBaseline: 0.95
+      correlationThresholdGradient: 0.7702
+      rotationThreshold: 1.5
+      translationThreshold: 4.0
+version: 0.1

@@ -1,0 +1,44 @@
+{
+  "segmentation_ok": true,
+  "rules_status": "Exploratory; not validated acceptance thresholds",
+  "evaluated_method": "MD (0.003\u20130.006), final QC",
+  "excluded_volumes": [
+    4,
+    7,
+    10,
+    20,
+    52,
+    55,
+    58,
+    93,
+    95
+  ],
+  "rules": {
+    "min_stability_dice": 0.8,
+    "min_body_fraction": 0.01,
+    "max_body_fraction": 0.5
+  },
+  "checks": {
+    "nonempty": true,
+    "one_component": true,
+    "inside_body": true,
+    "body_fraction_in_range": true,
+    "stable_across_variants": true
+  },
+  "agreement": {
+    "DTIPlayground default-QC MD": 0.8207298639602678,
+    "All volumes, no QC": 0.8664491318028202,
+    "Before added faults": 0.8661848700314722
+  },
+  "n_components": 1,
+  "body_fraction": 0.07816175285967455,
+  "reference_evaluation": {
+    "volume_ml": 620.992,
+    "dice_ref": 0.31878401971859915,
+    "mean_surface_distance_mm": 7.810068089960182,
+    "hd95_mm": 20.784609690826528
+  },
+  "use_status": "Baseline only; not accepted for downstream measurements",
+  "rule_limitation": "Automatic checks pass despite poor reference overlap. Stability and geometric checks do not establish segmentation accuracy.",
+  "reference_used_in_automatic_rule": false
+}
