@@ -4,7 +4,7 @@ set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 if [[ ${1:-} == "--help" ]]; then
-    printf '%s\n' 'Usage: ./run_pipeline.sh [new-output-directory]' \
+    printf '%s\n' 'Usage: ./run_pipeline.sh [empty-output-directory] (default output/ is overwritten)' \
         'Optional environment: PHANTOM_DIR, DATASET (flow_only, flow_breathing or all_motion; default all_motion).'
     exit 0
 fi
@@ -20,10 +20,21 @@ case "$dataset" in
     *) printf 'DATASET must be flow_only, flow_breathing or all_motion.\n' >&2; exit 2 ;;
 esac
 destination=${1:-"$root/output"}
+if (( $# == 0 )); then
+    # Only the fixed default directory may be cleared automatically.
+    if [[ -L "$destination" || ( -e "$destination" && ! -d "$destination" ) ]]; then
+        printf 'Default output must be a real directory, not a symlink or file: %s\n' "$destination" >&2
+        exit 2
+    fi
+    if [[ -d "$destination" ]] && [[ -n $(find "$destination" -mindepth 1 -maxdepth 1 -print -quit) ]]; then
+        printf 'Overwriting existing pipeline results in %s\n' "$destination"
+        find "$destination" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+    fi
+fi
 mkdir -p "$destination"
 output=$(cd -- "$destination" && pwd)
 if [[ -n $(find "$output" -mindepth 1 -maxdepth 1 -print -quit) ]]; then
-    printf 'Output directory must be empty: %s. Choose a new directory to preserve previous results.\n' "$output" >&2
+    printf 'Custom output directory must be empty: %s. Choose a new directory to preserve previous results.\n' "$output" >&2
     exit 2
 fi
 mkdir -p "$output"/{sequence,simulation,recon,postprocessing,analysis}
