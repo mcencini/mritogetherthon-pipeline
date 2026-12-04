@@ -54,10 +54,10 @@ python3 "$root/day2/reconstruction/reconstruct_dwi.py" --team-dir "$root" --data
     --sequence "$output/sequence/sequence.seq" --bvals "$output/sequence/bvals" --bvecs "$output/sequence/bvecs" \
     --exports-dir "$output/recon/koma_exports" --output-dir "$output/recon"
 printf '\nDay 3: motion correction\n'
-python3 "$root/day3/day2-motion-correction/selective_day2_moco.py" \
+python3 "$root/day3/day2-motion-correction/moco.py" \
     --input-dir "$output/recon/$dataset" --sequence "$output/sequence/sequence.seq" \
-    --output-dir "$output/postprocessing"
-cp "$output/postprocessing/selected_correction.nii.gz" "$output/postprocessing/dwi.nii.gz"
+    --output-dir "$output/postprocessing" --iterations 5 --model mono
+cp "$output/postprocessing/corrected.nii.gz" "$output/postprocessing/dwi.nii.gz"
 printf '\nDay 3: denoising after motion correction\n'
 python3 "$root/day3/ivim-denoise-fit/denoise.py" --input-dir "$output/postprocessing" --output-dir "$output/postprocessing/denoised"
 printf '\nDay 4: directional ADC\n'

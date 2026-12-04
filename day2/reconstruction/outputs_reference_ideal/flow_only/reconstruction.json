@@ -1,0 +1,98 @@
+{
+  "dataset": "flow_only",
+  "shape_xyzt": [
+    128,
+    64,
+    1,
+    7
+  ],
+  "bvalues_s_mm2": [
+    0.0,
+    5.0,
+    200.0,
+    500.0,
+    600.0,
+    700.0,
+    1100.0
+  ],
+  "slice_order": [
+    0
+  ],
+  "voxel_spacing_mm": [
+    1.875,
+    1.875,
+    9.0
+  ],
+  "excited_slice_thickness_mm": 3.0,
+  "volume_interval_s": 8.0,
+  "slice_centres_z_mm": [
+    0.0
+  ],
+  "coordinate_convention": "Synthetic phantom x/y/z; centred FFT grid; affine code 2",
+  "method": "epi.regrid linear complex interpolation + BART fft -iu 3",
+  "partial_fourier": "48/64 lines, zero filling",
+  "navigator_fits": [],
+  "ghost_correction": false,
+  "ghost_correction_method": "disabled",
+  "motion_correction": false,
+  "volume_normalization": false,
+  "bart_version": "v0.9.00",
+  "sequence_file": "/home/mri/team/output/sequence/sequence.seq",
+  "bvals_file": "/home/mri/team/output/sequence/bvals",
+  "bvecs_file": "/home/mri/team/output/sequence/bvecs",
+  "sequence_sha256": "cb26dff7ae3c0d3affa3211af09f2e796f8da38d51b9791a1c2b3f2896424d7b",
+  "input_exports": "/home/mri/team/day2/reconstruction/koma_exports_reference_ideal/flow_only",
+  "volume_statistics": [
+    {
+      "volume": 0,
+      "b_s_mm2": 0.0,
+      "slice_maxima": [
+        2435.50146484375
+      ]
+    },
+    {
+      "volume": 1,
+      "b_s_mm2": 5.0,
+      "slice_maxima": [
+        2413.324462890625
+      ]
+    },
+    {
+      "volume": 2,
+      "b_s_mm2": 200.0,
+      "slice_maxima": [
+        2426.10009765625
+      ]
+    },
+    {
+      "volume": 3,
+      "b_s_mm2": 500.0,
+      "slice_maxima": [
+        2427.788818359375
+      ]
+    },
+    {
+      "volume": 4,
+      "b_s_mm2": 600.0,
+      "slice_maxima": [
+        2391.523681640625
+      ]
+    },
+    {
+      "volume": 5,
+      "b_s_mm2": 700.0,
+      "slice_maxima": [
+        2425.8671875
+      ]
+    },
+    {
+      "volume": 6,
+      "b_s_mm2": 1100.0,
+      "slice_maxima": [
+        2540.704833984375
+      ]
+    }
+  ],
+  "limitation": "Phantom spins lie at z=0; only the central slice has meaningful anatomy.",
+  "verification": "NIfTI read-back, affine, finiteness, b-values and b-vectors passed"
+}
