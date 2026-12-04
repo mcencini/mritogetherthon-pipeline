@@ -1,5 +1,33 @@
 outputs/
+output/
 __pycache__/
 .ipynb_checkpoints/
 *.npy
 *.pt
+
+# the Pulseq hands-on material the environment copies in; our sequence is day1/build_sequence.py
+day1/pulseq/
+# leftovers of earlier TADRED runs (the notebook now works in ~/tadred_work)
+day1/my_bvals.txt
+.backup_day1/
+day2/simulation/phantom-utils/
+day2/simulation/raw_exports/
+day2/reconstruction/recon_out/
+day2/reconstruction/koma_check/
+# intermediate files of the Day 2 BART notebook
+*.cfl
+*.hdr
+
+# day 3 / day 4 hands-on material the environment copies in; our work is the *_Reb / *_ZS notebooks
+day3/ivim-denoise-fit/README.md
+day3/ivim-denoise-fit/ivim_denoise_fit.ipynb
+day3/moco-phantom/README.md
+day3/moco-phantom/moco_phantom.ipynb
+day4/qc-segmentation/README.md
+day4/qc-segmentation/qc_segmentation.ipynb
+# pre-submission checks, not part of the pipeline
+inspect_submission.py
+check_notebooks.py
+
+review_submission.py
+review_submission.ipynb
